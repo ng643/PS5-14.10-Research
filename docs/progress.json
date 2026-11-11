@@ -120,7 +120,7 @@
       "title": "WebKit / JSC attack vector",
       "weight": 10,
       "earned": 9,
-      "note": "Second entry vector via browser engine. 46 HTML probes, 12+ findings documented. Browser entry via guide redirect demonstrated. FontFaceSet::load() UAF heap leak confirmed on 14.10: 192B ArrayBuffer reclaims freed CSSFontFace, engine writes two live heap pointers (+0x58/+0x68) readable by script (p563/p564). Cross-page bridge (localStorage) and Canvas same-type alias confirmed. All three upstream FontFace UAF fixes (312202, 313577, 322233) committed 2026, absent from WebKit 605.1.15. Upstream achieved RIP control on 14.00 (V59) via fontLoaded vtable dispatch through WeakPtrImpl chain. V88 self-referential forge layout fully designed (single 192B lane). 100% reclaim recipe confirmed on 14.10 (abxanax). 10 physics laws established. Text-base landing mechanism is the remaining absolute-VA blocker (Lane_VA closed same-cycle by the corrected V102 run; ARM-A refused immediate-class landing twice, ARM 5 artifact awaited). Gigacage OFF, IsoHeap OFF on x86_64.",
+      "note": "Second entry vector via browser engine. 46 HTML probes, 12+ findings documented. Browser entry via guide redirect demonstrated. FontFaceSet::load() UAF heap leak confirmed on 14.10: 192B ArrayBuffer reclaims freed CSSFontFace, engine writes two live heap pointers (+0x58/+0x68) readable by script (p563-html/p564-html). Cross-page bridge (localStorage) and Canvas same-type alias confirmed. All three upstream FontFace UAF fixes (312202, 313577, 322233) committed 2026, absent from WebKit 605.1.15. Upstream achieved RIP control on 14.00 (V59) via fontLoaded vtable dispatch through WeakPtrImpl chain. V88 self-referential forge layout fully designed (single 192B lane). 100% reclaim recipe confirmed on 14.10 (abxanax). 10 physics laws established. Text-base landing mechanism is the remaining absolute-VA blocker (Lane_VA closed same-cycle by the corrected V102 run; ARM-A refused immediate-class landing twice, ARM 5 artifact awaited). Gigacage OFF, IsoHeap OFF on x86_64.",
       "evidence": [
         "docs/WEBKIT_FINDINGS.md"
       ],
@@ -175,7 +175,7 @@
       "title": "Validated 14.10 kernel vulnerability",
       "weight": 10,
       "earned": 6,
-      "note": "FontFaceSet::load() UAF is a validated vulnerability on 14.10: heap pointer leak confirmed (p563/p564, 192B reclaim, +0x58/+0x68 readable), cross-firmware exploitability confirmed on 14.00 and 14.10 (issue #155). All three upstream fixes absent from WebKit 605.1.15. RIP control achieved on 14.00 (V59) via fontLoaded vtable dispatch — validates the exploitation path through WebProcess. V88 self-referential forge designed, 100% reclaim working on 14.10. UMTX orphaned waiter touches real kernel wait queue state (274e/274f). AIO double-free closed (70e: double-STATUS not double-free). Neither yet yields controlled kernel corruption on 14.10, hence 6 not 10.",
+      "note": "FontFaceSet::load() UAF is a validated vulnerability on 14.10: heap pointer leak confirmed (p563-html/p564-html, 192B reclaim, +0x58/+0x68 readable), cross-firmware exploitability confirmed on 14.00 and 14.10 (issue #155). All three upstream fixes absent from WebKit 605.1.15. RIP control achieved on 14.00 (V59) via fontLoaded vtable dispatch \u2014 validates the exploitation path through WebProcess. V88 self-referential forge designed, 100% reclaim working on 14.10. UMTX orphaned waiter touches real kernel wait queue state (274e/274f). AIO double-free closed (70e: double-STATUS not double-free). Neither yet yields controlled kernel corruption on 14.10, hence 6 not 10.",
       "evidence": [
         "docs/WEBKIT_FINDINGS.md",
         "docs/STRATEGY.md",
@@ -252,10 +252,10 @@
     }
   ],
   "inventory": {
-    "lua_probe_files": 3509,
+    "lua_probe_files": 3538,
     "js_probe_files": 81,
-    "html_probe_files": 178,
-    "text_result_files": 4336,
+    "html_probe_files": 333,
+    "text_result_files": 4362,
     "phase_dirs": 59
   },
   "retractions": [
@@ -266,10 +266,10 @@
   ],
   "evidence_hashes": {
     "docs/FINDINGS.md": "cab091292510e1bcdc3a92cad9f9c5bead58e98cdcc47c17bb8177fa13109a29",
-    "docs/PROBE_INDEX.md": "eb1270833b1b414169bf092d01dc97f9b3ed2c8171c3e48d59ca4ffdd697b022",
+    "docs/PROBE_INDEX.md": "6f70f8a356221074d89972b491e907a35e46f3098a8cd90830d4f4844b86222d",
     "docs/STRATEGY.md": "84fc765cd00941f1bcba08a9f3e4dd1a8b8ad8a592a9d92aa36dd1842b0b2b0c",
     "docs/ATTACK_SURFACE.md": "295cdf6f98c9d4223c5f55eace245eafb1c336bf3f2546bff44694db1dc43cac",
-    "docs/WEBKIT_FINDINGS.md": "1604ed37d7f4b2ba95fd716d1ed66c59db6d34b8eeb9489c54298482b4dacc2c",
+    "docs/WEBKIT_FINDINGS.md": "2f451a8edfdbe594898780dc2f33dd905881dfa7052b8ddf5960f3d40b222236",
     "results/45c_execution_reality_check_20261016_192713.txt": "5515271b9128072d6296e329c8d41006650dfefe6a4a5ae0bf5a2fe9ecbb5fb6",
     "results/51b_accessible_syscall_deep_20261016_214832.txt": "dc6291a5c5e40f3bc738b9c6af0a3b8f7c416b8c6add75b9d06711c9e6f95c8a",
     "results/51b_dynlib_cluster_fuzz_20261016_230416.txt": "7e5f6df2cc98582f5a50f2efa72b691fc62ee7caedbef03756bed74071501f2a",

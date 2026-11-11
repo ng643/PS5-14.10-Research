@@ -255,7 +255,6 @@ of absence.
 Skipped in every run as measured lethal or measured elsewhere: 561, 562, 570,
 571, 573, 609, 614, 621, 622, 631, 650, 651, 668, 673.
 
-
 ## Sibling page
 
 `docs/ARG1_CLASSES_BSD_14_10.md` applies the same method to the BSD-native range 1-531:

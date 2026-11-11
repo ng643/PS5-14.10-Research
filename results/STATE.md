@@ -14,6 +14,7 @@ were measured; they are measurements, not truths.
 - next_action: REBOOT console (1569a wedged it in /dev/dce 0x80288208). Driver ioctl space PARKED by decision after 2 of 2 handler-reaching words killed the console. Kernel lane closed at the 17 OBJECT-copyout sites (docs/KPTR_HUNT_OBJECT_COPYOUT_AUDIT_2026-11-05.md: all 7 unique sites closed). Next line: browser/WebKit.
 - open_risks: CONSOLE-FATAL: /dev/dce ioctl 0x80208217 (group 0x82, function 0x17) blocks the calling thread forever and wedges the whole console -- needs a reboot, not a loader relaunch (1566a, 2026-11-10). Same class: /dev/gc 0xC0048125. Any unknown driver ioctl command word must be treated as console-fatal until measured otherwise: never send one from the loader thread, and never send one at all without the operator's explicit go-ahead.
 - notes: probe rule: never dereference a range after a 548 op without a 547 check first - 1534c's read after op 1 faulted and killed the game, which is exactly the pattern Review1534c flagged as D3 elsewhere in the same probe
+- upstream_note: origin/master carries its own STATE block for a different bench (console 10.0.0.96:9026, kernel_text 0xFFFFFFFFD5000000, allproc 0xFFFFFFFFD85B9EA0, rootvnode 0xFFFFFFFFD8E3B510); kept in git history, not merged into this block (689f2fff)
 <!-- STATE:END -->
 
 Session start: this block, then the last ten rows of `results/INDEX.md`,

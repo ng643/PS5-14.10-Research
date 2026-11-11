@@ -1,3 +1,214 @@
+## 2026-11-10 (second pass): cobrajet302gt correction sweep — LLInt-only, RVA regrade, page-frame erratum
+
+Source: cobrajet302gt comments on PR #243, PR #244, and issue #181 (2026-11-10, all
+source-verified [S] against the 616-era drop). No console involved.
+
+- **JIT tier correction (issue #181, PR #244 item 3).** The "LLInt + baseline only"
+  framing (CLAUDE.md:111 and commit fa834434's message) was wrong: in the 616-era tree
+  there is no `BASELINE_JIT` feature and baseline codegen is gated by `ENABLE(JIT)`
+  itself (`CodeBlock.cpp:269/:321/:414/:762`), so `ENABLE_JIT` PRIVATE OFF
+  (`OptionsPlayStation.cmake:206`) removes baseline along with DFG/FTL. Shipped tier is
+  **LLInt-only**; the p602 49 ms timing does not discriminate tiers under any config.
+  CLAUDE.md row rewritten; the stale "DFG JIT active (p602)" premises erratum'd in
+  `docs/WEBKIT_CVE_RESEARCH_2026-11-09.md`, `docs/RESEARCH_DIRECTIONS_2026-11-09.md`,
+  `docs/AUTONOMOUS_RESEARCH_STATE.md`, `docs/NEW_CVE_CANDIDATES_2026_11.md`, and
+  `docs/DEBUG_SETTINGS_DEPENDENCY_GRAPH.md` (whose CVE-2023-42916 "TOP PRIORITY"
+  candidate and JIT-CodeBlock-residue angle are config-silent; its minimum path now
+  routes through the FontFace walk chain).
+- **p659 YARR verdict vacuous (issue #181 item 2).** `ENABLE_YARR_JIT` exists only
+  under `ENABLE(JIT)` (`PlatformEnable.h:774-777`, `YarrJIT.cpp:46`), so p659's
+  interp-vs-warm-JIT discriminator runs the interpreter on both legs and scores
+  PATCHED whether or not the CVE-2026-43740 fix is present. PROBE_INDEX p659 row
+  regraded CONFIG-SILENT; DEAD_ENDS.md and `docs/WEBKIT_CVE_POSTCHERRY_INFOLEAKS_2026-11-10.md`
+  corrected; the p660 row's 26.3-in/26.4-out cutoff now rests on the presence rows alone.
+- **p807 "text base SOLVED" overclaim retracted (PR #244 item 1, PR #243 base note).**
+  The committed corpus contains zero `P807-BASE=`/`RVA=`/`SCAN`/`HIT` beacons (the only
+  committed p807 lines are 19 `L1-0x0, L2-0x0, NOLEAK` rows inside the p804 capture),
+  and both terminal branches of the p807 scan bypass its own ELF-magic discriminator.
+  RVA `0x724DB28` regraded **[I] pending magic-bearing fresh-boot captures**.
+  CLAUDE.md HARD BLOCKERS item 1 and `docs/EXPLOITATION_STATUS.md` (summary, chain
+  diagram, primitive 16, blocker 2, Next Actions 1/2) rewritten to "VP leaked [M],
+  deltas [M@16], RVA open".
+- **Page-size mis-frame (PR #244 item 2).** The p710 result txt line "the 16 KB gap is
+  one PS5 page" and the "16 KiB resolution" labels in the p691 rows were wrong for
+  userland: amd64 4 KiB pages; `0x4000` is the scan stride (= 4 pages), not a page
+  identity. Erratum appended to `results/phase13_webkit/p710_base_discovery_20261110_013236.txt`;
+  p691 rows in CLAUDE.md and PROBE_INDEX restated as 17 committed VP values (UHOGII +
+  16 p804 boots) ≡ `0x1B28` mod `0x4000` at scan-stride resolution.
+- **PROBE_INDEX rows added:** p804 (`DELTA INVARIANT [M@16]`, 16 distinct per-boot VPs,
+  capture `results/phase13_webkit/p804_vtable_verify_20261110_034251.log`, with the
+  probe-self-check caveat), p807 (`RVA [I], SOLVED banner retracted`), p710 (`boundary
+  measured, page-frame erratum`, arithmetic closes).
+
+## 2026-11-10: index sync — phase35 console campaign + p685-p802 WebKit queue
+
+### PROBE_INDEX rows added (19 rows)
+
+- 1341a/1341a2 resolve-vs-raw: loader named syscall table is decorative (27 entries,
+  resolve() accepts everything, calls through it land nowhere); raw make_syscall is the
+  only real path. thr_new/thr_create spawn children on both paths (tids 0x18F0A-0x18F0D).
+- 1341b VM-map/page-table family (645/647/648/654/655/658/660/667): all -1, buffers
+  untouched; 653(0)=EINVAL proves a handler. DEAD END.
+- 1341c kenv(390): child call never returns and wedges the loader (relaunch required).
+  RAX unobserved.
+- 1341d sys 601 cmd 0x04: process-wide kill, not a thread exit (loader dumped its
+  ucontext blob, 9026 refused connections).
+- 1342a arg1 pointer-class sweep 568-676 (5 runs): the 1334a-c kills at 568/569/589/590
+  were the nosys trampoline raising SIGSYS, not handlers (ENOSYS with SIG_IGN); 622 is
+  the only number in the range that dies on a bad argument. No handler returns data for
+  a supervisor pointer. Full table: docs/ARG1_CLASSES_14_10.md.
+- 1343a/1343b/1344a/1345a: arg2/arg3, arg4-6 class sweeps + out-page scorer. Boot image
+  base (0xFFFFFFFFC1000000) in arg2/arg3 of 131 numbers: every touching handler answers
+  EFAULT (21 + 10 changes, none returning 0). Only 7 numbers write anything to a user
+  out-page; no kernel-pointer-shaped words.
+- p685-p720 WebKit CVE/info-leak battery rows (WRITTEN, no captures): CVE-2023-41976,
+  CVE-2023-42852, CVE-2024-23213, CVE-2023-40447, CVE-2023-42890, CVE-2023-42950,
+  CVE-2023-42916, CVE-2018-4416 retests, CVE-2025-43265, CVE-2025-24213,
+  CVE-2026-64718 (second Canvas UAF candidate).
+- p692 and p693 are ID collisions (two files each: webkit-uaf/auxv-base-probe and
+  pwn2car/delta-invariance) — recorded in the index rows.
+- p722-p802: 81-probe timing/buffer-residue info-leak campaign (autonomous queue).
+  All WRITTEN — no captures, no beacon logs.
+
+### Inventory re-pin
+
+- progress.json inventory refreshed (lua 2930, html 305, results 3468) and the
+  ATTACK_SURFACE.md evidence hash re-pinned (content unchanged since 48f5e1fc — the pin
+  had drifted). research_progress.svg regenerated.
+- README headline counts refreshed: 3301 probe scripts, 3468 result captures, 264
+  technical documents, 58 phases, 361 browser probes.
+
+## 2026-11-09: 17 PR merge, status consolidation, CVE-2023-42916 research
+
+### Safari 17.1-17.3 CVE Expansion + Probe Design
+
+- Corrected CVE-2024-23213 classification: "improved memory handling" NOT type confusion
+  (the type confusion is CVE-2024-23222, already tested DEAD). Updated table and analysis.
+- Documented ntfargo/CSSFontFace-Exploit chain (PS4 6.00-13.52, PS5 1.00-8.60): community
+  faces same text base blocker as us. m_featureSettings corruption technique not portable
+  to 14.10 due to redesigned property handling.
+- Added CVE-2023-41976 analysis (UAF, Safari 17.1 fix by Junsung Lee): same vuln class as
+  our FontFace/Canvas2D exploits. Probe designs p684-p686 (DOM mutation observer, Range/
+  Selection, SVG animation UAF patterns).
+- Added CVE-2023-42852 probe designs p687-p688 (CSS calc overflow, counter-style OOB).
+- Added CVE-2024-23213 probe designs p689-p690 (Fetch body lifetime, TextDecoder streaming).
+- Total new probe designs: 11 probes (p680-p690) covering 4 CVEs and 2 technique categories.
+
+### CVE-2023-42916 Deep Dive (continued)
+- Exhaustive search for the WebKit fix commit: Bugzilla 265041 is access-restricted,
+  WebKitGTK 2.42.3 release notes list only non-security fixes, Debian/Ubuntu/Red Hat
+  patch trackers bump version without upstream commit hash, zero public PoCs on GitHub
+  (aggregator "6 PoC" claim is false), webkit-changes mailing list returns 403
+- Red Hat confirms vulnerability is JIT-related (RHEL safe because JIT disabled by default)
+- Designed 4-probe battery (p680-p683) for DFG JIT OOB read trigger classes:
+  range analysis error, TypedArray resize, structure transition, OSR exit
+- Updated `docs/WEBKIT_CVE_RESEARCH_2026-11-09.md` with probe design section
+
+### Earlier this session
+
+- Merged all 17 open PRs into master (13 clean, 4 with resolved merge conflicts:
+  #229 offline-verification CI, #233 changelog/dead-ends, #235 browser_runner serve.py,
+  #238 exploitation status/progress)
+- Updated `docs/EXPLOITATION_STATUS.md` one-line summary to reflect current state:
+  KASLR defeated, FontFace UAF sole live vector, WebProcess text base is the single blocker
+- Updated `docs/agent-work/debug-settings/agent1/STATUS.md` assessment from C to B-:
+  KASLR resolved via fault oracle, WebProcess text base added as blocker #5
+- Restored $150 AI credits donation target in README.md
+- Drafted responses for all 9 open issues (`docs/ISSUE_RESPONSES_2026-11-09.md`):
+  close #184 (14.20 data incorporated), #180 (probe ID collision acknowledged),
+  #178 (m_ranges + wrapper free resolved), #170 (13.40 cross-check incorporated);
+  keep open #216, #181, #179, #174, #153
+- New `docs/RESEARCH_DIRECTIONS_2026-11-09.md`: prioritized open angles including
+  JIT CodeBlock heap residue (highest priority), JIT region timing, error backtrace
+  detail, CSS font timing oracle, crash backtrace capture, cross-process heap spray
+- No console access this session (PS5 offline); all work is offline analysis and
+  documentation
+
+## 2026-11-08: cobrajet302gt desk review corrections (PR #236 comment)
+
+Desk review of the campaign index against the persisted beacon corpus and the pinned
+WK-1400 source drop. Four rows corrected; no campaign verdict changes direction.
+
+- **p652** — sample count is **9** load-1 DATA beacons, not 7 (`beacons_20261105_191808.log`);
+  `hit=4` holds 9/9. T has three modes (`0x10008a8100` ×6, `0x10008ac100` ×1,
+  `0x10008b0100` ×2) at exactly +0x4000/+0x8000 — 16 KiB allocator-span steps, not jitter.
+  "Bake viable" downgraded to "carry the three modes (±0x8000 window), grade per load";
+  the ~67% dominant mode (6/9) is not a baked address. The span-quantized alternates are
+  themselves an allocator datum. (Receipt-check erratum: the ×7 in the original review
+  was the reviewer's miscount; byte truth is 6/1/2 = 9.)
+- **p656** — regraded "CONFIRMED (blind), adopt path". The beacon record has six
+  `P656-START` lines — one full arm plus five bare restarts — and zero `P656-DATA`
+  (`beacons_20261105_222233.log`, n=1); what is
+  observed is the +0x58==T1 / W2-nonzero / rc-seed+1 trio, which against pinned source
+  pins the **adopt path** (`setWrapper` CSSFontFace.cpp:520-533 is the sole +0x68 writer;
+  retained +0x58 refutes the fresh-face `create()` writer). "Writes WeakPtrImpl* into
+  target bucket, kc 0→1" was source-inferred, not beacon-observed — and contradicted the
+  probe's own seeded kc=1. Pre-registered upgrade lane: reclaim T1's freed 80B block and
+  read T-relative; cell T+0x08 should equal W2 (UAF-wrap-vs-creator discriminator).
+- **p682** — receipt-check against the same log: it is a 178-boot / 10-variant sweep
+  (v3-v12), not a v3 spot-run. v3 x20 boots -> `fontface-failed` x12 (the CLEAN
+  description covers v3 only); v4 x37 -> `DONE: complete` x30 with stage B exercised
+  (B1-UAF x34, B3-RECLAIM x29, B4-ALIAS x30, B5-PIX x9); v5-v10 x96 -> zero DONE
+  beacons (silent stops, no crash claim); v11/v12 x25 -> `p682vN-complete` x22.
+  All 55 `G-LEAK` "CODE PTR?" hexes are the little-endian IEEE-754 encodings of the
+  probe's own planted pre-free canvas state (`0x40de9a540e410b63` = 31337.31337,
+  `0x3ff0000000000000` = 1.0, `0x4024000000000000` = 10.0) — echo, not leak; those
+  runs grade ran-clean. Provenance gap: the committed HTML is v3-era and lacks the
+  B3/B4/B5/D3p/G-LEAK stages, so the v4-v12 verdicts are log-only (graded [I] unless
+  the variant HTMLs are committed).
+- **p660** — three of four "absent" rows are flag artifacts, not feature gates [S]:
+  WebAssembly hard-OFF with JIT (WebKitFeatures.cmake:247/:280/:297-307), SharedArrayBuffer
+  a default-false option (JSGlobalObject.cpp:1174, OptionsList.h:579; PS5 is the one
+  `JSSetOptions` platform, JSBase.cpp:144-158), ClipboardItem a runtime setting
+  (ClipboardItem.idl:37). Temporal ungraded. The 26.3-in/26.4-out cutoff now rests on the
+  presence rows plus the p659 patched-YARR device row alone.
+- **p682** — index said "WRITTEN — NOT RUN" but `beacons_20261105_195903.log` shows p682v3
+  ran ≥3 loads from host 10.0.0.96 (a second bench — the p647-p682 corpus has two
+  contributing hosts, 10.0.0.96 and 192.168.1.37): `A3-CLEAN` ms=80/200/400 →
+  `B0: no-fontface` → `DONE: fontface-failed`. Restated as RUN — CLEAN/`fontface-failed`
+  @n≥2; the FontFace stage never landed, so the arb-read stage was never exercised.
+- **p653** — mechanism precision: the pin is the `FontFaceSet::load` pending-promise faces
+  vector holding wrapper→`Ref<CSSFontFace>` — a refcount pin, not a GC block. The dtor
+  never runs, the weak-table block is never deallocated, and no 80B-class hole is minted
+  at all; clean-lane sweeps are structurally predicted, not measured negatives.
+- **p647/p648** emit unprefixed beacon tags (`P1`/`P2`/`P3`/`DUMP`) — anchor is file-level
+  only; prefix on rerun.
+
+## 2026-11-08: WebKit p647-p671 and 500a-500o campaigns indexed
+
+Five merged campaigns (2026-11-05/06, 4TheDoctor + others) had probes and results on disk
+but no rows in `docs/PROBE_INDEX.md` and no entries in `CLAUDE.md` / `docs/DEAD_ENDS.md`.
+All are now indexed.
+
+- **p647-p650 (Canvas2D forge, 13 probes, all dead)** — p647 maps the 768B
+  CanvasRenderingContext2D field offsets via same-type sentinel→AB reclaim; p648-p650 and
+  p649a-j try cross-type forge in every variant and crash on the `m_canvas` binding access.
+  Cross-type reclaim bitmaprenderer↔Canvas2D is structurally impossible.
+- **p651-p653 (FontFace address leak)** — p651 T-W delta unstable (808K-841K), dead. p652
+  load-1 determinism CONFIRMED (hit_index=4, 7/7 cold boots; T dominant `0x10008a8100` ~70%).
+  p653 GC free-list leak dead by design: the freed face's loaded promise never settles, the
+  LoadRequest holds refs, GC never collects.
+- **p654-p658 (info-leak campaign, all dead)** — p654 load() GC leak; p655 cross-frame GC;
+  p657 APNG overread (pastawithpesto V674 not reproducible); p658 stateStack realloc→AB
+  aliasing (IsoHeap holds). Exception: **p656 two-phase forge write CONFIRMED** — addClient
+  uses a forged +0x58 table, kc 0→1, blind without a target VA.
+- **p659-p671 (WebKit CVE fingerprint + info leak, 2026-11-06)** — cherry-pick cutoff:
+  Safari 26.3 fixes included, 26.4 not (CVE-2026-43740 YARR patched, p659; API fingerprint
+  p660). CVE-2026-84635 (Reflect.set TypedArray) vulnerable but bounds-check-blocked
+  (p661/p662). CVE-2026-28905 (FTL PhantomNewArrayWithButterfly) live but leaks only own
+  callback data (p663-p666). OOB state stack read (p667-p669), DataList UAF (p670,
+  unsupported), private-fields JIT confusion (p671, patched) all dead. Analysis docs:
+  `docs/WEBKIT_CVE_SAFARI_26_2_3_4.md`, `docs/WEBKIT_CVE_REGRESSION_TESTS_2026.md`,
+  `docs/WEBKIT_CVE_REMAINING_2026.md`. Self-reported from the contributor bench; beacon logs
+  live in `tools/browser_runner/beacon_logs/`.
+- **500a-500o (CVE-2026-45251 poll/close UAF, 2026-11-06)** — confirmed (seldrain absent
+  150/150, 500c) but unexploitable: 0/35 reclaim (500n/500o), zone isolation blocks all
+  spray paths. Line closed; WebKit FontFace/Canvas UAF remains PRIORITY 0.
+  See `docs/CVE_2026_45251_POLL_CLOSE_UAF.md`, `docs/SESSION_HANDOFF_500_SERIES.md`.
+
+`CLAUDE.md` closed-vectors list, NEXT STEPS route list, `docs/DEAD_ENDS.md`, and
+`docs/PROBE_INDEX.md` (21 new rows) updated to match.
+
 ## 2026-11-07: Session state file, run ledger, and a resume protocol
 
 Context compaction was costing real work. A long session re-investigated sys 622 from

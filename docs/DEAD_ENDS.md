@@ -193,6 +193,20 @@
 - **kptr_hunt.py offline analysis** — 17 OBJECT-sourced copyout candidates identified from the 13.60 decompile. Live testing of the accessible ones yielded zero kernel pointers — all outputs are either blocked or sanitized on 14.10. (2026-10-28)
 - **13.40 community cross-check of the kptr candidates (issue #170)** — an external bench re-ran 536, 601, 604, 656 and 660 with real module handles: 536/601/604/656 denied or wrote no pointer-shaped output, and 660 returned one full module record containing userland segment bases only. It also reports 532 negative and the 593/659 and 661-668 families userland-only. This is a community report, not a local capture; it corroborates the 14.10 negatives without replacing a 14.10 rerun. No kernel-band qword was observed. (2026-11-04, issue #170)
 
+## WebKit dead ends (2026-11-05 / 2026-11-06 campaigns)
+
+- **Canvas2D cross-type forge (p647-p650, 13 probes)** — p647 same-type sentinel→AB reclaim maps the 768B CanvasRenderingContext2D field offsets; p648 DAZ/denormal float + AB(768) cross-type forge; p649-p649j ten forge variants — getters AND setters crash on `m_canvas` binding access; p650 setter-first also crashes. Cross-type reclaim between bitmaprenderer and Canvas2D is structurally impossible. 100% dead.
+- **FontFace T-W delta (p651)** — T-W varies 808K-841K across runs, too unstable to derive the spray AB address from T.
+- **FontFace GC free-list leak (p653 v1-v5)** — dead by design: `fonts.load()` builds an internal Promise.all over face loaded promises; the freed "sa" CSSFontFace's promise never settles → LoadRequest holds refs → GC never collects the wrapper. The UAF creates the condition preventing its own GC path.
+- **FontFace load() GC leak (p654)** — no stale pointers after load + GC.
+- **CVE-2026-43740 (YARR backreference OOB read, p659)** — CONFIG-SILENT, patch state unknown: `ENABLE_YARR_JIT` is compiled out with `ENABLE(JIT)` OFF (`PlatformEnable.h:774-777`, `YarrJIT.cpp:46`; `OptionsPlayStation.cmake:206`), so p659's interp-vs-JIT discriminator runs the interpreter on both legs and cannot detect the fix. The earlier "patched; Sony cherry-picked Safari 26.3 fixes" reading was vacuous — the 26.3-in/26.4-out cutoff rests on the p660 presence rows alone. (Regraded per cobrajet302gt, issue #181, 2026-11-10.)
+- **CVE-2026-84635 (TypedArray Reflect.set, p661/p662)** — spec violation confirmed (valueOf fires) but not weaponizable: `toNativeFromValue` coercion plus a post-coercion bounds check block every OOB write path (resize, detach, proto chain TOCTOU).
+- **CVE-2026-28905 (FTL PhantomNewArrayWithButterfly, p663-p666)** — confirmed live, but stale slots contain the previous iteration's own map callback results, not heap data. No pointer disclosure.
+- **OOB state stack read (p667-p669)** — Canvas2D state API is typed; no OOB index reachable through last()/save() on the stale ref.
+- **DataList UAF (p670)** — datalist is not supported on PS5 WebKit.
+- **Private fields seal/freeze JIT confusion (p671)** — patched.
+- **CVE-2026-45251 poll/close UAF (500a-500o)** — vulnerability confirmed (500c: seldrain absent 150/150) but unexploitable with available primitives: 0/35 reclaim across same-CPU readback and safe-reclaim oracles (500n/500o); zone isolation blocks every spray path tried. See `docs/CVE_2026_45251_POLL_CLOSE_UAF.md`.
+
 ## Which of these rest on a void capture
 
 Everything above was graded against its own capture (2026-11-09): 111 rows in
@@ -245,6 +259,17 @@ return value** (`1341c` never observed RAX, because the call does not return). T
 601 `0x03`/`0x04` pair is now both pre-printed kills — `0x04` by `1341d`, `0x03` by
 `1549a` — so no entry here is carried by inference from a loop's order any more.
 
+*Superseded by the table above (kept for the record, 2026-11-09 wording):*
+
+The original void captures remain on record: `156c`'s file holds probe 80d and
+no resolve() result; `42a` stops at `--- kenv ---` and `42g2` is 88 bytes; `43a`
+stops at `--- Testing kldstat as syscall 308 ---`; `54b` ends at sys 306 in its
+phase 2, after the 629 block; `55d` stops after `0x02`; `524a` prints
+`=== PROBE 524a INCOMPLETE ===`; `546a`/`546d` end in fault dumps; `376a` is
+four lines with no result line; `123a`/`339a` never show the 637 write; `151a`
+and `56m` stop at UMTX `op=1`; `160f` ends mid round 1; `56h` is a different
+probe (`find_thrd_create`).
+
 ## Closed on 2026-11-09, session 2
 
 **Kernel memory is not user-readable, and this is now measured rather than inferred.**
@@ -287,4 +312,3 @@ address. Present but unreadable. A write to such a page would give `0x07`; an ab
   EFAULT, because `copyout` rejects any top-bit-set length at `0x8ac191f6`
   (`add rax,rdx; jb`) before a byte moves. `docs/HANDLER_SHAPE_HUNT_14_10.md`
   carries the tables. Do not re-sweep without a new helper or a new dump.
-

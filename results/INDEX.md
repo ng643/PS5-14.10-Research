@@ -2587,6 +2587,15 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-25 22:22 | 545f | - | - | ? | results/phase30_mapdirect_loader/545f_mapdm_mapfixed_20261025_222259.txt |
 | 2026-10-25 22:24 | 545g | - | - | ? | results/phase30_mapdirect_loader/545g_mapdm_native_after_20261025_222432.txt |
 | 2026-10-25 22:26 | 545h | - | - | ? | results/phase30_mapdirect_loader/545h_mmap_dmem_raw_20261025_222648.txt |
+| 2026-10-26 | p550 | - | - | ? | results/phase13_webkit/p550_canvas_uaf_transform_leak_20261026.txt |
+| 2026-10-26 | p551 | - | - | ? | results/phase13_webkit/p551_canvas_uaf_variants_20261026.txt |
+| 2026-10-26 | p552 | - | - | ? | results/phase13_webkit/p552_canvas_uaf_desync_exploit_20261026.txt |
+| 2026-10-26 | p553 | - | - | ? | results/phase13_webkit/p553_canvas_uaf_write_confirm_20261026.txt |
+| 2026-10-26 | p554 | - | - | ? | results/phase13_webkit/p554_canvas_crosstype_offsetmap_20261026.txt |
+| 2026-10-26 | p554b | - | - | ? | results/phase13_webkit/p554b_crosstype_lean_20261026.txt |
+| 2026-10-26 | p554c | - | - | ? | results/phase13_webkit/p554c_crosstype_safe_20261026.txt |
+| 2026-10-26 | p554d | - | - | ? | results/phase13_webkit/p554d_sametype_deep_20261026.txt |
+| 2026-10-26 | p556 | - | - | ? | results/phase13_webkit/p556_rab_offset_race_20261026.txt |
 | 2026-10-26 09:12 | 546b | - | - | ? | results/phase30_mapdirect_loader/546b_mapdm_diag_20261026_091216.txt |
 | 2026-10-26 09:15 | 546c | - | - | ? | results/phase30_mapdirect_loader/546c_mapdm_solo_20261026_091546.txt |
 | 2026-10-26 09:47 | 791a | - | - | ? | results/phase17_new_vectors/791a_aio_lastitem_race_20261026_094704.txt |
@@ -2672,6 +2681,7 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-26 17:18 | 818a | - | - | ? | results/phase17_new_vectors/818a_aio_orphan_thread_20261026_171823.txt |
 | 2026-10-26 18:42 | 819a | - | - | ? | results/phase17_new_vectors/819a_devctrl_cmd0_shape_20261026_184259.txt |
 | 2026-10-26 18:43 | 819a | - | - | ? | results/phase17_new_vectors/819a_devctrl_cmd0_shape_20261026_184322.txt |
+| 2026-10-26 18:50 | ping | - | - | ? | results/ping_20261026_185034.txt |
 | 2026-10-26 18:57 | 820a | - | - | ? | results/phase17_new_vectors/820a_sys639_region_record_20261026_185757.txt |
 | 2026-10-26 18:58 | 820a | - | - | ? | results/phase17_new_vectors/820a_sys639_region_record_20261026_185813.txt |
 | 2026-10-26 19:06 | 821a | - | - | ? | results/phase17_new_vectors/821a_kernel_va_mapping_20261026_190642.txt |
@@ -2791,6 +2801,11 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-26 23:26 | 880b | - | - | ? | results/phase17_new_vectors/880b_aio_slot_swap_20261026_232643.txt |
 | 2026-10-26 23:28 | 881a | - | - | ? | results/phase17_new_vectors/881a_aio_waiter_deletes_20261026_232852.txt |
 | 2026-10-26 23:58 | 881a | - | - | ? | results/phase17_new_vectors/881a_aio_waiter_deletes_20261026_235854.txt |
+| 2026-10-27 | p555 | - | - | ? | results/phase13_webkit/p555_reentrancy_timing_20261027.txt |
+| 2026-10-27 | p557 | - | - | ? | results/phase13_webkit/p557_ssv_desync_test_20261027.txt |
+| 2026-10-27 | p558 | - | - | ? | results/phase13_webkit/p558_rab_escalation_20261027.txt |
+| 2026-10-27 | p559 | - | - | ? | results/phase13_webkit/p559_rab_oob_values_20261027.txt |
+| 2026-10-27 | p560 | - | - | ? | results/phase13_webkit/p560_sort_oob_write_20261027.txt |
 | 2026-10-27 00:03 | 882a | - | - | ? | results/phase17_new_vectors/882a_aio_last_item_storm_20261027_000320.txt |
 | 2026-10-27 00:05 | 882a | - | - | ? | results/phase17_new_vectors/882a_aio_last_item_storm_20261027_000506.txt |
 | 2026-10-27 00:06 | 883a | - | - | ? | results/phase17_new_vectors/883a_aio_storm_loop_fixed_20261027_000641.txt |
@@ -2822,8 +2837,21 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-27 15:07 | 557b | - | - | ? | results/phase32_aio_race/557b_wait_no_race_diag_20261027_150745.txt |
 | 2026-10-27 15:10 | 557c | - | - | ? | results/phase32_aio_race/557c_aio_capacity_diag_20261027_151031.txt |
 | 2026-10-27 15:12 | 557d | - | - | ? | results/phase32_aio_race/557d_aio_fd_compare_20261027_151247.txt |
+| 2026-10-27 15:42 | 887a | - | - | ? | results/phase17_new_vectors/887a_sys637_self_gate_20261027_154234.txt |
+| 2026-10-27 15:43 | 888a | - | - | ? | results/phase17_new_vectors/888a_sys637_cross_target_20261027_154328.txt |
+| 2026-10-27 15:43 | 889a | - | - | ? | results/phase17_new_vectors/889a_mmap_arena_control_20261027_154349.txt |
+| 2026-10-27 15:44 | 890a | - | - | ? | results/phase17_new_vectors/890a_mmap_capacity_20261027_154417.txt |
+| 2026-10-27 15:59 | 891a | - | - | ? | results/phase17_new_vectors/891a_gate_free_branches_20261027_155950.txt |
+| 2026-10-27 16:01 | 892a | - | - | ? | results/phase17_new_vectors/892a_sys619_sweep_20261027_160132.txt |
+| 2026-10-27 16:04 | 893a | - | - | ? | results/phase17_new_vectors/893a_sys616_name_read_20261027_160401.txt |
+| 2026-10-27 16:22 | 894a | - | - | ? | results/phase17_new_vectors/894a_aio_poll_delete_twice_20261027_162214.txt |
+| 2026-10-27 16:24 | 895a | - | - | ? | results/phase17_new_vectors/895a_aio_delete_race_threads_20261027_162413.txt |
+| 2026-10-27 16:28 | 896a | - | - | ? | results/phase17_new_vectors/896a_aio_delete_race_clean_20261027_162858.txt |
 | 2026-10-27 16:32 | 555a | - | - | ? | results/phase32_aio_race/555a_aio_recon_20261027_163221.txt |
 | 2026-10-27 16:36 | 559a | - | - | ? | results/phase32_aio_race/559a_spray_vehicle_hunt_20261027_163651.txt |
+| 2026-10-27 16:36 | 898a | - | - | ? | results/phase17_new_vectors/898a_aio_stage_bisect_20261027_163638.txt |
+| 2026-10-27 16:44 | 901a | - | - | ? | results/phase17_new_vectors/901a_aio_scope_asymmetry_20261027_164457.txt |
+| 2026-10-27 16:45 | 901a | - | - | ? | results/phase17_new_vectors/901a_aio_scope_asymmetry_20261027_164525.txt |
 | 2026-10-27 16:51 | 559c | - | - | ? | results/phase32_aio_race/559c_spray_simple_20261027_165106.txt |
 | 2026-10-27 16:52 | 559e | - | - | ? | results/phase32_aio_race/559e_spray_stress_20261027_165237.txt |
 | 2026-10-27 16:55 | 560a | - | - | ? | results/phase32_aio_race/560a_kqueue_close_race_20261027_165505.txt |
@@ -2834,24 +2862,37 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-27 17:03 | 561d | - | - | ? | results/phase32_aio_race/561d_find_syscall_gadget_20261027_170345.txt |
 | 2026-10-27 17:10 | 561e | - | - | ? | results/phase32_aio_race/561e_child_nosyscall_read_20261027_171055.txt |
 | 2026-10-27 17:13 | 562a | - | - | ? | results/phase32_aio_race/562a_phys_read_single_20261027_171305.txt |
+| 2026-10-27 17:13 | 902a | - | - | ? | results/phase17_new_vectors/902a_aio_child_delete_only_20261027_171312.txt |
+| 2026-10-27 17:13 | 902a | - | - | ? | results/phase17_new_vectors/902a_aio_child_delete_only_20261027_171324.txt |
+| 2026-10-27 17:14 | 902a | - | - | ? | results/phase17_new_vectors/902a_aio_child_delete_only_20261027_171456.txt |
 | 2026-10-27 17:17 | 562b | - | - | ? | results/phase32_aio_race/562b_phys_read_robust_20261027_171718.txt |
 | 2026-10-27 17:21 | 562c | - | - | ? | results/phase32_aio_race/562c_isolate_binary_20261027_172122.txt |
 | 2026-10-27 17:23 | 562d | - | - | ? | results/phase32_aio_race/562d_child_spinloop_20261027_172303.txt |
 | 2026-10-27 17:25 | 562e | - | - | ? | results/phase32_aio_race/562e_phys_read_dup2_20261027_172529.txt |
 | 2026-10-27 17:29 | 562f | - | - | ? | results/phase32_aio_race/562f_dup2_test_20261027_172915.txt |
 | 2026-10-27 17:35 | 562g | - | - | ? | results/phase32_aio_race/562g_direct_write_phys_20261027_173531.txt |
+| 2026-10-27 17:37 | 902b | - | - | ? | results/phase17_new_vectors/902b_aio_child_control_20261027_173745.txt |
 | 2026-10-27 17:40 | 562h | - | - | ? | results/phase32_aio_race/562h_phys_read_384b_pattern_20261027_174047.txt |
 | 2026-10-27 17:42 | 562i | - | - | ? | results/phase32_aio_race/562i_diagnose_crash_20261027_174203.txt |
 | 2026-10-27 17:44 | 562j | - | - | ? | results/phase32_aio_race/562j_mainthread_phys_read_20261027_174416.txt |
+| 2026-10-27 17:44 | 903a | - | - | ? | results/phase17_new_vectors/903a_alloc_type_20261027_174449.txt |
+| 2026-10-27 17:45 | 903b | - | - | ? | results/phase17_new_vectors/903b_child_instrumented_20261027_174540.txt |
 | 2026-10-27 17:46 | 562k | - | - | ? | results/phase32_aio_race/562k_socketpair_phys_20261027_174643.txt |
+| 2026-10-27 18:00 | 904a | - | - | ? | results/phase17_new_vectors/904a_spawn_minimal_20261027_180059.txt |
+| 2026-10-27 18:01 | 904b | - | - | ? | results/phase17_new_vectors/904b_child_delete_minimal_20261027_180120.txt |
+| 2026-10-27 18:01 | 904b | - | - | ? | results/phase17_new_vectors/904b_child_delete_minimal_20261027_180129.txt |
+| 2026-10-27 18:02 | 905a | - | - | ? | results/phase17_new_vectors/905a_aio_double_delete_race_20261027_180233.txt |
 | 2026-10-27 18:04 | 562m | - | - | ? | results/phase32_aio_race/562m_stdout_inject_20261027_180417.txt |
+| 2026-10-27 18:08 | 906a | - | - | ? | results/phase17_new_vectors/906a_aio_double_delete_sentinel_20261027_180859.txt |
 | 2026-10-27 18:10 | 562n | - | - | ? | results/phase32_aio_race/562n_dual_child_20261027_181054.txt |
 | 2026-10-27 18:13 | 562o | - | - | ? | results/phase32_aio_race/562o_direct_read_20261027_181339.txt |
 | 2026-10-27 18:15 | 562p | - | - | ? | results/phase32_aio_race/562p_kernel_copyin_20261027_181536.txt |
 | 2026-10-27 18:16 | 562q | - | - | ? | results/phase32_aio_race/562q_copyin_diag_20261027_181649.txt |
 | 2026-10-27 18:21 | 562r | - | - | ? | results/phase32_aio_race/562r_survival_test_20261027_182159.txt |
+| 2026-10-27 18:22 | 907a | - | - | ? | results/phase17_new_vectors/907a_thread_exhaustion_20261027_182220.txt |
 | 2026-10-27 18:29 | 562s | - | - | ? | results/phase32_aio_race/562s_chain_then_mapdm_20261027_182932.txt |
 | 2026-10-27 18:36 | 562t | - | - | ? | results/phase32_aio_race/562t_baseline_child_20261027_183603.txt |
+| 2026-10-27 18:36 | 908a | - | - | ? | results/phase17_new_vectors/908a_child_no_stub_20261027_183640.txt |
 | 2026-10-27 18:37 | 562u | - | - | ? | results/phase32_aio_race/562u_heap_stack_child_20261027_183742.txt |
 | 2026-10-27 18:38 | 562v | - | - | ? | results/phase32_aio_race/562v_heap_mapdm_read_20261027_183833.txt |
 | 2026-10-27 18:40 | 562w | - | - | ? | results/phase32_aio_race/562w_prebuilt_mapdm_20261027_184050.txt |
@@ -2860,22 +2901,31 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-27 18:43 | 911a | - | - | ? | results/phase17_new_vectors/911a_aio_race_exiting_children_20261027_184323.txt |
 | 2026-10-27 18:44 | 562y | - | - | ? | results/phase32_aio_race/562y_dmem0_pread_20261027_184431.txt |
 | 2026-10-27 18:45 | 912a | - | - | ? | results/phase17_new_vectors/912a_aio_delete_storm_20261027_184548.txt |
+| 2026-10-27 18:46 | 913a | - | - | ? | results/phase17_new_vectors/913a_sync_gadget_scan_20261027_184607.txt |
+| 2026-10-27 18:46 | 913b | - | - | ? | results/phase17_new_vectors/913b_selfloop_scan_20261027_184626.txt |
 | 2026-10-27 18:47 | 562z | - | - | ? | results/phase32_aio_race/562z_dmem0_mmap_20261027_184729.txt |
+| 2026-10-27 18:47 | 914a | - | - | ? | results/phase17_new_vectors/914a_aio_storm_128_20261027_184724.txt |
 | 2026-10-27 18:48 | 563a | - | - | ? | results/phase32_aio_race/563a_kernel_elf_scan_20261027_184847.txt |
 | 2026-10-27 18:50 | 563b | - | - | ? | results/phase32_aio_race/563b_dmem0_heatmap_20261027_185023.txt |
 | 2026-10-27 18:53 | 563c | - | - | ? | results/phase32_aio_race/563c_devmem_and_finescan_20261027_185338.txt |
 | 2026-10-27 18:56 | 563d | - | - | ? | results/phase32_aio_race/563d_ultramin_mapdm_20261027_185613.txt |
 | 2026-10-27 19:07 | 563e | - | - | ? | results/phase32_aio_race/563e_selfmod_rop_20261027_190735.txt |
+| 2026-10-27 19:13 | 915a | - | - | ? | results/phase17_new_vectors/915a_aio_waiter_delete_20261027_191334.txt |
+| 2026-10-27 19:14 | 916a | - | - | ? | results/phase17_new_vectors/916a_aio_completion_race_20261027_191426.txt |
 | 2026-10-27 19:22 | 563f | - | - | ? | results/phase32_aio_race/563f_selfmod_fastread_20261027_192231.txt |
 | 2026-10-27 19:46 | 918a | - | - | ? | results/phase17_new_vectors/918a_sys663_signature_20261027_194624.txt |
+| 2026-10-27 19:46 | 917a | - | - | ? | results/phase17_new_vectors/917a_aio_capture_wait_ret_20261027_194605.txt |
 | 2026-10-27 19:48 | 919a | - | - | ? | results/phase17_new_vectors/919a_sys663_returns_20261027_194818.txt |
 | 2026-10-27 19:48 | 919a | - | - | ? | results/phase17_new_vectors/919a_sys663_returns_20261027_194824.txt |
 | 2026-10-27 19:50 | 563g | - | - | ? | results/phase32_aio_race/563g_copyin_bypass_20261027_195025.txt |
+| 2026-10-27 19:50 | 920a | - | - | ? | results/phase17_new_vectors/920a_aio_delete_mismatch_20261027_195014.txt |
 | 2026-10-27 19:51 | 563h | - | - | ? | results/phase32_aio_race/563h_dmem_high_flags_20261027_195135.txt |
 | 2026-10-27 19:52 | 563i | - | - | ? | results/phase32_aio_race/563i_dmem_read_seek_20261027_195259.txt |
 | 2026-10-27 19:57 | 922a | - | - | ? | results/phase17_new_vectors/922a_aio_delete_overcount_20261027_195748.txt |
+| 2026-10-27 19:57 | 921a | - | - | ? | results/phase17_new_vectors/921a_aio_delete_count_sweep_20261027_195732.txt |
 | 2026-10-27 19:58 | 923a | - | - | ? | results/phase17_new_vectors/923a_aio_forged_id_20261027_195800.txt |
 | 2026-10-27 19:58 | 925a | - | - | ? | results/phase17_new_vectors/925a_aio_stale_gen_terminal_20261027_195828.txt |
+| 2026-10-27 19:58 | 924a | - | - | ? | results/phase17_new_vectors/924a_aio_stale_gen_20261027_195817.txt |
 | 2026-10-27 20:01 | 563j | - | - | ? | results/phase32_aio_race/563j_mapdm_phys0_trace_test_20261027_200109.txt |
 | 2026-10-27 20:05 | 563k | - | - | ? | results/phase32_aio_race/563k_mapdm_flag_sweep_20261027_200543.txt |
 | 2026-10-27 20:19 | 564a | - | - | ? | results/phase32_aio_race/564a_ipv6_2292pktoptions_test_20261027_201950.txt |
@@ -2891,6 +2941,23 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-27 22:24 | 77e | - | - | ? | results/phase16_kwrite/77e_prolapse_same_type_reclaim_20261027_222425.txt |
 | 2026-10-27 22:34 | 77f | - | - | ? | results/phase16_kwrite/77f_prolapse_full_chain_20261027_223403.txt |
 | 2026-10-27 22:36 | 65l | - | - | ? | results/phase16_kwrite/65l_aio_race_fixed_20261027_223615.txt |
+| 2026-10-28 | p561 | - | - | ? | results/phase13_webkit/p561_transfer_sort_uaf_20261028.txt |
+| 2026-10-28 | p562 | - | - | ? | results/phase13_webkit/p562_double_detach_uaf_20261028.txt |
+| 2026-10-28 | p563 | - | - | ? | results/phase13_webkit/p563_canvas_crosstype_reclaim_20261028.txt |
+| 2026-10-28 | p564 | - | - | ? | results/phase13_webkit/p564_canvas_force_reclaim_20261028.txt |
+| 2026-10-28 | p565 | - | - | ? | results/phase13_webkit/p565_canvas_offset128_20261028.txt |
+| 2026-10-28 | p566 | - | - | ? | results/phase13_webkit/p566_canvas_full_reclaim_20261028.txt |
+| 2026-10-28 | v700b | - | - | ? | results/phase13_webkit/v700b_string_crosstype_768_20261028.txt |
+| 2026-10-28 | v700c | - | - | ? | results/phase13_webkit/v700c_string_payload_dead_20261028.txt |
+| 2026-10-28 | v701 | - | - | ? | results/phase13_webkit/v701_sametype_state_grow_20261028.txt |
+| 2026-10-28 | v702 | - | - | ? | results/phase13_webkit/v702_gc_free_variant_a_20261028.txt |
+| 2026-10-28 | v703 | - | - | ? | results/phase13_webkit/v703_gc_free_variant_b_20261028.txt |
+| 2026-10-28 | v704 | - | - | ? | results/phase13_webkit/v704_ab768_direct_reclaim_20261028.txt |
+| 2026-10-28 | v705 | - | - | ? | results/phase13_webkit/v705_property_survival_scan_20261028.txt |
+| 2026-10-28 | v706 | - | - | ? | results/phase13_webkit/v706_factory_method_scan_20261028.txt |
+| 2026-10-28 | v707 | - | - | ? | results/phase13_webkit/v707_ab_fill_pattern_20261028.txt |
+| 2026-10-28 | v707b | - | - | ? | results/phase13_webkit/v707b_ab_fill_variant_b_20261028.txt |
+| 2026-10-28 | v707c | - | - | ? | results/phase13_webkit/v707c_ab_fill_variant_c_20261028.txt |
 | 2026-10-28 08:07 | 570a | - | - | ? | results/phase17_new_vectors/570a_dlsym_info2_test_20261028_080738.txt |
 | 2026-10-28 08:16 | 571a | - | - | ? | results/phase17_new_vectors/571a_sys599_656_test_20261028_081628.txt |
 | 2026-10-28 08:18 | 572a | - | - | ? | results/phase17_new_vectors/572a_vm_info_reshape_20261028_081812.txt |
@@ -2921,10 +2988,13 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-28 11:42 | 75d | - | - | ? | results/phase16_kwrite/75d_zone128_spray_cpupin_20261028_114234.txt |
 | 2026-10-28 11:52 | 75e | - | - | ? | results/phase16_kwrite/75e_zone128_more_frees_20261028_115212.txt |
 | 2026-10-28 12:07 | overlap | - | - | ? | results/phase16_kwrite/overlap_detect2_20261028_120720.txt |
+| 2026-10-28 19:06 | 58d | - | - | ? | results/phase15_native_sysent/58d_shm_sendfile_reachability_20261028_190649.txt |
 | 2026-10-28 19:07 | 50e | - | - | ? | results/phase11_network_attacks/50e_ipv6_msfilter_reach_20261028_190701.txt |
 | 2026-10-28 19:07 | 50e | - | - | ? | results/phase11_network_attacks/50e_ipv6_msfilter_reach_20261028_190737.txt |
 | 2026-10-28 19:08 | 108a | - | - | ? | results/phase17_new_vectors/108a_scm_rights_fd_lifecycle_20261028_190816.txt |
 | 2026-10-28 19:11 | 105a | - | - | ? | results/phase17_new_vectors/105a_evfilt_proc_kptr_leak_20261028_191128.txt |
+| 2026-10-28 19:11 | canary | - | - | ? | results/canary_20261028_191120.txt |
+| 2026-10-28 19:12 | 78d | - | - | ? | results/phase16_thr_create_crash/78d_kevent_evfilt_proc_20261028_191208.txt |
 | 2026-10-28 19:14 | 931a | - | - | ? | results/phase17_new_vectors/931a_kevent_proc_repeat_20261028_191409.txt |
 | 2026-10-28 19:15 | 931a | - | - | ? | results/phase17_new_vectors/931a_kevent_proc_repeat_20261028_191514.txt |
 | 2026-10-28 19:15 | 931a | - | - | ? | results/phase17_new_vectors/931a_kevent_proc_repeat_20261028_191545.txt |
@@ -2942,11 +3012,26 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-28 19:23 | 928c | - | - | ? | results/phase17_new_vectors/928c_exec_page_control_20261028_192304.txt |
 | 2026-10-28 19:24 | 934a | - | - | ? | results/phase17_new_vectors/934a_shm_rx_page_20261028_192458.txt |
 | 2026-10-28 19:26 | 88a | - | - | ? | results/phase17_new_vectors/88a_handle_namespace_confusion_20261028_192603.txt |
+| 2026-10-28 19:26 | 88b | - | - | ? | results/phase17_new_vectors/88b_handle_typing_20261028_192633.txt |
+| 2026-10-28 19:27 | 88c | - | - | ? | results/phase17_new_vectors/88c_ef_shapes_20261028_192735.txt |
+| 2026-10-28 19:34 | 557a | - | - | ? | results/phase17_new_vectors/557a_what_creates_20261028_193403.txt |
+| 2026-10-28 19:34 | 557b | - | - | ? | results/phase17_new_vectors/557b_name_lifetime_20261028_193442.txt |
+| 2026-10-28 19:35 | 557c | - | - | ? | results/phase17_new_vectors/557c_stale_name_kernel_20261028_193539.txt |
+| 2026-10-28 19:37 | 557d | - | - | ? | results/phase17_new_vectors/557d_name_length_20261028_193749.txt |
+| 2026-10-28 19:39 | 50f | - | - | ? | results/phase11_network_attacks/50f_ipv6_cmsg_20261028_193913.txt |
+| 2026-10-28 19:39 | 50g | - | - | ? | results/phase11_network_attacks/50g_ipv6_cmsg_sizes_20261028_193956.txt |
+| 2026-10-28 19:40 | 50h | - | - | ? | results/phase11_network_attacks/50h_ipv6_cmsg_bound_20261028_194041.txt |
 | 2026-10-28 19:41 | 954d | - | - | ? | results/phase11_network_attacks/954d_ipv6_sendmsg_plain_20261028_194127.txt |
+| 2026-10-28 19:41 | 50i | - | - | ? | results/phase11_network_attacks/50i_ipv6_sendmsg_plain_20261028_194127.txt |
 | 2026-10-28 19:42 | 954e | - | - | ? | results/phase11_network_attacks/954e_ipv6_opt_map_20261028_194207.txt |
+| 2026-10-28 19:42 | 50j | - | - | ? | results/phase11_network_attacks/50j_ipv6_opt_map_20261028_194207.txt |
+| 2026-10-28 19:43 | 50k | - | - | ? | results/phase11_network_attacks/50k_ipv6_cmsg_validate_20261028_194333.txt |
 | 2026-10-28 19:44 | 954g | - | - | ? | results/phase11_network_attacks/954g_ipv6_cmsg_correct_20261028_194441.txt |
+| 2026-10-28 19:44 | 50l | - | - | ? | results/phase11_network_attacks/50l_ipv6_cmsg_correct_20261028_194441.txt |
 | 2026-10-28 19:45 | 954h | - | - | ? | results/phase11_network_attacks/954h_ipv6_2292_cmsg_20261028_194513.txt |
 | 2026-10-28 19:45 | 954i | - | - | ? | results/phase11_network_attacks/954i_ipv6_sticky_2292_20261028_194547.txt |
+| 2026-10-28 19:45 | 50m | - | - | ? | results/phase11_network_attacks/50m_ipv6_2292_cmsg_20261028_194513.txt |
+| 2026-10-28 19:45 | 50n | - | - | ? | results/phase11_network_attacks/50n_ipv6_sticky_2292_20261028_194547.txt |
 | 2026-10-28 19:48 | 96b | - | - | ? | results/phase17_new_vectors/96b_handle_generation_wrap_20261028_194828.txt |
 | 2026-10-28 19:49 | 96c | - | - | ? | results/phase17_new_vectors/96c_handle_cross_family_aba_20261028_194929.txt |
 | 2026-10-28 19:49 | 96c | - | - | ? | results/phase17_new_vectors/96c_handle_cross_family_aba_20261028_194951.txt |
@@ -2961,6 +3046,8 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-28 20:08 | 937c | - | - | ? | results/phase17_new_vectors/937c_aio_three_actor_race_20261028_200847.txt |
 | 2026-10-28 20:09 | 937c | - | - | ? | results/phase17_new_vectors/937c_aio_three_actor_race_20261028_200923.txt |
 | 2026-10-28 20:11 | 938a | - | - | ? | results/phase17_new_vectors/938a_sys629_integer_branch_20261028_201120.txt |
+| 2026-10-28 20:43 | 98a | - | - | ? | results/phase17_new_vectors/98a_gpu_pte_wxbypass_20261028_204352.txt |
+| 2026-10-28 20:44 | 98b | - | - | ? | results/phase17_new_vectors/98b_secB_20261028_204403.txt |
 | 2026-10-28 20:45 | 939a | - | - | ? | results/phase17_new_vectors/939a_file_backed_exec_20261028_204533.txt |
 | 2026-10-28 20:47 | 939b | - | - | ? | results/phase17_new_vectors/939b_file_fd_mapping_20261028_204747.txt |
 | 2026-10-28 20:48 | 939c | - | - | ? | results/phase17_new_vectors/939c_file_maxprot_oracle_20261028_204810.txt |
@@ -2969,6 +3056,13 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-28 20:50 | 940a | - | - | ? | results/phase17_new_vectors/940a_exec_backing_file_20261028_205023.txt |
 | 2026-10-28 20:51 | 941a | - | - | ? | results/phase17_new_vectors/941a_umtx_pi_ops_20261028_205120.txt |
 | 2026-10-28 20:51 | 941a | - | - | ? | results/phase17_new_vectors/941a_umtx_pi_ops_20261028_205128.txt |
+| 2026-10-28 20:52 | 114a | - | - | ? | results/phase17_new_vectors/114a_gpu_mmap_alias_race_20261028_205250.txt |
+| 2026-10-28 20:52 | 93a | - | - | ? | results/phase17_new_vectors/93a_gpu_vm_range_ops_20261028_205225.txt |
+| 2026-10-28 20:52 | 99a | - | - | ? | results/phase17_new_vectors/99a_hw_write_vm_selfmod_20261028_205232.txt |
+| 2026-10-28 20:52 | 99b | - | - | ? | results/phase17_new_vectors/99b_secB_20261028_205244.txt |
+| 2026-10-28 20:53 | 114a | - | - | ? | results/phase17_new_vectors/114a_gpu_mmap_alias_race_20261028_205304.txt |
+| 2026-10-28 20:53 | 114a | - | - | ? | results/phase17_new_vectors/114a_gpu_mmap_alias_race_20261028_205313.txt |
+| 2026-10-28 20:53 | 114b | - | - | ? | results/phase17_new_vectors/114b_secB_20261028_205338.txt |
 | 2026-10-28 21:14 | 93c | - | - | ? | results/phase23_newvuln/93c_lockf_spray_128b_20261028_211446.txt |
 | 2026-10-28 21:14 | 93d | - | - | ? | results/phase23_newvuln/93d_dynlib_info2_leak_20261028_211439.txt |
 | 2026-10-28 21:16 | 93a | - | - | ? | results/phase23_newvuln/93a_sndbuf_race_20261028_211607.txt |
@@ -2977,6 +3071,12 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-28 21:26 | 93a4 | - | - | ? | results/phase23_newvuln/93a4_sndbuf_simple_20261028_212618.txt |
 | 2026-10-28 21:28 | 93a5 | - | - | ? | results/phase23_newvuln/93a5_minimal_20261028_212835.txt |
 | 2026-10-28 21:29 | 93a4 | - | - | ? | results/phase23_newvuln/93a4_sndbuf_simple_20261028_212912.txt |
+| 2026-10-28 21:37 | 942a | - | - | ? | results/phase17_new_vectors/942a_sys620_attr_oracle_20261028_213746.txt |
+| 2026-10-28 21:37 | 943a | - | - | ? | results/phase17_new_vectors/943a_uninit_copyout_sweep_20261028_213753.txt |
+| 2026-10-28 21:38 | 943a | - | - | ? | results/phase17_new_vectors/943a_uninit_copyout_sweep_20261028_213802.txt |
+| 2026-10-28 21:38 | 944a | - | - | ? | results/phase17_new_vectors/944a_extattr_surface_20261028_213845.txt |
+| 2026-10-28 21:39 | 944a | - | - | ? | results/phase17_new_vectors/944a_extattr_surface_20261028_213908.txt |
+| 2026-10-28 21:43 | 945a | - | - | ? | results/phase17_new_vectors/945a_extattr_list_isolate_20261028_214351.txt |
 | 2026-10-28 21:48 | 947a | - | - | ? | results/phase17_new_vectors/947a_mlfs_surface_20261028_214831.txt |
 | 2026-10-28 21:48 | 947b | - | - | ? | results/phase17_new_vectors/947b_mlfs_inode_lifetime_20261028_214857.txt |
 | 2026-10-28 21:50 | 948a | - | - | ? | results/phase17_new_vectors/948a_aio_file_fd_20261028_215023.txt |
@@ -3001,354 +3101,27 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-28 22:33 | 94c | - | - | ? | results/phase23_newvuln/94c_aio_overlap_v2_20261028_223313.txt |
 | 2026-10-28 22:34 | 94c | - | - | ? | results/phase23_newvuln/94c_aio_overlap_v2_20261028_223427.txt |
 | 2026-10-28 22:36 | 94d | - | - | ? | results/phase23_newvuln/94d_aio_status_debug_20261028_223628.txt |
-| 2026-10-29 20:14 | 951a | - | - | ? | results/phase17_new_vectors/951a_mapfixed_over_exec_20261029_201443.txt |
-| 2026-10-29 20:16 | 952a | - | - | ? | results/phase17_new_vectors/952a_mapfixed_exec_spawn_20261029_201621.txt |
-| 2026-10-29 20:16 | 952a | - | - | ? | results/phase17_new_vectors/952a_mapfixed_exec_spawn_20261029_201641.txt |
-| 2026-10-29 20:19 | 953a | - | - | ? | results/phase17_new_vectors/953a_mapfixed_mprotect_x_20261029_201910.txt |
-| 2026-11-03 11:08 | p588 | - | - | ? | results/phase12_kernel_analysis/p588-constant-drain-lk-lc_20261103_110854.txt |
-| 2026-11-03 11:12 | p588 | - | - | ? | results/phase12_kernel_analysis/p588-constant-drain-lk-lc_20261103_111208.txt |
-| 2026-11-03 11:17 | p589 | - | - | ? | results/phase12_kernel_analysis/p589-find-libkernel-drain_20261103_111730.txt |
-| 2026-11-03 11:18 | p589 | - | - | ? | results/phase12_kernel_analysis/p589-find-libkernel-drain_20261103_111814.txt |
-| 2026-11-03 11:25 | p590 | - | - | ? | results/phase12_kernel_analysis/p590-lk-code-offset-drain_20261103_112532.txt |
-| 2026-11-03 11:26 | 975c | - | - | ? | results/phase17_new_vectors/975c_fcntl_fd_map_20261103_112621.txt |
-| 2026-11-03 11:26 | 975d | - | - | ? | results/phase17_new_vectors/975d_fd_identify_20261103_112648.txt |
-| 2026-11-03 11:27 | 975e | - | - | ? | results/phase17_new_vectors/975e_fd_peername_20261103_112723.txt |
-| 2026-11-03 11:28 | 976a | - | - | ? | results/phase17_new_vectors/976a_ioctl_real_fds_20261103_112812.txt |
-| 2026-11-03 11:29 | 977a | - | - | ? | results/phase17_new_vectors/977a_device_fd_mmap_20261103_112901.txt |
-| 2026-11-03 11:29 | 977b | - | - | ? | results/phase17_new_vectors/977b_fd18_content_20261103_112918.txt |
-| 2026-11-03 11:30 | 978a | - | - | ? | results/phase17_new_vectors/978a_dev_nodes_20261103_113020.txt |
-| 2026-11-03 11:40 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_114040.txt |
-| 2026-11-03 11:43 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_114347.txt |
-| 2026-11-03 11:46 | p591b | - | - | ? | results/phase12_kernel_analysis/p591b-child-thread-minimal_20261103_114658.txt |
-| 2026-11-03 11:50 | p591b | - | - | ? | results/phase12_kernel_analysis/p591b-child-thread-minimal_20261103_115041.txt |
-| 2026-11-03 11:55 | p591c | - | - | ? | results/phase12_kernel_analysis/p591c-thr-exit-only_20261103_115532.txt |
-| 2026-11-03 11:57 | p591c | - | - | ? | results/phase12_kernel_analysis/p591c-thr-exit-only_20261103_115748.txt |
-| 2026-11-03 11:58 | p591c | - | - | ? | results/phase12_kernel_analysis/p591c-thr-exit-only_20261103_115834.txt |
-| 2026-11-03 12:02 | p591c | - | - | ? | results/phase12_kernel_analysis/p591c-thr-exit-only_20261103_120201.txt |
-| 2026-11-03 12:04 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_120459.txt |
-| 2026-11-03 12:29 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_122942.txt |
-| 2026-11-03 12:33 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_123306.txt |
-| 2026-11-03 12:34 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_123423.txt |
-| 2026-11-03 12:35 | p591d | - | - | ? | results/phase12_kernel_analysis/p591d-native-multiarg_20261103_123533.txt |
-| 2026-11-03 12:38 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_123839.txt |
-| 2026-11-03 12:44 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_124431.txt |
-| 2026-11-03 13:36 | p588 | - | - | ? | results/phase13_webkit/p588-route-d-discriminator_20261103_133624.txt |
-| 2026-11-03 13:38 | p588b | - | - | ? | results/phase13_webkit/p588b-route-d-null-table_20261103_133856.txt |
-| 2026-11-03 13:48 | p588c | - | - | ? | results/phase13_webkit/p588c-second-walk-diag_20261103_134800.txt |
-| 2026-11-03 15:06 | 983a | - | - | ? | results/phase17_new_vectors/983a_opmc_index_bounds_20261103_150605.txt |
-| 2026-11-03 15:06 | 983b | - | - | ? | results/phase17_new_vectors/983b_opmc_value_mask_20261103_150650.txt |
-| 2026-11-03 15:08 | 984a | - | - | ? | results/phase17_new_vectors/984a_sys605_arg2_20261103_150821.txt |
-| 2026-11-03 15:11 | 985a | - | - | ? | results/phase17_new_vectors/985a_device_fd_io_20261103_151106.txt |
-| 2026-11-03 15:26 | 986a | - | - | ? | results/phase17_new_vectors/986a_vm_prot_kernel_probe_20261103_152645.txt |
-| 2026-11-03 15:31 | 987a | - | - | ? | results/phase17_new_vectors/987a_loader_source_extract_20261103_153117.txt |
-| 2026-11-03 15:32 | 988a | - | - | ? | results/phase17_new_vectors/988a_fault_channel_20261103_153229.txt |
-| 2026-11-03 15:38 | 989a | - | - | ? | results/phase17_new_vectors/989a_shared_maxprot_20261103_153858.txt |
-| 2026-11-03 15:39 | 989b | - | - | ? | results/phase17_new_vectors/989b_shared_maxprot_fixed_20261103_153943.txt |
-| 2026-11-03 16:28 | 992a | - | - | ? | results/phase17_new_vectors/992a_loader_globals_20261103_162806.txt |
-| 2026-11-03 16:29 | 993b | - | - | ? | results/phase17_new_vectors/993b_chain_selftest_20261103_162932.txt |
-| 2026-11-03 16:31 | 993c | - | - | ? | results/phase17_new_vectors/993c_frame_dump_20261103_163122.txt |
-| 2026-11-03 16:32 | 994a | - | - | ? | results/phase17_new_vectors/994a_handler_registers_20261103_163210.txt |
-| 2026-11-03 16:32 | 995a | - | - | ? | results/phase17_new_vectors/995a_fault_class_dump_20261103_163237.txt |
-| 2026-11-03 16:33 | 995a | - | - | ? | results/phase17_new_vectors/995a_fault_class_dump_20261103_163314.txt |
-| 2026-11-03 16:34 | 995a | - | - | ? | results/phase17_new_vectors/995a_fault_class_dump_20261103_163437.txt |
-| 2026-11-03 16:37 | 996a | - | - | ? | results/phase17_new_vectors/996a_fault_code_oracle_20261103_163711.txt |
-| 2026-11-03 16:38 | 997a | - | - | ? | results/phase17_new_vectors/997a_child_fault_survival_20261103_163808.txt |
-| 2026-11-03 16:40 | 998a | - | - | ? | results/phase17_new_vectors/998a_fault_scan_loop_20261103_164018.txt |
-| 2026-11-03 16:41 | 999a | - | - | ? | results/phase17_new_vectors/999a_handler_exit_test_20261103_164158.txt |
-| 2026-11-03 16:42 | 999a | - | - | ? | results/phase17_new_vectors/999a_handler_exit_test_20261103_164227.txt |
-| 2026-11-03 16:45 | 999a | - | - | ? | results/phase17_new_vectors/999a_handler_exit_test_20261103_164532.txt |
-| 2026-11-03 16:46 | 1000a | - | - | ? | results/phase17_new_vectors/1000a_fault_scan_20261103_164605.txt |
-| 2026-11-03 16:46 | 1000a | - | - | ? | results/phase17_new_vectors/1000a_fault_scan_20261103_164641.txt |
-| 2026-11-03 16:48 | 1001a | - | - | ? | results/phase17_new_vectors/1001a_kernel_map_sweep_20261103_164811.txt |
-| 2026-11-03 16:50 | 1002a | - | - | ? | results/phase17_new_vectors/1002a_kernel_base_edges_20261103_165031.txt |
-| 2026-11-03 16:51 | 1003a | - | - | ? | results/phase17_new_vectors/1003a_kva_layout_20261103_165133.txt |
-| 2026-11-03 16:52 | 1003b | - | - | ? | results/phase17_new_vectors/1003b_below_kernel_20261103_165225.txt |
-| 2026-11-03 16:56 | 1001a | - | - | ? | results/phase17_new_vectors/1001a_kernel_map_sweep_20261103_165604.txt |
-| 2026-11-03 16:57 | 1004a | - | - | ? | results/phase17_new_vectors/1004a_kernel_half_sweep_20261103_165726.txt |
-| 2026-11-03 17:00 | 1005a | - | - | ? | results/phase17_new_vectors/1005a_postboot_edges_20261103_170022.txt |
-| 2026-11-03 17:00 | 1006a | - | - | ? | results/phase17_new_vectors/1006a_kernel_read_probe_20261103_170042.txt |
-| 2026-11-03 17:01 | 1006a | - | - | ? | results/phase17_new_vectors/1006a_kernel_read_probe_20261103_170148.txt |
-| 2026-11-03 17:10 | 1008a | - | - | ? | results/phase17_new_vectors/1008a_cpl_test_20261103_171024.txt |
-| 2026-11-03 17:11 | 1008a | - | - | ? | results/phase17_new_vectors/1008a_cpl_test_20261103_171134.txt |
-| 2026-11-04 02:37 | p598v7 | - | - | ? | results/phase13_webkit/p598v7-layout-probe_20261104_023708.txt |
-| 2026-11-04 03:39 | p598v8 | - | - | ? | results/phase13_webkit/p598v8-zero-seed_20261104_033947.txt |
-| 2026-11-04 04:01 | p599v1v2 | - | - | ? | results/phase13_webkit/p599v1v2-gc-destructor_20261104_040100.txt |
-| 2026-11-04 05:00 | p599v4 | - | - | ? | results/phase13_webkit/p599v4-gc-destructor-forge_20261104_050000.txt |
-| 2026-11-04 05:15 | p599v4f | - | - | ? | results/phase13_webkit/p599v4f-two-phase-uaf_20261104_051500.txt |
-| 2026-11-04 05:44 | p599v4i | - | - | ? | results/phase13_webkit/p599v4i-null-spray-test_20261104_054400.txt |
-| 2026-11-04 06:23 | p600 | - | - | ? | results/phase13_webkit/p600-butterfly-gigacage_20261104_062300.txt |
-| 2026-11-04 06:36 | p601 | - | - | ? | results/phase13_webkit/p601-dataview-overflow-wasm_20261104_063643.txt |
-| 2026-11-04 06:42 | p602 | - | - | ? | results/phase13_webkit/p602-jit-flattendict_20261104_064226.txt |
-| 2026-11-04 06:44 | p602b | - | - | ? | results/phase13_webkit/p602b-aggressive-flatten_20261104_064444.txt |
-| 2026-11-04 07:04 | p604 | - | - | ? | results/phase13_webkit/p604-dfg-nan-confusion_20261104_070408.txt |
-| 2026-11-04 07:10 | p605 | - | - | ? | results/phase13_webkit/p605-dfg-type-confusion_20261104_071039.txt |
-| 2026-11-04 07:29 | p606 | - | - | ? | results/phase13_webkit/p606-cve-2024-23222-race_20261104_072900.txt |
-| 2026-11-04 07:38 | p607 | - | - | ? | results/phase13_webkit/p607-dfg-race-fine_20261104_073800.txt |
-| 2026-11-04 08:23 | p608h | - | - | ? | results/phase13_webkit/p608h_fine_iteration_20261104_082316.txt |
-| 2026-11-04 08:26 | p608i | - | - | ? | results/phase13_webkit/p608i_ultra_fine_20261104_082631.txt |
-| 2026-11-04 08:28 | p608j | - | - | ? | results/phase13_webkit/p608j_single_iteration_20261104_082857.txt |
-| 2026-11-04 08:30 | p608k | - | - | ? | results/phase13_webkit/p608k_gc_force_20261104_083056.txt |
-| 2026-11-04 08:32 | p608l | - | - | ? | results/phase13_webkit/p608l_gc_timing_20261104_083243.txt |
-| 2026-11-04 08:34 | p608m | - | - | ? | results/phase13_webkit/p608m_accum_threshold_20261104_083458.txt |
-| 2026-11-04 08:39 | p608n | - | - | ? | results/phase13_webkit/p608n_burst_vs_count_20261104_083956.txt |
-| 2026-11-04 08:42 | p608o | - | - | ? | results/phase13_webkit/p608o_single_function_20261104_084251.txt |
-| 2026-11-04 08:52 | p608p | - | - | ? | results/phase13_webkit/p608p_no_dfg_20261104_085200.txt |
-| 2026-11-04 08:52 | p608q | - | - | ? | results/phase13_webkit/p608q_no_dfg_fine_20261104_085200.txt |
-| 2026-11-04 08:55 | p608r | - | - | ? | results/phase13_webkit/p608r_resizable_vs_normal_20261104_085500.txt |
-| 2026-11-04 09:04 | p608s | - | - | ? | results/phase13_webkit/p608s_corruption_detect_20261104_090400.txt |
-| 2026-11-04 09:47 | p609 | - | - | ? | results/phase13_webkit/p609_webp_vuln_test_20261104_094700.txt |
-| 2026-11-04 09:59 | p609b | - | - | ? | results/phase13_webkit/p609b_webp_oom_discriminate_20261104_095945.txt |
-| 2026-11-04 10:14 | p610 | - | - | ? | results/phase13_webkit/p610_png_heap_read_20261104_101400.txt |
-| 2026-11-04 10:35 | p611 | - | - | ? | results/phase13_webkit/p611_svg_filter_overread_20261104_103510.txt |
-| 2026-11-04 11:32 | p612 | - | - | ? | results/phase13_webkit/p612_t_determinism_20261104_113237.txt |
-| 2026-11-04 19:49 | p553 | - | - | ? | results/phase13_webkit/p553_canvas_uaf_rw_20261104_194910.txt |
-| 2026-11-04 19:54 | 1100a | - | - | ? | results/phase34_shm_race/1100a_shm_ftruncate_race_20261104_195438.txt |
-| 2026-11-04 19:56 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_195600.txt |
-| 2026-11-04 20:00 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_200010.txt |
-| 2026-11-04 20:00 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_200033.txt |
-| 2026-11-04 20:01 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_200149.txt |
-| 2026-11-04 20:02 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_200228.txt |
-| 2026-11-04 20:02 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_200258.txt |
-| 2026-11-04 20:03 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_200317.txt |
-| 2026-11-04 20:05 | 1100c | - | - | ? | results/phase34_shm_race/1100c_shm_race_lua_20261104_200512.txt |
-| 2026-11-04 20:08 | 1100d | - | - | ? | results/phase34_shm_race/1100d_shm_race_single_20261104_200815.txt |
-| 2026-11-04 20:09 | 1101a | - | - | ? | results/phase34_shm_race/1101a_pipe2_sendfile_race_20261104_200908.txt |
-| 2026-11-04 20:21 | 1102b | - | - | ? | results/phase34_shm_race/1102b_shm_race_dword2_20261104_202110.txt |
-| 2026-11-04 20:28 | 1102c | - | - | ? | results/phase34_shm_race/1102c_shm_race_nodwq_20261104_202828.txt |
-| 2026-11-04 20:34 | 1102d | - | - | ? | results/phase34_shm_race/1102d_shm_race_fixed_20261104_203451.txt |
-| 2026-11-04 20:45 | 1104a | - | - | ? | results/phase34_shm_race/1104a_shm_truncread_test_20261104_204542.txt |
-| 2026-11-04 20:47 | 1105a | - | - | ? | results/phase34_shm_race/1105a_shm_race_native_20261104_204745.txt |
-| 2026-11-04 20:53 | 1106a | - | - | ? | results/phase34_shm_race/1106a_shm_race_tiny_20261104_205301.txt |
-| 2026-11-04 20:56 | 1107a | - | - | ? | results/phase34_shm_race/1107a_shm_384b_pattern_20261104_205628.txt |
-| 2026-11-04 20:57 | 1108a | - | - | ? | results/phase34_shm_race/1108a_shm_race_live_20261104_205725.txt |
-| 2026-11-04 20:58 | 1109a | - | - | ? | results/phase34_shm_race/1109a_shm_race_10k_20261104_205842.txt |
-| 2026-11-04 21:01 | 1110a | - | - | ? | results/phase34_shm_race/1110a_shm_race_wd_20261104_210120.txt |
-| 2026-11-04 21:06 | 1110a | - | - | ? | results/phase34_shm_race/1110a_shm_race_wd_20261104_210618.txt |
-| 2026-11-04 21:09 | 1111a | - | - | ? | results/phase34_shm_race/1111a_sendfile_ftrunc_race_20261104_210900.txt |
-| 2026-11-04 21:18 | 1113a | - | - | ? | results/phase34_shm_race/1113a_sendfile_sanity_20261104_211850.txt |
-| 2026-11-04 21:23 | 1114a | - | - | ? | results/phase34_shm_race/1114a_read_ftrunc_race_20261104_212359.txt |
-| 2026-11-04 22:09 | p595 | - | - | ? | results/phase13_webkit/p595-apng-overread_20261104_220908.txt |
-| 2026-11-04 22:49 | p622 | - | - | ? | results/phase13_webkit/p622-cve-2023-41993_20261104_224917.txt |
-| 2026-11-04 22:56 | p621 | - | - | ? | results/phase13_webkit/p621-cve-2024-44308_20261104_225617.txt |
-| 2026-11-04 23:07 | p620 | - | - | ? | results/phase13_webkit/p620-crash-backtrace_20261104_230750.txt |
-| 2026-11-04 23:13 | 1198a | - | - | ? | results/phase17_new_vectors/1198a_dynlib_get_info_ex_records_20261104_231354.txt |
-| 2026-11-04 23:18 | 1198b | - | - | ? | results/phase17_new_vectors/1198b_dynlib_get_info_ex_fixed_20261104_231800.txt |
-| 2026-11-04 23:42 | 1199a | - | - | ? | results/phase17_new_vectors/1199a_fault_oracle_kaslr_20261104_234210.txt |
-| 2026-11-04 23:44 | 1199b | - | - | ? | results/phase17_new_vectors/1199b_fault_oracle_upper_20261104_234410.txt |
-| 2026-11-04 23:54 | 1199c | - | - | ? | results/phase17_new_vectors/1199c_fault_oracle_edges_20261104_235448.txt |
-| 2026-11-05 01:50 | 1300a | - | - | ? | results/phase34_kread_survey/1300a_kread_survey_20261105_015027.txt |
-| 2026-11-05 01:55 | 1300b | - | - | ? | results/phase34_kread_survey/1300b_dlsym_real_handles_20261105_015555.txt |
-| 2026-11-05 05:14 | 1400a | - | - | ? | results/phase14_kernel_read/1400a_microarch_gadget_scan_20261105_051451.txt |
-| 2026-11-05 05:17 | 1400a | - | - | ? | results/phase14_kernel_read/1400a_microarch_gadget_scan_20261105_051711.txt |
-| 2026-11-05 05:19 | 1400a | - | - | ? | results/phase14_kernel_read/1400a_microarch_gadget_scan_20261105_051931.txt |
-| 2026-11-05 05:20 | 1400a | - | - | ? | results/phase14_kernel_read/1400a_microarch_gadget_scan_20261105_052053.txt |
-| 2026-11-05 05:24 | 1400a | - | - | ? | results/phase14_kernel_read/1400a_microarch_gadget_scan_20261105_052442.txt |
-| 2026-11-05 05:32 | 1400c | - | - | ? | results/phase14_kernel_read/1400c_rdtsc_ret_check_20261105_053235.txt |
-| 2026-11-05 05:36 | 1401a | - | - | ? | results/phase14_kernel_read/1401a_timing_primitives_20261105_053645.txt |
-| 2026-11-05 05:41 | 1402a | - | - | ? | results/phase14_kernel_read/1402a_rdtsc_child_thread_20261105_054111.txt |
-| 2026-11-05 05:52 | 1403a | - | - | ? | results/phase14_kernel_read/1403a_srop_rdtsc_20261105_055253.txt |
-| 2026-11-05 05:58 | 1403b | - | - | ? | results/phase14_kernel_read/1403b_child_rdtsc_20261105_055812.txt |
-| 2026-11-05 06:02 | 1403c | - | - | ? | results/phase14_kernel_read/1403c_child_rdtsc_v2_20261105_060202.txt |
-| 2026-11-05 06:04 | 1403c | - | - | ? | results/phase14_kernel_read/1403c_child_rdtsc_v2_20261105_060408.txt |
-| 2026-11-05 06:05 | 1403c | - | - | ? | results/phase14_kernel_read/1403c_child_rdtsc_v2_20261105_060544.txt |
-| 2026-11-05 06:14 | 1403d | - | - | ? | results/phase14_kernel_read/1403d_child_diag_20261105_061451.txt |
-| 2026-11-05 06:16 | 1403e | - | - | ? | results/phase14_kernel_read/1403e_rdtsc_timing_20261105_061659.txt |
-| 2026-11-05 06:20 | 1403f | - | - | ? | results/phase14_kernel_read/1403f_rdtsc_gadget_scan_20261105_062013.txt |
-| 2026-11-05 06:22 | 1403g | - | - | ? | results/phase14_kernel_read/1403g_gadget_scan_v2_20261105_062209.txt |
-| 2026-11-05 06:24 | 1403h | - | - | ? | results/phase14_kernel_read/1403h_gadget_scan_fast_20261105_062427.txt |
-| 2026-11-05 06:26 | 1403h | - | - | ? | results/phase14_kernel_read/1403h_gadget_scan_fast_20261105_062628.txt |
-| 2026-11-05 06:28 | 1403i | - | - | ? | results/phase14_kernel_read/1403i_text_boundary_20261105_062807.txt |
-| 2026-11-05 06:29 | 1403h | - | - | ? | results/phase14_kernel_read/1403h_gadget_scan_fast_20261105_062908.txt |
-| 2026-11-05 06:33 | 1403j | - | - | ? | results/phase14_kernel_read/1403j_check_gadgets_20261105_063316.txt |
-| 2026-11-05 06:34 | 1403k | - | - | ? | results/phase14_kernel_read/1403k_final_scan_20261105_063445.txt |
-| 2026-11-05 06:42 | 1403l | - | - | ? | results/phase14_kernel_read/1403l_loop_gadgets_20261105_064236.txt |
-| 2026-11-05 06:46 | 1403m | - | - | ? | results/phase14_kernel_read/1403m_timer_thread_20261105_064635.txt |
-| 2026-11-05 06:48 | 1403n | - | - | ? | results/phase14_kernel_read/1403n_read_gadgets_20261105_064837.txt |
-| 2026-11-05 06:49 | 1403n | - | - | ? | results/phase14_kernel_read/1403n_read_gadgets_20261105_064911.txt |
-| 2026-11-05 06:53 | 1403o | - | - | ? | results/phase14_kernel_read/1403o_rop_read_verify_20261105_065323.txt |
-| 2026-11-05 06:55 | 1403o | - | - | ? | results/phase14_kernel_read/1403o_rop_read_verify_20261105_065537.txt |
-| 2026-11-05 06:58 | 1403o | - | - | ? | results/phase14_kernel_read/1403o_rop_read_verify_20261105_065804.txt |
-| 2026-11-05 07:01 | 1403p | - | - | ? | results/phase14_kernel_read/1403p_minimal_reader_20261105_070100.txt |
-| 2026-11-05 07:02 | 1403p | - | - | ? | results/phase14_kernel_read/1403p_minimal_reader_20261105_070251.txt |
-| 2026-11-05 07:04 | 1403q | - | - | ? | results/phase14_kernel_read/1403q_rop_timing_20261105_070410.txt |
-| 2026-11-05 07:08 | 1403r | - | - | ? | results/phase14_kernel_read/1403r_timing_stats_20261105_070811.txt |
-| 2026-11-05 07:09 | 1403r | - | - | ? | results/phase14_kernel_read/1403r_timing_stats_20261105_070936.txt |
-| 2026-11-05 07:25 | 1404a | - | - | ? | results/phase14_kernel_read/1404a_aio669_count_boundary_20261105_072539.txt |
-| 2026-11-05 07:33 | 1404b | - | - | ? | results/phase14_kernel_read/1404b_dev_read_survey_20261105_073324.txt |
-| 2026-11-05 07:40 | 1404c | - | - | ? | results/phase14_kernel_read/1404c_dev_usb_deep_20261105_074013.txt |
-| 2026-11-05 07:49 | p637 | - | - | ? | results/phase13_webkit/p637_cve_2025_31277_regexp_habt_20261105_074954.txt |
-| 2026-11-05 07:58 | p638 | - | - | ? | results/phase13_webkit/p638_cve_2025_31277_escalate_20261105_075839.txt |
-| 2026-11-05 08:04 | 93c6 | - | - | ? | results/phase23_newvuln/93c6_sndbuf_exploit_20261105_080421.txt |
-| 2026-11-05 08:06 | p639 | - | - | ? | results/phase13_webkit/p639_habt_hole_write_discriminator_20261105_080658.txt |
-| 2026-11-05 08:09 | 93c6 | - | - | ? | results/phase23_newvuln/93c6_sndbuf_exploit_20261105_080942.txt |
-| 2026-11-05 08:09 | p640 | - | - | ? | results/phase13_webkit/p640_cross_realm_double_habt_20261105_080944.txt |
-| 2026-11-05 08:11 | 93c6 | - | - | ? | results/phase23_newvuln/93c6_sndbuf_exploit_20261105_081149.txt |
-| 2026-11-05 08:15 | 93c7 | - | - | ? | results/phase34_shm_race/93c7_pipe2_shm_race_20261105_081517.txt |
-| 2026-11-05 08:18 | 93c8 | - | - | ? | results/phase34_shm_race/93c8_socket_race_deep_20261105_081802.txt |
-| 2026-11-05 08:19 | 93c9 | - | - | ? | results/phase34_shm_race/93c9_poll_close_uaf_20261105_081916.txt |
-| 2026-11-05 08:27 | 93d0 | - | - | ? | results/phase34_shm_race/93d0_dual_child_race_20261105_082719.txt |
-| 2026-11-05 08:31 | p642 | - | - | ? | results/phase13_webkit/p642_relapse_primitives_test_20261105_083113.txt |
-| 2026-11-05 08:34 | p641 | - | - | ? | results/phase13_webkit/p641_canvas2d_uaf_stale_read_20261105_083402.txt |
-| 2026-11-05 08:41 | p643 | - | - | ? | results/phase13_webkit/p643_cve_2018_4233_createthis_20261105_084145.txt |
-| 2026-11-05 08:43 | p644 | - | - | ? | results/phase13_webkit/p644_cve_2021_1789_enumerator_oob_20261105_084312.txt |
-| 2026-11-05 08:45 | 93d1 | - | - | ? | results/phase34_shm_race/93d1_aio_heap_overflow_20261105_084526.txt |
-| 2026-11-05 08:48 | p643v2 | - | - | ? | results/phase13_webkit/p643v2_cve_2018_4233_createthis_v2_20261105_084820.txt |
-| 2026-11-05 08:50 | 93d2 | - | - | ? | results/phase34_shm_race/93d2_vm_race_deep_20261105_085059.txt |
-| 2026-11-05 08:50 | p645 | - | - | ? | results/phase13_webkit/p645_cve_2020_9802_arithnegate_oob_20261105_085056.txt |
-| 2026-11-05 08:53 | p646 | - | - | ? | results/phase13_webkit/p646_cve_2019_8623_licm_uninit_20261105_085344.txt |
-| 2026-11-05 08:55 | 93d3 | - | - | ? | results/phase34_shm_race/93d3_kevent_sony_fuzz_20261105_085507.txt |
-| 2026-11-05 08:56 | 93d4 | - | - | ? | results/phase34_shm_race/93d4_handle_race_20261105_085636.txt |
-| 2026-11-05 09:05 | 93d5 | - | - | ? | results/phase34_shm_race/93d5_rack_tcp_probe_20261105_090502.txt |
-| 2026-11-05 09:06 | 93d6 | - | - | ? | results/phase34_shm_race/93d6_dev_mmap_scan_20261105_090649.txt |
-| 2026-11-05 09:07 | 1199d | - | - | ? | results/phase9_kaslr_defeat/1199d-spectre-prerequisites_20261105_090708.txt |
-| 2026-11-05 09:08 | 1199e | - | - | ? | results/phase9_kaslr_defeat/1199e-spectre-gadget-fast_20261105_090851.txt |
-| 2026-11-05 09:08 | 93d7 | - | - | ? | results/phase34_shm_race/93d7_dev_mmap_safe_20261105_090850.txt |
-| 2026-11-05 09:10 | 93d8 | - | - | ? | results/phase34_shm_race/93d8_mmap_noread_20261105_091044.txt |
-| 2026-11-05 09:12 | 1199f | - | - | ? | results/phase9_kaslr_defeat/1199f-rdtsc-context_20261105_091213.txt |
-| 2026-11-05 09:15 | 93d9 | - | - | ? | results/phase34_shm_race/93d9_camera_child_read_20261105_091523.txt |
-| 2026-11-05 09:20 | 1199g | - | - | ? | results/phase9_kaslr_defeat/1199g-timer-resolution_20261105_092010.txt |
-| 2026-11-05 09:22 | 1199h | - | - | ? | results/phase9_kaslr_defeat/1199h-read-gadgets_20261105_092247.txt |
-| 2026-11-05 09:30 | 1199i | - | - | ? | results/phase9_kaslr_defeat/1199i-counting-thread-poc_20261105_093032.txt |
-| 2026-11-05 09:34 | 1199j | - | - | ? | results/phase9_kaslr_defeat/1199j-counting-thread-thr-new_20261105_093412.txt |
-| 2026-11-05 11:14 | 93e2 | - | - | ? | results/phase34_shm_race/93e2_poll_close_race_20261105_111424.txt |
-| 2026-11-05 11:16 | 93e3 | - | - | ? | results/phase34_shm_race/93e3_poll_uaf_tighten_20261105_111627.txt |
-| 2026-11-05 11:19 | 93e4 | - | - | ? | results/phase34_shm_race/93e4_kqueue_close_race_20261105_111901.txt |
-| 2026-11-05 11:23 | 93e5 | - | - | ? | results/phase34_shm_race/93e5_close_dup2_race_20261105_112333.txt |
-| 2026-11-05 12:18 | 93e8 | - | - | ? | results/phase34_shm_race/93e8_close_race_diagnostic_20261105_121818.txt |
-| 2026-11-05 12:21 | 93e9 | - | - | ? | results/phase34_shm_race/93e9_close_race_delayed_20261105_122100.txt |
-| 2026-11-05 12:22 | 93f | - | - | ? | results/phase34_shm_race/93f_blocking_close_race_20261105_122232.txt |
-| 2026-11-05 12:24 | 94a | - | - | ? | results/phase34_shm_race/94a_shm_ftruncate_race_20261105_122406.txt |
-| 2026-11-05 12:26 | 94b | - | - | ? | results/phase34_shm_race/94b_sendfile_truncate_race_20261105_122629.txt |
-| 2026-11-05 12:48 | 94c | - | - | ? | results/phase34_shm_race/94c_sendfile_behavior_20261105_124858.txt |
-| 2026-11-05 13:12 | 95a | - | - | ? | results/phase34_shm_race/95a_setitimer_watchdog_20261105_131221.txt |
-| 2026-11-05 13:14 | 94d | - | - | ? | results/phase34_shm_race/94d_sendfile_tcp_race_20261105_131429.txt |
-| 2026-11-05 13:19 | 96a | - | - | ? | results/phase34_shm_race/96a_gc_ioctl_close_race_20261105_131911.txt |
-| 2026-11-05 13:25 | 96a | - | - | ? | results/phase34_shm_race/96a_gc_ioctl_close_race_20261105_132554.txt |
-| 2026-11-05 13:27 | 97a | - | - | ? | results/phase34_shm_race/97a_shm_ftruncate_mmap_race_20261105_132700.txt |
-| 2026-11-05 14:01 | 98a | - | - | ? | results/phase34_shm_race/98a_mmap_munmap_race_20261105_140102.txt |
-| 2026-11-05 14:07 | 98a | - | - | ? | results/phase34_shm_race/98a_mmap_munmap_race_20261105_140715.txt |
-| 2026-11-05 14:09 | 98b | - | - | ? | results/phase34_shm_race/98b_mmap_munmap_race_v2_20261105_140924.txt |
-| 2026-11-05 14:13 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_141334.txt |
-| 2026-11-05 14:24 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_142445.txt |
-| 2026-11-05 14:32 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_143249.txt |
-| 2026-11-05 14:35 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_143542.txt |
-| 2026-11-05 14:40 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_144026.txt |
-| 2026-11-05 14:44 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_144459.txt |
-| 2026-11-05 14:49 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_144943.txt |
-| 2026-11-05 14:56 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_145638.txt |
-| 2026-11-05 14:59 | p570 | - | - | ? | results/phase13_webkit/p570_browser_launch_20261105_145944.txt |
-| 2026-11-05 15:06 | 1199l | - | - | ? | results/phase9_kaslr_defeat/1199l-counting-timer_20261105_150604.txt |
-| 2026-11-05 15:08 | 1199l | - | - | ? | results/phase9_kaslr_defeat/1199l-counting-timer_20261105_150825.txt |
-| 2026-11-05 15:09 | 1199l | - | - | ? | results/phase9_kaslr_defeat/1199l-counting-timer_20261105_150946.txt |
-| 2026-11-05 15:12 | 1199l | - | - | ? | results/phase9_kaslr_defeat/1199l-counting-timer_20261105_151235.txt |
-| 2026-11-05 15:16 | 1199m | - | - | ? | results/phase9_kaslr_defeat/1199m-cache-timing_20261105_151615.txt |
-| 2026-11-05 15:29 | p572 | - | - | ? | results/p572_browser_scan_20261105_152941.txt |
-| 2026-11-05 15:30 | 1199n | - | - | ? | results/phase9_kaslr_defeat/1199n-kernel-cache-footprint_20261105_153031.txt |
-| 2026-11-05 15:34 | p573 | - | - | ? | results/p573_browser_launch_20261105_153403.txt |
-| 2026-11-05 15:35 | 1199o | - | - | ? | results/phase9_kaslr_defeat/1199o-spectre-v1-discriminator_20261105_153500.txt |
-| 2026-11-05 15:37 | p574 | - | - | ? | results/p574_sysservice_exports_20261105_153706.txt |
-| 2026-11-05 15:38 | p575 | - | - | ? | results/p575_lua_api_scan_20261105_153822.txt |
-| 2026-11-05 15:39 | 1199p | - | - | ? | results/phase9_kaslr_defeat/1199p-spectre-oob-range_20261105_153930.txt |
-| 2026-11-05 15:39 | p576 | - | - | ? | results/p576_dlsym_browser_20261105_153926.txt |
-| 2026-11-05 15:40 | p577 | - | - | ? | results/p577_raw_dlsym_20261105_154021.txt |
-| 2026-11-05 15:40 | p578 | - | - | ? | results/p578_kernel_rw_check_20261105_154052.txt |
-| 2026-11-05 15:41 | p579 | - | - | ? | results/p579_ipv6_exploit_20261105_154129.txt |
-| 2026-11-05 15:42 | p580 | - | - | ? | results/p580_fw_offsets_20261105_154208.txt |
-| 2026-11-05 15:42 | p581 | - | - | ? | results/p581_ofiles_setup_20261105_154259.txt |
-| 2026-11-05 15:44 | p582 | - | - | ? | results/p582_page_walk_20261105_154401.txt |
-| 2026-11-05 15:48 | 1199q | - | - | ? | results/phase9_kaslr_defeat/1199q-spectre-fstat-fd_20261105_154802.txt |
-| 2026-11-05 15:48 | p583 | - | - | ? | results/p583_kernel_lua_dump_20261105_154827.txt |
-| 2026-11-05 15:49 | p584 | - | - | ? | results/p584_full_kernel_lua_20261105_154921.txt |
-| 2026-11-05 15:50 | p585 | - | - | ? | results/p585_find_exploit_20261105_155031.txt |
-| 2026-11-05 15:52 | p586 | - | - | ? | results/p586_launch_browser_20261105_155203.txt |
-| 2026-11-05 15:54 | p587 | - | - | ? | results/p587_ipv6_race_20261105_155414.txt |
-| 2026-11-05 21:34 | 1199a | - | - | ? | results/1199a_20261105_213431.txt |
-| 2026-11-06 00:06 | 500a | - | - | ? | results/phase23_cve_2026/500a_poll_close_race_20261106_000628.txt |
-| 2026-11-06 00:09 | 500b | - | - | ? | results/phase23_cve_2026/500b_poll_close_minimal_20261106_000923.txt |
-| 2026-11-06 00:23 | 500c | - | - | ? | results/phase23_cve_2026/500c_poll_close_gated_20261106_002340.txt |
-| 2026-11-06 00:27 | 500d | - | - | ? | results/phase23_cve_2026/500d_poll_close_spray_20261106_002740.txt |
-| 2026-11-06 00:32 | 500e | - | - | ? | results/phase23_cve_2026/500e_poll_close_doublepoll_20261106_003229.txt |
-| 2026-11-06 00:35 | 500e | - | - | ? | results/phase23_cve_2026/500e_poll_close_doublepoll_20261106_003546.txt |
-| 2026-11-06 01:11 | 500f | - | - | ? | results/phase23_cve_2026/500f_kqueue_crosszone_spray_20261106_011110.txt |
-| 2026-11-06 01:15 | 500g | - | - | ? | results/phase23_cve_2026/500g_sockopt_spray_sweep_20261106_011530.txt |
-| 2026-11-06 01:25 | 500h | - | - | ? | results/phase23_cve_2026/500h_recvmsg_iov_spray_20261106_012529.txt |
-| 2026-11-06 01:46 | 500i | - | - | ? | results/phase23_cve_2026/500i_si_mtx_offset_scan_20261106_014631.txt |
-| 2026-11-06 01:57 | 500j | - | - | ? | results/phase23_cve_2026/500j_precision_retest_20261106_015755.txt |
-| 2026-11-06 02:13 | 500k | - | - | ? | results/phase23_cve_2026/500k_crash_oracle_20261106_021322.txt |
-| 2026-11-06 02:25 | 500l | - | - | ? | results/phase23_cve_2026/500l_page_level_spray_20261106_022538.txt |
-| 2026-11-06 02:31 | 500m | - | - | ? | results/phase23_cve_2026/500m_multisize_spray_20261106_023158.txt |
-| 2026-11-06 04:04 | 500n | - | - | ? | results/phase23_cve_2026/500n_same_cpu_readback_oracle_20261106_040421.txt |
-| 2026-11-06 04:11 | 500n | - | - | ? | results/phase23_cve_2026/500n_same_cpu_readback_oracle_20261106_041102.txt |
-| 2026-11-06 04:53 | 500o | - | - | ? | results/phase23_cve_2026/500o_safe_reclaim_oracle_20261106_045302.txt |
-| 2026-10-26 18:50 | ping | - | - | ? | results/ping_20261026_185034.txt |
-| 2026-10-27 15:42 | 887a | - | - | ? | results/phase17_new_vectors/887a_sys637_self_gate_20261027_154234.txt |
-| 2026-10-27 15:43 | 888a | - | - | ? | results/phase17_new_vectors/888a_sys637_cross_target_20261027_154328.txt |
-| 2026-10-27 15:43 | 889a | - | - | ? | results/phase17_new_vectors/889a_mmap_arena_control_20261027_154349.txt |
-| 2026-10-27 15:44 | 890a | - | - | ? | results/phase17_new_vectors/890a_mmap_capacity_20261027_154417.txt |
-| 2026-10-27 15:59 | 891a | - | - | ? | results/phase17_new_vectors/891a_gate_free_branches_20261027_155950.txt |
-| 2026-10-27 16:01 | 892a | - | - | ? | results/phase17_new_vectors/892a_sys619_sweep_20261027_160132.txt |
-| 2026-10-27 16:04 | 893a | - | - | ? | results/phase17_new_vectors/893a_sys616_name_read_20261027_160401.txt |
-| 2026-10-27 16:22 | 894a | - | - | ? | results/phase17_new_vectors/894a_aio_poll_delete_twice_20261027_162214.txt |
-| 2026-10-27 16:24 | 895a | - | - | ? | results/phase17_new_vectors/895a_aio_delete_race_threads_20261027_162413.txt |
-| 2026-10-27 16:28 | 896a | - | - | ? | results/phase17_new_vectors/896a_aio_delete_race_clean_20261027_162858.txt |
-| 2026-10-27 16:36 | 898a | - | - | ? | results/phase17_new_vectors/898a_aio_stage_bisect_20261027_163638.txt |
-| 2026-10-27 16:44 | 901a | - | - | ? | results/phase17_new_vectors/901a_aio_scope_asymmetry_20261027_164457.txt |
-| 2026-10-27 16:45 | 901a | - | - | ? | results/phase17_new_vectors/901a_aio_scope_asymmetry_20261027_164525.txt |
-| 2026-10-27 17:13 | 902a | - | - | ? | results/phase17_new_vectors/902a_aio_child_delete_only_20261027_171312.txt |
-| 2026-10-27 17:13 | 902a | - | - | ? | results/phase17_new_vectors/902a_aio_child_delete_only_20261027_171324.txt |
-| 2026-10-27 17:14 | 902a | - | - | ? | results/phase17_new_vectors/902a_aio_child_delete_only_20261027_171456.txt |
-| 2026-10-27 17:37 | 902b | - | - | ? | results/phase17_new_vectors/902b_aio_child_control_20261027_173745.txt |
-| 2026-10-27 17:44 | 903a | - | - | ? | results/phase17_new_vectors/903a_alloc_type_20261027_174449.txt |
-| 2026-10-27 17:45 | 903b | - | - | ? | results/phase17_new_vectors/903b_child_instrumented_20261027_174540.txt |
-| 2026-10-27 18:00 | 904a | - | - | ? | results/phase17_new_vectors/904a_spawn_minimal_20261027_180059.txt |
-| 2026-10-27 18:01 | 904b | - | - | ? | results/phase17_new_vectors/904b_child_delete_minimal_20261027_180120.txt |
-| 2026-10-27 18:01 | 904b | - | - | ? | results/phase17_new_vectors/904b_child_delete_minimal_20261027_180129.txt |
-| 2026-10-27 18:02 | 905a | - | - | ? | results/phase17_new_vectors/905a_aio_double_delete_race_20261027_180233.txt |
-| 2026-10-27 18:08 | 906a | - | - | ? | results/phase17_new_vectors/906a_aio_double_delete_sentinel_20261027_180859.txt |
-| 2026-10-27 18:22 | 907a | - | - | ? | results/phase17_new_vectors/907a_thread_exhaustion_20261027_182220.txt |
-| 2026-10-27 18:36 | 908a | - | - | ? | results/phase17_new_vectors/908a_child_no_stub_20261027_183640.txt |
-| 2026-10-27 18:46 | 913a | - | - | ? | results/phase17_new_vectors/913a_sync_gadget_scan_20261027_184607.txt |
-| 2026-10-27 18:46 | 913b | - | - | ? | results/phase17_new_vectors/913b_selfloop_scan_20261027_184626.txt |
-| 2026-10-27 18:47 | 914a | - | - | ? | results/phase17_new_vectors/914a_aio_storm_128_20261027_184724.txt |
-| 2026-10-27 19:13 | 915a | - | - | ? | results/phase17_new_vectors/915a_aio_waiter_delete_20261027_191334.txt |
-| 2026-10-27 19:14 | 916a | - | - | ? | results/phase17_new_vectors/916a_aio_completion_race_20261027_191426.txt |
-| 2026-10-27 19:46 | 917a | - | - | ? | results/phase17_new_vectors/917a_aio_capture_wait_ret_20261027_194605.txt |
-| 2026-10-27 19:50 | 920a | - | - | ? | results/phase17_new_vectors/920a_aio_delete_mismatch_20261027_195014.txt |
-| 2026-10-27 19:57 | 921a | - | - | ? | results/phase17_new_vectors/921a_aio_delete_count_sweep_20261027_195732.txt |
-| 2026-10-27 19:58 | 924a | - | - | ? | results/phase17_new_vectors/924a_aio_stale_gen_20261027_195817.txt |
-| 2026-10-28 19:06 | 58d | - | - | ? | results/phase15_native_sysent/58d_shm_sendfile_reachability_20261028_190649.txt |
-| 2026-10-28 19:11 | canary | - | - | ? | results/canary_20261028_191120.txt |
-| 2026-10-28 19:12 | 78d | - | - | ? | results/phase16_thr_create_crash/78d_kevent_evfilt_proc_20261028_191208.txt |
-| 2026-10-28 19:26 | 88b | - | - | ? | results/phase17_new_vectors/88b_handle_typing_20261028_192633.txt |
-| 2026-10-28 19:27 | 88c | - | - | ? | results/phase17_new_vectors/88c_ef_shapes_20261028_192735.txt |
-| 2026-10-28 19:34 | 557a | - | - | ? | results/phase17_new_vectors/557a_what_creates_20261028_193403.txt |
-| 2026-10-28 19:34 | 557b | - | - | ? | results/phase17_new_vectors/557b_name_lifetime_20261028_193442.txt |
-| 2026-10-28 19:35 | 557c | - | - | ? | results/phase17_new_vectors/557c_stale_name_kernel_20261028_193539.txt |
-| 2026-10-28 19:37 | 557d | - | - | ? | results/phase17_new_vectors/557d_name_length_20261028_193749.txt |
-| 2026-10-28 19:39 | 50f | - | - | ? | results/phase11_network_attacks/50f_ipv6_cmsg_20261028_193913.txt |
-| 2026-10-28 19:39 | 50g | - | - | ? | results/phase11_network_attacks/50g_ipv6_cmsg_sizes_20261028_193956.txt |
-| 2026-10-28 19:40 | 50h | - | - | ? | results/phase11_network_attacks/50h_ipv6_cmsg_bound_20261028_194041.txt |
-| 2026-10-28 19:41 | 50i | - | - | ? | results/phase11_network_attacks/50i_ipv6_sendmsg_plain_20261028_194127.txt |
-| 2026-10-28 19:42 | 50j | - | - | ? | results/phase11_network_attacks/50j_ipv6_opt_map_20261028_194207.txt |
-| 2026-10-28 19:43 | 50k | - | - | ? | results/phase11_network_attacks/50k_ipv6_cmsg_validate_20261028_194333.txt |
-| 2026-10-28 19:44 | 50l | - | - | ? | results/phase11_network_attacks/50l_ipv6_cmsg_correct_20261028_194441.txt |
-| 2026-10-28 19:45 | 50m | - | - | ? | results/phase11_network_attacks/50m_ipv6_2292_cmsg_20261028_194513.txt |
-| 2026-10-28 19:45 | 50n | - | - | ? | results/phase11_network_attacks/50n_ipv6_sticky_2292_20261028_194547.txt |
-| 2026-10-28 20:43 | 98a | - | - | ? | results/phase17_new_vectors/98a_gpu_pte_wxbypass_20261028_204352.txt |
-| 2026-10-28 20:44 | 98b | - | - | ? | results/phase17_new_vectors/98b_secB_20261028_204403.txt |
-| 2026-10-28 20:52 | 114a | - | - | ? | results/phase17_new_vectors/114a_gpu_mmap_alias_race_20261028_205250.txt |
-| 2026-10-28 20:52 | 93a | - | - | ? | results/phase17_new_vectors/93a_gpu_vm_range_ops_20261028_205225.txt |
-| 2026-10-28 20:52 | 99a | - | - | ? | results/phase17_new_vectors/99a_hw_write_vm_selfmod_20261028_205232.txt |
-| 2026-10-28 20:52 | 99b | - | - | ? | results/phase17_new_vectors/99b_secB_20261028_205244.txt |
-| 2026-10-28 20:53 | 114a | - | - | ? | results/phase17_new_vectors/114a_gpu_mmap_alias_race_20261028_205304.txt |
-| 2026-10-28 20:53 | 114a | - | - | ? | results/phase17_new_vectors/114a_gpu_mmap_alias_race_20261028_205313.txt |
-| 2026-10-28 20:53 | 114b | - | - | ? | results/phase17_new_vectors/114b_secB_20261028_205338.txt |
-| 2026-10-28 21:37 | 942a | - | - | ? | results/phase17_new_vectors/942a_sys620_attr_oracle_20261028_213746.txt |
-| 2026-10-28 21:37 | 943a | - | - | ? | results/phase17_new_vectors/943a_uninit_copyout_sweep_20261028_213753.txt |
-| 2026-10-28 21:38 | 943a | - | - | ? | results/phase17_new_vectors/943a_uninit_copyout_sweep_20261028_213802.txt |
-| 2026-10-28 21:38 | 944a | - | - | ? | results/phase17_new_vectors/944a_extattr_surface_20261028_213845.txt |
-| 2026-10-28 21:39 | 944a | - | - | ? | results/phase17_new_vectors/944a_extattr_surface_20261028_213908.txt |
-| 2026-10-28 21:43 | 945a | - | - | ? | results/phase17_new_vectors/945a_extattr_list_isolate_20261028_214351.txt |
+| 2026-10-29 | v674 | - | - | ? | results/phase13_webkit/v674_canvas_api_info_leak_20261029.txt |
+| 2026-10-29 | v674b | - | - | ? | results/phase13_webkit/v674b_apng_decoder_overread_20261029.txt |
+| 2026-10-29 | v675 | - | - | ? | results/phase13_webkit/v675_same_type_alias_baseline_20261029.txt |
+| 2026-10-29 | v676 | - | - | ? | results/phase13_webkit/v676_ab_spray_miss_20261029.txt |
+| 2026-10-29 | v677 | - | - | ? | results/phase13_webkit/v677_gc_pressure_free_20261029.txt |
+| 2026-10-29 | v677b | - | - | ? | results/phase13_webkit/v677b_gc_pressure_variant_b_20261029.txt |
+| 2026-10-29 | v677c | - | - | ? | results/phase13_webkit/v677c_gc_pressure_variant_c_20261029.txt |
+| 2026-10-29 | v677d | - | - | ? | results/phase13_webkit/v677d_gc_pressure_variant_d_20261029.txt |
+| 2026-10-29 | v678 | - | - | ? | results/phase13_webkit/v678_staged_alloc_gc_20261029.txt |
+| 2026-10-29 | v679 | - | - | ? | results/phase13_webkit/v679_aslr_spray_probabilistic_20261029.txt |
+| 2026-10-29 | v679b | - | - | ? | results/phase13_webkit/v679b_aslr_spray_1gb_20261029.txt |
+| 2026-10-29 | v680 | - | - | ? | results/phase13_webkit/v680_address_space_mapper_20261029.txt |
+| 2026-10-29 | v681 | - | - | ? | results/phase13_webkit/v681_aslr_zero_spray_20261029.txt |
+| 2026-10-29 | v682 | - | - | ? | results/phase13_webkit/v682_aslr_low_range_20261029.txt |
+| 2026-10-29 | v683 | - | - | ? | results/phase13_webkit/v683_oob_state_stack_20261029.txt |
+| 2026-10-29 | v684 | - | - | ? | results/phase13_webkit/v684_weakref_ab_scan_20261029.txt |
+| 2026-10-29 | v685 | - | - | ? | results/phase13_webkit/v685_opaque_root_gc_dead_20261029.txt |
+| 2026-10-29 | v707e | - | - | ? | results/phase13_webkit/v707e_ab_fill_variant_e_20261029.txt |
+| 2026-10-29 | v707f | - | - | ? | results/phase13_webkit/v707f_ab_fill_variant_f_20261029.txt |
+| 2026-10-29 | v707g | - | - | ? | results/phase13_webkit/v707g_ab_fill_variant_g_20261029.txt |
+| 2026-10-29 | v707h | - | - | ? | results/phase13_webkit/v707h_ab_fill_variant_h_20261029.txt |
 | 2026-10-29 20:04 | 93a | - | - | ? | results/phase17_new_vectors/93a_gpu_vm_range_ops_20261029_200455.txt |
 | 2026-10-29 20:06 | 93a | - | - | ? | results/phase17_new_vectors/93a_gpu_vm_range_ops_20261029_200646.txt |
 | 2026-10-29 20:06 | 98a | - | - | ? | results/phase17_new_vectors/98a_gpu_pte_wxbypass_20261029_200657.txt |
@@ -3360,9 +3133,13 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-29 20:09 | 99a | - | - | ? | results/phase17_new_vectors/99a_secB_20261029_200923.txt |
 | 2026-10-29 20:10 | 114a | - | - | ? | results/phase17_new_vectors/114a_gpu_mmap_alias_race_20261029_201025.txt |
 | 2026-10-29 20:10 | 114a | - | - | ? | results/phase17_new_vectors/114a_secC_20261029_201034.txt |
+| 2026-10-29 20:14 | 951a | - | - | ? | results/phase17_new_vectors/951a_mapfixed_over_exec_20261029_201443.txt |
+| 2026-10-29 20:16 | 952a | - | - | ? | results/phase17_new_vectors/952a_mapfixed_exec_spawn_20261029_201621.txt |
+| 2026-10-29 20:16 | 952a | - | - | ? | results/phase17_new_vectors/952a_mapfixed_exec_spawn_20261029_201641.txt |
 | 2026-10-29 20:16 | 952a | - | - | ? | results/phase17_new_vectors/952a_mapfixed_exec_spawn_20261029_201605.txt |
 | 2026-10-29 20:18 | 953a | - | - | ? | results/phase17_new_vectors/953a_mapfixed_mprotect_x_20261029_201850.txt |
 | 2026-10-29 20:18 | canary953 | - | - | ? | results/canary953_20261029_201822.txt |
+| 2026-10-29 20:19 | 953a | - | - | ? | results/phase17_new_vectors/953a_mapfixed_mprotect_x_20261029_201910.txt |
 | 2026-10-29 23:29 | syscall | - | - | ? | results/phase15_native_sysent/syscall_isolation_sweep_20261029_232929.txt |
 | 2026-10-29 23:32 | syscall | - | - | ? | results/phase15_native_sysent/syscall_isolation_sweep_20261029_233221.txt |
 | 2026-10-29 23:36 | syscall | - | - | ? | results/phase15_native_sysent/syscall_isolation_sweep_20261029_233635.txt |
@@ -3393,26 +3170,96 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-10-30 11:26 | 971a | - | - | ? | results/phase17_new_vectors/971a_scmrights_close_race_20261030_112622.txt |
 | 2026-10-30 11:32 | 972a | - | - | ? | results/phase17_new_vectors/972a_gadget_validate_20261030_113223.txt |
 | 2026-10-30 11:33 | 971b | - | - | ? | results/phase17_new_vectors/971b_blocked_recvmsg_close_20261030_113304.txt |
+| 2026-11-03 | p588d | - | - | ? | results/phase13_webkit/p588d_v6_definitive_null_test_20261103.txt |
+| 2026-11-03 | p588d | - | - | ? | results/phase13_webkit/p588d_v7_trigger_sweep_20261103.txt |
+| 2026-11-03 | p588d | - | - | ? | results/phase13_webkit/p588d_v8b_engine_write_map_20261103.txt |
+| 2026-11-03 | p589 | - | - | ? | results/phase13_webkit/p589_alpha_fontfaceset_trigger_20261103.txt |
+| 2026-11-03 | p590 | - | - | ? | results/phase13_webkit/p590_two_uaf_test_20261103.txt |
+| 2026-11-03 11:08 | p588 | - | - | ? | results/phase12_kernel_analysis/p588-constant-drain-lk-lc_20261103_110854.txt |
+| 2026-11-03 11:12 | p588 | - | - | ? | results/phase12_kernel_analysis/p588-constant-drain-lk-lc_20261103_111208.txt |
 | 2026-11-03 11:16 | 972a | - | - | ? | results/phase17_new_vectors/972a_sys_641_642_646_20261103_111605.txt |
 | 2026-11-03 11:16 | 972a | - | - | ? | results/phase17_new_vectors/972a_sys_641_642_646_20261103_111616.txt |
 | 2026-11-03 11:16 | 972b | - | - | ? | results/phase17_new_vectors/972b_sys_641_642_646_shapes_20261103_111636.txt |
+| 2026-11-03 11:17 | p589 | - | - | ? | results/phase12_kernel_analysis/p589-find-libkernel-drain_20261103_111730.txt |
 | 2026-11-03 11:17 | 973a | - | - | ? | results/phase17_new_vectors/973a_sysv_ipc_reach_20261103_111703.txt |
+| 2026-11-03 11:18 | p589 | - | - | ? | results/phase12_kernel_analysis/p589-find-libkernel-drain_20261103_111814.txt |
 | 2026-11-03 11:22 | 974a | - | - | ? | results/phase17_new_vectors/974a_aio_many_inflight_20261103_112243.txt |
 | 2026-11-03 11:23 | 974b | - | - | ? | results/phase17_new_vectors/974b_aio_pair_complete_delete_20261103_112307.txt |
+| 2026-11-03 11:25 | p590 | - | - | ? | results/phase12_kernel_analysis/p590-lk-code-offset-drain_20261103_112532.txt |
 | 2026-11-03 11:25 | 975a | - | - | ? | results/phase17_new_vectors/975a_aio_fd_oracle_20261103_112532.txt |
 | 2026-11-03 11:25 | 975b | - | - | ? | results/phase17_new_vectors/975b_aio_special_fds_20261103_112556.txt |
+| 2026-11-03 11:26 | 975c | - | - | ? | results/phase17_new_vectors/975c_fcntl_fd_map_20261103_112621.txt |
+| 2026-11-03 11:26 | 975d | - | - | ? | results/phase17_new_vectors/975d_fd_identify_20261103_112648.txt |
+| 2026-11-03 11:27 | 975e | - | - | ? | results/phase17_new_vectors/975e_fd_peername_20261103_112723.txt |
 | 2026-11-03 11:27 | 975d | - | - | ? | results/phase17_new_vectors/975d_fd_identify_20261103_112700.txt |
+| 2026-11-03 11:28 | 976a | - | - | ? | results/phase17_new_vectors/976a_ioctl_real_fds_20261103_112812.txt |
+| 2026-11-03 11:29 | 977a | - | - | ? | results/phase17_new_vectors/977a_device_fd_mmap_20261103_112901.txt |
+| 2026-11-03 11:29 | 977b | - | - | ? | results/phase17_new_vectors/977b_fd18_content_20261103_112918.txt |
+| 2026-11-03 11:30 | 978a | - | - | ? | results/phase17_new_vectors/978a_dev_nodes_20261103_113020.txt |
+| 2026-11-03 11:40 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_114040.txt |
+| 2026-11-03 11:43 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_114347.txt |
+| 2026-11-03 11:46 | p591b | - | - | ? | results/phase12_kernel_analysis/p591b-child-thread-minimal_20261103_114658.txt |
+| 2026-11-03 11:50 | p591b | - | - | ? | results/phase12_kernel_analysis/p591b-child-thread-minimal_20261103_115041.txt |
+| 2026-11-03 11:55 | p591c | - | - | ? | results/phase12_kernel_analysis/p591c-thr-exit-only_20261103_115532.txt |
+| 2026-11-03 11:57 | p591c | - | - | ? | results/phase12_kernel_analysis/p591c-thr-exit-only_20261103_115748.txt |
+| 2026-11-03 11:58 | p591c | - | - | ? | results/phase12_kernel_analysis/p591c-thr-exit-only_20261103_115834.txt |
+| 2026-11-03 12:02 | p591c | - | - | ? | results/phase12_kernel_analysis/p591c-thr-exit-only_20261103_120201.txt |
+| 2026-11-03 12:04 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_120459.txt |
+| 2026-11-03 12:29 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_122942.txt |
+| 2026-11-03 12:33 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_123306.txt |
+| 2026-11-03 12:34 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_123423.txt |
+| 2026-11-03 12:35 | p591d | - | - | ? | results/phase12_kernel_analysis/p591d-native-multiarg_20261103_123533.txt |
+| 2026-11-03 12:38 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_123839.txt |
+| 2026-11-03 12:44 | p591 | - | - | ? | results/phase12_kernel_analysis/p591-lk-remaining-drain_20261103_124431.txt |
+| 2026-11-03 13:36 | p588 | - | - | ? | results/phase13_webkit/p588-route-d-discriminator_20261103_133624.txt |
+| 2026-11-03 13:38 | p588b | - | - | ? | results/phase13_webkit/p588b-route-d-null-table_20261103_133856.txt |
+| 2026-11-03 13:48 | p588c | - | - | ? | results/phase13_webkit/p588c-second-walk-diag_20261103_134800.txt |
 | 2026-11-03 14:57 | 979a | - | - | ? | results/phase17_new_vectors/979a_aio_direction_oracle_20261103_145752.txt |
 | 2026-11-03 14:58 | 980a | - | - | ? | results/phase17_new_vectors/980a_copyin_kernel_addr_20261103_145828.txt |
 | 2026-11-03 15:02 | 981a | - | - | ? | results/phase11_network_attacks/981a_ipv6_pktoptions_connected_20261103_150254.txt |
 | 2026-11-03 15:03 | 982a | - | - | ? | results/phase11_network_attacks/982a_ipv6_msfilter_aligned_20261103_150323.txt |
+| 2026-11-03 15:06 | 983a | - | - | ? | results/phase17_new_vectors/983a_opmc_index_bounds_20261103_150605.txt |
+| 2026-11-03 15:06 | 983b | - | - | ? | results/phase17_new_vectors/983b_opmc_value_mask_20261103_150650.txt |
+| 2026-11-03 15:08 | 984a | - | - | ? | results/phase17_new_vectors/984a_sys605_arg2_20261103_150821.txt |
+| 2026-11-03 15:11 | 985a | - | - | ? | results/phase17_new_vectors/985a_device_fd_io_20261103_151106.txt |
+| 2026-11-03 15:26 | 986a | - | - | ? | results/phase17_new_vectors/986a_vm_prot_kernel_probe_20261103_152645.txt |
 | 2026-11-03 15:26 | 986a | - | - | ? | results/phase17_new_vectors/986a_vm_prot_kernel_probe_20261103_152618.txt |
 | 2026-11-03 15:26 | 986a | - | - | ? | results/phase17_new_vectors/986a_vm_prot_kernel_probe_20261103_152633.txt |
+| 2026-11-03 15:31 | 987a | - | - | ? | results/phase17_new_vectors/987a_loader_source_extract_20261103_153117.txt |
 | 2026-11-03 15:31 | 987a | - | - | ? | results/phase17_new_vectors/987a_loader_source_extract_20261103_153105.txt |
+| 2026-11-03 15:32 | 988a | - | - | ? | results/phase17_new_vectors/988a_fault_channel_20261103_153229.txt |
+| 2026-11-03 15:38 | 989a | - | - | ? | results/phase17_new_vectors/989a_shared_maxprot_20261103_153858.txt |
+| 2026-11-03 15:39 | 989b | - | - | ? | results/phase17_new_vectors/989b_shared_maxprot_fixed_20261103_153943.txt |
 | 2026-11-03 15:42 | 990a | - | - | ? | results/phase17_new_vectors/990a_crash_attribution_20261103_154231.txt |
 | 2026-11-03 15:51 | 991a | - | - | ? | results/phase17_new_vectors/991a_siginfo_page_20261103_155109.txt |
 | 2026-11-03 15:51 | 991a | - | - | ? | results/phase17_new_vectors/991a_siginfo_page_20261103_155123.txt |
+| 2026-11-03 16:28 | 992a | - | - | ? | results/phase17_new_vectors/992a_loader_globals_20261103_162806.txt |
 | 2026-11-03 16:28 | 993a | - | - | ? | results/phase17_new_vectors/993a_siginfo_dump_20261103_162852.txt |
+| 2026-11-03 16:29 | 993b | - | - | ? | results/phase17_new_vectors/993b_chain_selftest_20261103_162932.txt |
+| 2026-11-03 16:31 | 993c | - | - | ? | results/phase17_new_vectors/993c_frame_dump_20261103_163122.txt |
+| 2026-11-03 16:32 | 994a | - | - | ? | results/phase17_new_vectors/994a_handler_registers_20261103_163210.txt |
+| 2026-11-03 16:32 | 995a | - | - | ? | results/phase17_new_vectors/995a_fault_class_dump_20261103_163237.txt |
+| 2026-11-03 16:33 | 995a | - | - | ? | results/phase17_new_vectors/995a_fault_class_dump_20261103_163314.txt |
+| 2026-11-03 16:34 | 995a | - | - | ? | results/phase17_new_vectors/995a_fault_class_dump_20261103_163437.txt |
+| 2026-11-03 16:37 | 996a | - | - | ? | results/phase17_new_vectors/996a_fault_code_oracle_20261103_163711.txt |
+| 2026-11-03 16:38 | 997a | - | - | ? | results/phase17_new_vectors/997a_child_fault_survival_20261103_163808.txt |
+| 2026-11-03 16:40 | 998a | - | - | ? | results/phase17_new_vectors/998a_fault_scan_loop_20261103_164018.txt |
+| 2026-11-03 16:41 | 999a | - | - | ? | results/phase17_new_vectors/999a_handler_exit_test_20261103_164158.txt |
+| 2026-11-03 16:42 | 999a | - | - | ? | results/phase17_new_vectors/999a_handler_exit_test_20261103_164227.txt |
+| 2026-11-03 16:45 | 999a | - | - | ? | results/phase17_new_vectors/999a_handler_exit_test_20261103_164532.txt |
+| 2026-11-03 16:46 | 1000a | - | - | ? | results/phase17_new_vectors/1000a_fault_scan_20261103_164605.txt |
+| 2026-11-03 16:46 | 1000a | - | - | ? | results/phase17_new_vectors/1000a_fault_scan_20261103_164641.txt |
+| 2026-11-03 16:48 | 1001a | - | - | ? | results/phase17_new_vectors/1001a_kernel_map_sweep_20261103_164811.txt |
+| 2026-11-03 16:50 | 1002a | - | - | ? | results/phase17_new_vectors/1002a_kernel_base_edges_20261103_165031.txt |
+| 2026-11-03 16:51 | 1003a | - | - | ? | results/phase17_new_vectors/1003a_kva_layout_20261103_165133.txt |
+| 2026-11-03 16:52 | 1003b | - | - | ? | results/phase17_new_vectors/1003b_below_kernel_20261103_165225.txt |
+| 2026-11-03 16:56 | 1001a | - | - | ? | results/phase17_new_vectors/1001a_kernel_map_sweep_20261103_165604.txt |
+| 2026-11-03 16:57 | 1004a | - | - | ? | results/phase17_new_vectors/1004a_kernel_half_sweep_20261103_165726.txt |
+| 2026-11-03 17:00 | 1005a | - | - | ? | results/phase17_new_vectors/1005a_postboot_edges_20261103_170022.txt |
+| 2026-11-03 17:00 | 1006a | - | - | ? | results/phase17_new_vectors/1006a_kernel_read_probe_20261103_170042.txt |
+| 2026-11-03 17:01 | 1006a | - | - | ? | results/phase17_new_vectors/1006a_kernel_read_probe_20261103_170148.txt |
+| 2026-11-03 17:10 | 1008a | - | - | ? | results/phase17_new_vectors/1008a_cpl_test_20261103_171024.txt |
+| 2026-11-03 17:11 | 1008a | - | - | ? | results/phase17_new_vectors/1008a_cpl_test_20261103_171134.txt |
 | 2026-11-03 17:13 | 1009a | - | - | ? | results/phase17_new_vectors/1009a_sigsys_catch_20261103_171331.txt |
 | 2026-11-03 17:14 | 1010a | - | - | ? | results/phase17_new_vectors/1010a_sigsys_error_20261103_171414.txt |
 | 2026-11-03 17:15 | 1011a | - | - | ? | results/phase17_new_vectors/1011a_sigsys_real_20261103_171507.txt |
@@ -3506,26 +3353,56 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-03 23:37 | 1065a | - | - | ? | results/phase17_new_vectors/1065a_umtx_op_matrix_20261103_233720.txt |
 | 2026-11-03 23:59 | 1065a | - | - | ? | results/phase17_new_vectors/1065a_umtx_op_matrix_20261103_235900.txt |
 | 2026-11-04 00:15 | 1066a | - | - | ? | results/phase17_new_vectors/1066a_sys613_copyout_20261104_001500.txt |
+| 2026-11-04 02:37 | p598v7 | - | - | ? | results/phase13_webkit/p598v7-layout-probe_20261104_023708.txt |
+| 2026-11-04 03:39 | p598v8 | - | - | ? | results/phase13_webkit/p598v8-zero-seed_20261104_033947.txt |
+| 2026-11-04 04:01 | p599v1v2 | - | - | ? | results/phase13_webkit/p599v1v2-gc-destructor_20261104_040100.txt |
+| 2026-11-04 05:00 | p599v4 | - | - | ? | results/phase13_webkit/p599v4-gc-destructor-forge_20261104_050000.txt |
+| 2026-11-04 05:15 | p599v4f | - | - | ? | results/phase13_webkit/p599v4f-two-phase-uaf_20261104_051500.txt |
+| 2026-11-04 05:44 | p599v4i | - | - | ? | results/phase13_webkit/p599v4i-null-spray-test_20261104_054400.txt |
+| 2026-11-04 06:23 | p600 | - | - | ? | results/phase13_webkit/p600-butterfly-gigacage_20261104_062300.txt |
+| 2026-11-04 06:36 | p601 | - | - | ? | results/phase13_webkit/p601-dataview-overflow-wasm_20261104_063643.txt |
+| 2026-11-04 06:42 | p602 | - | - | ? | results/phase13_webkit/p602-jit-flattendict_20261104_064226.txt |
+| 2026-11-04 06:44 | p602b | - | - | ? | results/phase13_webkit/p602b-aggressive-flatten_20261104_064444.txt |
+| 2026-11-04 07:04 | p604 | - | - | ? | results/phase13_webkit/p604-dfg-nan-confusion_20261104_070408.txt |
+| 2026-11-04 07:10 | p605 | - | - | ? | results/phase13_webkit/p605-dfg-type-confusion_20261104_071039.txt |
+| 2026-11-04 07:29 | p606 | - | - | ? | results/phase13_webkit/p606-cve-2024-23222-race_20261104_072900.txt |
+| 2026-11-04 07:38 | p607 | - | - | ? | results/phase13_webkit/p607-dfg-race-fine_20261104_073800.txt |
+| 2026-11-04 08:23 | p608h | - | - | ? | results/phase13_webkit/p608h_fine_iteration_20261104_082316.txt |
+| 2026-11-04 08:26 | p608i | - | - | ? | results/phase13_webkit/p608i_ultra_fine_20261104_082631.txt |
+| 2026-11-04 08:28 | p608j | - | - | ? | results/phase13_webkit/p608j_single_iteration_20261104_082857.txt |
+| 2026-11-04 08:30 | p608k | - | - | ? | results/phase13_webkit/p608k_gc_force_20261104_083056.txt |
+| 2026-11-04 08:32 | p608l | - | - | ? | results/phase13_webkit/p608l_gc_timing_20261104_083243.txt |
+| 2026-11-04 08:34 | p608m | - | - | ? | results/phase13_webkit/p608m_accum_threshold_20261104_083458.txt |
+| 2026-11-04 08:39 | p608n | - | - | ? | results/phase13_webkit/p608n_burst_vs_count_20261104_083956.txt |
+| 2026-11-04 08:42 | p608o | - | - | ? | results/phase13_webkit/p608o_single_function_20261104_084251.txt |
+| 2026-11-04 08:52 | p608p | - | - | ? | results/phase13_webkit/p608p_no_dfg_20261104_085200.txt |
+| 2026-11-04 08:52 | p608q | - | - | ? | results/phase13_webkit/p608q_no_dfg_fine_20261104_085200.txt |
+| 2026-11-04 08:55 | p608r | - | - | ? | results/phase13_webkit/p608r_resizable_vs_normal_20261104_085500.txt |
+| 2026-11-04 09:04 | p608s | - | - | ? | results/phase13_webkit/p608s_corruption_detect_20261104_090400.txt |
 | 2026-11-04 09:34 | 1068a | - | - | ? | results/phase17_new_vectors/1068a_sys587_foreign_pid_20261104_093419.txt |
 | 2026-11-04 09:35 | 1067a | - | - | ? | results/phase17_new_vectors/1067a_notification_write_len_20261104_093504.txt |
 | 2026-11-04 09:35 | 1067a | - | - | ? | results/phase17_new_vectors/1067a_notification_write_len_20261104_093517.txt |
 | 2026-11-04 09:37 | 1040a | - | - | ? | results/phase17_new_vectors/1040a_622_cmd302_ptr_20261104_093743.txt |
 | 2026-11-04 09:44 | 1004a | - | - | ? | results/phase17_new_vectors/1004a_kernel_half_sweep_20261104_094441.txt |
+| 2026-11-04 09:47 | p609 | - | - | ? | results/phase13_webkit/p609_webp_vuln_test_20261104_094700.txt |
 | 2026-11-04 09:47 | 1005a | - | - | ? | results/phase17_new_vectors/1005a_postboot_edges_20261104_094712.txt |
 | 2026-11-04 09:49 | 1070a | - | - | ? | results/phase17_new_vectors/1070a_devfs_enum_20261104_094917.txt |
 | 2026-11-04 09:50 | 1070a | - | - | ? | results/phase17_new_vectors/1070a_devfs_enum_20261104_095013.txt |
 | 2026-11-04 09:51 | 1070a | - | - | ? | results/phase17_new_vectors/1070a_devfs_enum_20261104_095112.txt |
 | 2026-11-04 09:51 | 1070a | - | - | ? | results/phase17_new_vectors/1070a_devfs_enum_20261104_095131.txt |
 | 2026-11-04 09:52 | 1071a | - | - | ? | results/phase17_new_vectors/1071a_devfs_full_read_20261104_095227.txt |
+| 2026-11-04 09:59 | p609b | - | - | ? | results/phase13_webkit/p609b_webp_oom_discriminate_20261104_095945.txt |
 | 2026-11-04 10:05 | 1071a | - | - | ? | results/phase17_new_vectors/1071a_devfs_full_read_20261104_100515.txt |
 | 2026-11-04 10:05 | 1072a | - | - | ? | results/phase17_new_vectors/1072a_622_cmd302_kaddr_20261104_100535.txt |
 | 2026-11-04 10:09 | 1074a | - | - | ? | results/phase17_new_vectors/1074a_622_shape_sweep_full_20261104_100958.txt |
 | 2026-11-04 10:11 | 1073a | - | - | ? | results/phase17_new_vectors/1073a_hidden_node_open_20261104_101148.txt |
 | 2026-11-04 10:13 | 1075a | - | - | ? | results/phase17_new_vectors/1075a_device_ioctl_20261104_101328.txt |
+| 2026-11-04 10:14 | p610 | - | - | ? | results/phase13_webkit/p610_png_heap_read_20261104_101400.txt |
 | 2026-11-04 10:14 | 1076a | - | - | ? | results/phase17_new_vectors/1076a_camera_ioctl_20261104_101408.txt |
 | 2026-11-04 10:22 | 1074a | - | - | ? | results/phase17_new_vectors/1074a_622_shape_sweep_full_20261104_102213.txt |
 | 2026-11-04 10:29 | 1074a | - | - | ? | results/phase17_new_vectors/1074a_622_shape_sweep_full_20261104_102934.txt |
 | 2026-11-04 10:29 | 1074a | - | - | ? | results/phase17_new_vectors/1074a_622_shape_sweep_full_20261104_102943.txt |
+| 2026-11-04 10:35 | p611 | - | - | ? | results/phase13_webkit/p611_svg_filter_overread_20261104_103510.txt |
 | 2026-11-04 10:39 | 1074a | - | - | ? | results/phase17_new_vectors/1074a_622_shape_sweep_full_20261104_103948.txt |
 | 2026-11-04 10:44 | 1078a | - | - | ? | results/phase17_new_vectors/1078a_622_arm_handle_20261104_104443.txt |
 | 2026-11-04 10:48 | 622 | - | - | ? | results/622_arm_cmd_20261104_104819.txt |
@@ -3572,6 +3449,7 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-04 10:56 | 622 | - | - | ? | results/622_arm_cmd_20261104_105618.txt |
 | 2026-11-04 10:56 | 622 | - | - | ? | results/622_arm_cmd_20261104_105619.txt |
 | 2026-11-04 10:56 | 622 | - | - | ? | results/622_arm_cmd_20261104_105628.txt |
+| 2026-11-04 11:32 | p612 | - | - | ? | results/phase13_webkit/p612_t_determinism_20261104_113237.txt |
 | 2026-11-04 12:06 | 1150a | - | - | ? | results/phase17_new_vectors/1150a_devfs_errno_20261104_120627.txt |
 | 2026-11-04 12:07 | 1151a | - | - | ? | results/phase17_new_vectors/1151a_devfs_open_modes_20261104_120724.txt |
 | 2026-11-04 12:08 | 1151a | - | - | ? | results/phase17_new_vectors/1151a_devfs_open_modes_20261104_120816.txt |
@@ -3630,9 +3508,35 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-04 18:58 | 1196b | - | - | ? | results/phase17_new_vectors/1196b_sony_info_magic_sweep_20261104_185821.txt |
 | 2026-11-04 18:59 | 1196c | - | - | ? | results/phase17_new_vectors/1196c_dynlib_get_info2_records_20261104_185910.txt |
 | 2026-11-04 19:00 | 1197a | - | - | ? | results/phase17_new_vectors/1197a_sony_errno_census_20261104_190001.txt |
+| 2026-11-04 19:49 | p553 | - | - | ? | results/phase13_webkit/p553_canvas_uaf_rw_20261104_194910.txt |
+| 2026-11-04 19:54 | 1100a | - | - | ? | results/phase34_shm_race/1100a_shm_ftruncate_race_20261104_195438.txt |
+| 2026-11-04 19:56 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_195600.txt |
+| 2026-11-04 20:00 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_200010.txt |
+| 2026-11-04 20:00 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_200033.txt |
+| 2026-11-04 20:01 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_200149.txt |
+| 2026-11-04 20:02 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_200228.txt |
+| 2026-11-04 20:02 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_200258.txt |
+| 2026-11-04 20:03 | 1100b | - | - | ? | results/phase34_shm_race/1100b_shm_race_small_20261104_200317.txt |
+| 2026-11-04 20:05 | 1100c | - | - | ? | results/phase34_shm_race/1100c_shm_race_lua_20261104_200512.txt |
+| 2026-11-04 20:08 | 1100d | - | - | ? | results/phase34_shm_race/1100d_shm_race_single_20261104_200815.txt |
+| 2026-11-04 20:09 | 1101a | - | - | ? | results/phase34_shm_race/1101a_pipe2_sendfile_race_20261104_200908.txt |
+| 2026-11-04 20:21 | 1102b | - | - | ? | results/phase34_shm_race/1102b_shm_race_dword2_20261104_202110.txt |
+| 2026-11-04 20:28 | 1102c | - | - | ? | results/phase34_shm_race/1102c_shm_race_nodwq_20261104_202828.txt |
+| 2026-11-04 20:34 | 1102d | - | - | ? | results/phase34_shm_race/1102d_shm_race_fixed_20261104_203451.txt |
+| 2026-11-04 20:45 | 1104a | - | - | ? | results/phase34_shm_race/1104a_shm_truncread_test_20261104_204542.txt |
+| 2026-11-04 20:47 | 1105a | - | - | ? | results/phase34_shm_race/1105a_shm_race_native_20261104_204745.txt |
+| 2026-11-04 20:53 | 1106a | - | - | ? | results/phase34_shm_race/1106a_shm_race_tiny_20261104_205301.txt |
+| 2026-11-04 20:56 | 1107a | - | - | ? | results/phase34_shm_race/1107a_shm_384b_pattern_20261104_205628.txt |
+| 2026-11-04 20:57 | 1108a | - | - | ? | results/phase34_shm_race/1108a_shm_race_live_20261104_205725.txt |
+| 2026-11-04 20:58 | 1109a | - | - | ? | results/phase34_shm_race/1109a_shm_race_10k_20261104_205842.txt |
+| 2026-11-04 21:01 | 1110a | - | - | ? | results/phase34_shm_race/1110a_shm_race_wd_20261104_210120.txt |
 | 2026-11-04 21:01 | 1198a | - | - | ? | results/phase17_new_vectors/1198a_dynlib_get_info_ex_records_20261104_210133.txt |
 | 2026-11-04 21:02 | 1199a | - | - | ? | results/phase17_new_vectors/1199a_priv_grant_597_20261104_210201.txt |
+| 2026-11-04 21:06 | 1110a | - | - | ? | results/phase34_shm_race/1110a_shm_race_wd_20261104_210618.txt |
 | 2026-11-04 21:07 | 1199b | - | - | ? | results/phase17_new_vectors/1199b_597_arg_shapes_20261104_210744.txt |
+| 2026-11-04 21:09 | 1111a | - | - | ? | results/phase34_shm_race/1111a_sendfile_ftrunc_race_20261104_210900.txt |
+| 2026-11-04 21:18 | 1113a | - | - | ? | results/phase34_shm_race/1113a_sendfile_sanity_20261104_211850.txt |
+| 2026-11-04 21:23 | 1114a | - | - | ? | results/phase34_shm_race/1114a_read_ftrunc_race_20261104_212359.txt |
 | 2026-11-04 21:47 | 1200a | - | - | ? | results/phase17_new_vectors/1200a_ioctl_magic_differential_20261104_214714.txt |
 | 2026-11-04 21:47 | 1200b | - | - | ? | results/phase17_new_vectors/1200b_ioctl_return_constant_20261104_214755.txt |
 | 2026-11-04 21:49 | 1200c | - | - | ? | results/phase17_new_vectors/1200c_is_ioctl_real_20261104_214900.txt |
@@ -3644,6 +3548,7 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-04 21:57 | 1203a | - | - | ? | results/phase17_new_vectors/1203a_localise_sweep_death_20261104_215754.txt |
 | 2026-11-04 22:07 | 1204a | - | - | ? | results/phase17_new_vectors/1204a_547_shape_379_gate_20261104_220709.txt |
 | 2026-11-04 22:07 | 1205a | - | - | ? | results/phase17_new_vectors/1205a_379_id10_sweep_20261104_220736.txt |
+| 2026-11-04 22:09 | p595 | - | - | ? | results/phase13_webkit/p595-apng-overread_20261104_220908.txt |
 | 2026-11-04 22:09 | 1206a | - | - | ? | results/phase17_new_vectors/1206a_379_id_space_20261104_220938.txt |
 | 2026-11-04 22:13 | 1207a | - | - | ? | results/phase17_new_vectors/1207a_605_service_magic_live_20261104_221352.txt |
 | 2026-11-04 22:23 | 1208a | - | - | ? | results/phase17_new_vectors/1208a_sony_range_branch_oracle_20261104_222301.txt |
@@ -3652,7 +3557,97 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-04 22:35 | 1210a | - | - | ? | results/phase17_new_vectors/1210a_643_a34_bit_sweep_20261104_223541.txt |
 | 2026-11-04 22:35 | 1210a | - | - | ? | results/phase17_new_vectors/1210a_643_a34_bit_sweep_20261104_223550.txt |
 | 2026-11-04 22:45 | 1211a | - | - | ? | results/phase17_new_vectors/1211a_aio_multi_wait_mode0_20261104_224549.txt |
+| 2026-11-04 22:49 | p622 | - | - | ? | results/phase13_webkit/p622-cve-2023-41993_20261104_224917.txt |
 | 2026-11-04 22:51 | 1212a | - | - | ? | results/phase17_new_vectors/1212a_r10_trampoline_20261104_225144.txt |
+| 2026-11-04 22:56 | p621 | - | - | ? | results/phase13_webkit/p621-cve-2024-44308_20261104_225617.txt |
+| 2026-11-04 23:07 | p620 | - | - | ? | results/phase13_webkit/p620-crash-backtrace_20261104_230750.txt |
+| 2026-11-04 23:13 | 1198a | - | - | ? | results/phase17_new_vectors/1198a_dynlib_get_info_ex_records_20261104_231354.txt |
+| 2026-11-04 23:18 | 1198b | - | - | ? | results/phase17_new_vectors/1198b_dynlib_get_info_ex_fixed_20261104_231800.txt |
+| 2026-11-04 23:42 | 1199a | - | - | ? | results/phase17_new_vectors/1199a_fault_oracle_kaslr_20261104_234210.txt |
+| 2026-11-04 23:44 | 1199b | - | - | ? | results/phase17_new_vectors/1199b_fault_oracle_upper_20261104_234410.txt |
+| 2026-11-04 23:54 | 1199c | - | - | ? | results/phase17_new_vectors/1199c_fault_oracle_edges_20261104_235448.txt |
+| 2026-11-05 | p629 | - | - | ? | results/phase13_webkit/p629_canvas2d_offset_map_20261105.txt |
+| 2026-11-05 | p630 | - | - | ? | results/phase13_webkit/p630_textbase_leak_survey_20261105.txt |
+| 2026-11-05 | p631 | - | - | ? | results/phase13_webkit/p631_webp_cve_2023_4863_20261105.txt |
+| 2026-11-05 | p632 | - | - | ? | results/phase13_webkit/p632_cve_2025_43529_dfg_storebarrier_20261105.txt |
+| 2026-11-05 | p633 | - | - | ? | results/phase13_webkit/p633_dom_stale_css_sidechannel_20261105.txt |
+| 2026-11-05 | p634 | - | - | ? | results/phase13_webkit/p634_cve_2018_4416_structureid_20261105.txt |
+| 2026-11-05 | p635 | - | - | ? | results/phase13_webkit/p635_cve_2026_43720_canvas_reentry_20261105.txt |
+| 2026-11-05 | p636 | - | - | ? | results/phase13_webkit/p636_isoheap_gigacage_jit_20261105.txt |
+| 2026-11-05 01:50 | 1300a | - | - | ? | results/phase34_kread_survey/1300a_kread_survey_20261105_015027.txt |
+| 2026-11-05 01:55 | 1300b | - | - | ? | results/phase34_kread_survey/1300b_dlsym_real_handles_20261105_015555.txt |
+| 2026-11-05 05:14 | 1400a | - | - | ? | results/phase14_kernel_read/1400a_microarch_gadget_scan_20261105_051451.txt |
+| 2026-11-05 05:17 | 1400a | - | - | ? | results/phase14_kernel_read/1400a_microarch_gadget_scan_20261105_051711.txt |
+| 2026-11-05 05:19 | 1400a | - | - | ? | results/phase14_kernel_read/1400a_microarch_gadget_scan_20261105_051931.txt |
+| 2026-11-05 05:20 | 1400a | - | - | ? | results/phase14_kernel_read/1400a_microarch_gadget_scan_20261105_052053.txt |
+| 2026-11-05 05:24 | 1400a | - | - | ? | results/phase14_kernel_read/1400a_microarch_gadget_scan_20261105_052442.txt |
+| 2026-11-05 05:32 | 1400c | - | - | ? | results/phase14_kernel_read/1400c_rdtsc_ret_check_20261105_053235.txt |
+| 2026-11-05 05:36 | 1401a | - | - | ? | results/phase14_kernel_read/1401a_timing_primitives_20261105_053645.txt |
+| 2026-11-05 05:41 | 1402a | - | - | ? | results/phase14_kernel_read/1402a_rdtsc_child_thread_20261105_054111.txt |
+| 2026-11-05 05:52 | 1403a | - | - | ? | results/phase14_kernel_read/1403a_srop_rdtsc_20261105_055253.txt |
+| 2026-11-05 05:58 | 1403b | - | - | ? | results/phase14_kernel_read/1403b_child_rdtsc_20261105_055812.txt |
+| 2026-11-05 06:02 | 1403c | - | - | ? | results/phase14_kernel_read/1403c_child_rdtsc_v2_20261105_060202.txt |
+| 2026-11-05 06:04 | 1403c | - | - | ? | results/phase14_kernel_read/1403c_child_rdtsc_v2_20261105_060408.txt |
+| 2026-11-05 06:05 | 1403c | - | - | ? | results/phase14_kernel_read/1403c_child_rdtsc_v2_20261105_060544.txt |
+| 2026-11-05 06:14 | 1403d | - | - | ? | results/phase14_kernel_read/1403d_child_diag_20261105_061451.txt |
+| 2026-11-05 06:16 | 1403e | - | - | ? | results/phase14_kernel_read/1403e_rdtsc_timing_20261105_061659.txt |
+| 2026-11-05 06:20 | 1403f | - | - | ? | results/phase14_kernel_read/1403f_rdtsc_gadget_scan_20261105_062013.txt |
+| 2026-11-05 06:22 | 1403g | - | - | ? | results/phase14_kernel_read/1403g_gadget_scan_v2_20261105_062209.txt |
+| 2026-11-05 06:24 | 1403h | - | - | ? | results/phase14_kernel_read/1403h_gadget_scan_fast_20261105_062427.txt |
+| 2026-11-05 06:26 | 1403h | - | - | ? | results/phase14_kernel_read/1403h_gadget_scan_fast_20261105_062628.txt |
+| 2026-11-05 06:28 | 1403i | - | - | ? | results/phase14_kernel_read/1403i_text_boundary_20261105_062807.txt |
+| 2026-11-05 06:29 | 1403h | - | - | ? | results/phase14_kernel_read/1403h_gadget_scan_fast_20261105_062908.txt |
+| 2026-11-05 06:33 | 1403j | - | - | ? | results/phase14_kernel_read/1403j_check_gadgets_20261105_063316.txt |
+| 2026-11-05 06:34 | 1403k | - | - | ? | results/phase14_kernel_read/1403k_final_scan_20261105_063445.txt |
+| 2026-11-05 06:42 | 1403l | - | - | ? | results/phase14_kernel_read/1403l_loop_gadgets_20261105_064236.txt |
+| 2026-11-05 06:46 | 1403m | - | - | ? | results/phase14_kernel_read/1403m_timer_thread_20261105_064635.txt |
+| 2026-11-05 06:48 | 1403n | - | - | ? | results/phase14_kernel_read/1403n_read_gadgets_20261105_064837.txt |
+| 2026-11-05 06:49 | 1403n | - | - | ? | results/phase14_kernel_read/1403n_read_gadgets_20261105_064911.txt |
+| 2026-11-05 06:53 | 1403o | - | - | ? | results/phase14_kernel_read/1403o_rop_read_verify_20261105_065323.txt |
+| 2026-11-05 06:55 | 1403o | - | - | ? | results/phase14_kernel_read/1403o_rop_read_verify_20261105_065537.txt |
+| 2026-11-05 06:58 | 1403o | - | - | ? | results/phase14_kernel_read/1403o_rop_read_verify_20261105_065804.txt |
+| 2026-11-05 07:01 | 1403p | - | - | ? | results/phase14_kernel_read/1403p_minimal_reader_20261105_070100.txt |
+| 2026-11-05 07:02 | 1403p | - | - | ? | results/phase14_kernel_read/1403p_minimal_reader_20261105_070251.txt |
+| 2026-11-05 07:04 | 1403q | - | - | ? | results/phase14_kernel_read/1403q_rop_timing_20261105_070410.txt |
+| 2026-11-05 07:08 | 1403r | - | - | ? | results/phase14_kernel_read/1403r_timing_stats_20261105_070811.txt |
+| 2026-11-05 07:09 | 1403r | - | - | ? | results/phase14_kernel_read/1403r_timing_stats_20261105_070936.txt |
+| 2026-11-05 07:25 | 1404a | - | - | ? | results/phase14_kernel_read/1404a_aio669_count_boundary_20261105_072539.txt |
+| 2026-11-05 07:33 | 1404b | - | - | ? | results/phase14_kernel_read/1404b_dev_read_survey_20261105_073324.txt |
+| 2026-11-05 07:40 | 1404c | - | - | ? | results/phase14_kernel_read/1404c_dev_usb_deep_20261105_074013.txt |
+| 2026-11-05 07:49 | p637 | - | - | ? | results/phase13_webkit/p637_cve_2025_31277_regexp_habt_20261105_074954.txt |
+| 2026-11-05 07:58 | p638 | - | - | ? | results/phase13_webkit/p638_cve_2025_31277_escalate_20261105_075839.txt |
+| 2026-11-05 08:04 | 93c6 | - | - | ? | results/phase23_newvuln/93c6_sndbuf_exploit_20261105_080421.txt |
+| 2026-11-05 08:06 | p639 | - | - | ? | results/phase13_webkit/p639_habt_hole_write_discriminator_20261105_080658.txt |
+| 2026-11-05 08:09 | 93c6 | - | - | ? | results/phase23_newvuln/93c6_sndbuf_exploit_20261105_080942.txt |
+| 2026-11-05 08:09 | p640 | - | - | ? | results/phase13_webkit/p640_cross_realm_double_habt_20261105_080944.txt |
+| 2026-11-05 08:11 | 93c6 | - | - | ? | results/phase23_newvuln/93c6_sndbuf_exploit_20261105_081149.txt |
+| 2026-11-05 08:15 | 93c7 | - | - | ? | results/phase34_shm_race/93c7_pipe2_shm_race_20261105_081517.txt |
+| 2026-11-05 08:18 | 93c8 | - | - | ? | results/phase34_shm_race/93c8_socket_race_deep_20261105_081802.txt |
+| 2026-11-05 08:19 | 93c9 | - | - | ? | results/phase34_shm_race/93c9_poll_close_uaf_20261105_081916.txt |
+| 2026-11-05 08:27 | 93d0 | - | - | ? | results/phase34_shm_race/93d0_dual_child_race_20261105_082719.txt |
+| 2026-11-05 08:31 | p642 | - | - | ? | results/phase13_webkit/p642_relapse_primitives_test_20261105_083113.txt |
+| 2026-11-05 08:34 | p641 | - | - | ? | results/phase13_webkit/p641_canvas2d_uaf_stale_read_20261105_083402.txt |
+| 2026-11-05 08:41 | p643 | - | - | ? | results/phase13_webkit/p643_cve_2018_4233_createthis_20261105_084145.txt |
+| 2026-11-05 08:43 | p644 | - | - | ? | results/phase13_webkit/p644_cve_2021_1789_enumerator_oob_20261105_084312.txt |
+| 2026-11-05 08:45 | 93d1 | - | - | ? | results/phase34_shm_race/93d1_aio_heap_overflow_20261105_084526.txt |
+| 2026-11-05 08:48 | p643v2 | - | - | ? | results/phase13_webkit/p643v2_cve_2018_4233_createthis_v2_20261105_084820.txt |
+| 2026-11-05 08:50 | 93d2 | - | - | ? | results/phase34_shm_race/93d2_vm_race_deep_20261105_085059.txt |
+| 2026-11-05 08:50 | p645 | - | - | ? | results/phase13_webkit/p645_cve_2020_9802_arithnegate_oob_20261105_085056.txt |
+| 2026-11-05 08:53 | p646 | - | - | ? | results/phase13_webkit/p646_cve_2019_8623_licm_uninit_20261105_085344.txt |
+| 2026-11-05 08:55 | 93d3 | - | - | ? | results/phase34_shm_race/93d3_kevent_sony_fuzz_20261105_085507.txt |
+| 2026-11-05 08:56 | 93d4 | - | - | ? | results/phase34_shm_race/93d4_handle_race_20261105_085636.txt |
+| 2026-11-05 09:05 | 93d5 | - | - | ? | results/phase34_shm_race/93d5_rack_tcp_probe_20261105_090502.txt |
+| 2026-11-05 09:06 | 93d6 | - | - | ? | results/phase34_shm_race/93d6_dev_mmap_scan_20261105_090649.txt |
+| 2026-11-05 09:07 | 1199d | - | - | ? | results/phase9_kaslr_defeat/1199d-spectre-prerequisites_20261105_090708.txt |
+| 2026-11-05 09:08 | 1199e | - | - | ? | results/phase9_kaslr_defeat/1199e-spectre-gadget-fast_20261105_090851.txt |
+| 2026-11-05 09:08 | 93d7 | - | - | ? | results/phase34_shm_race/93d7_dev_mmap_safe_20261105_090850.txt |
+| 2026-11-05 09:10 | 93d8 | - | - | ? | results/phase34_shm_race/93d8_mmap_noread_20261105_091044.txt |
+| 2026-11-05 09:12 | 1199f | - | - | ? | results/phase9_kaslr_defeat/1199f-rdtsc-context_20261105_091213.txt |
+| 2026-11-05 09:15 | 93d9 | - | - | ? | results/phase34_shm_race/93d9_camera_child_read_20261105_091523.txt |
+| 2026-11-05 09:20 | 1199g | - | - | ? | results/phase9_kaslr_defeat/1199g-timer-resolution_20261105_092010.txt |
+| 2026-11-05 09:22 | 1199h | - | - | ? | results/phase9_kaslr_defeat/1199h-read-gadgets_20261105_092247.txt |
+| 2026-11-05 09:30 | 1199i | - | - | ? | results/phase9_kaslr_defeat/1199i-counting-thread-poc_20261105_093032.txt |
+| 2026-11-05 09:34 | 1199j | - | - | ? | results/phase9_kaslr_defeat/1199j-counting-thread-thr-new_20261105_093412.txt |
 | 2026-11-05 09:36 | 1213a | - | - | ? | results/phase17_new_vectors/1213a_stub_harvest_r10_trampoline_20261105_093632.txt |
 | 2026-11-05 09:58 | 1213c | - | - | ? | results/phase17_new_vectors/1213c_eboot_r10_census_20261105_095853.txt |
 | 2026-11-05 09:59 | 1213d | - | - | ? | results/phase17_new_vectors/1213d_wide_tails_20261105_095919.txt |
@@ -3670,7 +3665,11 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-05 10:24 | 1221a | - | - | ? | results/phase17_new_vectors/1221a_stock_vs_trampoline_20261105_102419.txt |
 | 2026-11-05 10:38 | 1222a | - | - | ? | results/phase17_new_vectors/1222a_socket_ioctl_leak_20261105_103857.txt |
 | 2026-11-05 10:47 | 1223a | - | - | ? | results/phase17_new_vectors/1223a_blockpool_handle_20261105_104739.txt |
+| 2026-11-05 11:14 | 93e2 | - | - | ? | results/phase34_shm_race/93e2_poll_close_race_20261105_111424.txt |
+| 2026-11-05 11:16 | 93e3 | - | - | ? | results/phase34_shm_race/93e3_poll_uaf_tighten_20261105_111627.txt |
+| 2026-11-05 11:19 | 93e4 | - | - | ? | results/phase34_shm_race/93e4_kqueue_close_race_20261105_111901.txt |
 | 2026-11-05 11:22 | 1223b | - | - | ? | results/phase17_new_vectors/1223b_blockpool_map_20261105_112255.txt |
+| 2026-11-05 11:23 | 93e5 | - | - | ? | results/phase34_shm_race/93e5_close_dup2_race_20261105_112333.txt |
 | 2026-11-05 11:23 | 1223c | - | - | ? | results/phase17_new_vectors/1223c_blockpool_va_20261105_112324.txt |
 | 2026-11-05 11:24 | 1223d | - | - | ? | results/phase17_new_vectors/1223d_blockpool_fd_test_20261105_112401.txt |
 | 2026-11-05 11:25 | 1224a | - | - | ? | results/phase17_new_vectors/1224a_blockpool_determinism_20261105_112545.txt |
@@ -3691,25 +3690,73 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-05 12:12 | 1231b | - | - | ? | results/phase17_new_vectors/1231b_aio_write_dontwait_20261105_121208.txt |
 | 2026-11-05 12:12 | 1232a | - | - | ? | results/phase17_new_vectors/1232a_aio_kernel_read_20261105_121221.txt |
 | 2026-11-05 12:13 | 1233a | - | - | ? | results/phase17_new_vectors/1233a_kernel_mem_files_20261105_121317.txt |
+| 2026-11-05 12:18 | 93e8 | - | - | ? | results/phase34_shm_race/93e8_close_race_diagnostic_20261105_121818.txt |
+| 2026-11-05 12:21 | 93e9 | - | - | ? | results/phase34_shm_race/93e9_close_race_delayed_20261105_122100.txt |
+| 2026-11-05 12:22 | 93f | - | - | ? | results/phase34_shm_race/93f_blocking_close_race_20261105_122232.txt |
+| 2026-11-05 12:24 | 94a | - | - | ? | results/phase34_shm_race/94a_shm_ftruncate_race_20261105_122406.txt |
 | 2026-11-05 12:25 | 1234a | - | - | ? | results/phase17_new_vectors/1234a_poll_close_race_20261105_122552.txt |
+| 2026-11-05 12:26 | 94b | - | - | ? | results/phase34_shm_race/94b_sendfile_truncate_race_20261105_122629.txt |
 | 2026-11-05 12:41 | 1234b | - | - | ? | results/phase17_new_vectors/1234b_fd_reuse_read_20261105_124109.txt |
 | 2026-11-05 12:45 | 1235a | - | - | ? | results/phase17_new_vectors/1235a_aio_mode3_guard_20261105_124519.txt |
+| 2026-11-05 12:48 | 94c | - | - | ? | results/phase34_shm_race/94c_sendfile_behavior_20261105_124858.txt |
 | 2026-11-05 12:53 | 1236a | - | - | ? | results/phase17_new_vectors/1236a_aio_mode_space_zero_ids_20261105_125350.txt |
 | 2026-11-05 12:56 | 1237b | - | - | ? | results/phase17_new_vectors/1237b_suspended_in_syscall_ctx_20261105_125603.txt |
 | 2026-11-05 12:57 | 1237c | - | - | ? | results/phase17_new_vectors/1237c_suspend_in_poll_20261105_125717.txt |
 | 2026-11-05 13:07 | 1238a | - | - | ? | results/phase17_new_vectors/1238a_tid_space_pid_filter_20261105_130709.txt |
+| 2026-11-05 13:12 | 95a | - | - | ? | results/phase34_shm_race/95a_setitimer_watchdog_20261105_131221.txt |
 | 2026-11-05 13:12 | 1240a | - | - | ? | results/phase17_new_vectors/1240a_physhm_copyin_20261105_131220.txt |
+| 2026-11-05 13:14 | 94d | - | - | ? | results/phase34_shm_race/94d_sendfile_tcp_race_20261105_131429.txt |
+| 2026-11-05 13:19 | 96a | - | - | ? | results/phase34_shm_race/96a_gc_ioctl_close_race_20261105_131911.txt |
+| 2026-11-05 13:25 | 96a | - | - | ? | results/phase34_shm_race/96a_gc_ioctl_close_race_20261105_132554.txt |
+| 2026-11-05 13:27 | 97a | - | - | ? | results/phase34_shm_race/97a_shm_ftruncate_mmap_race_20261105_132700.txt |
 | 2026-11-05 13:54 | 1241a | - | - | ? | results/phase17_new_vectors/1241a_sendfile_presence_20261105_135444.txt |
 | 2026-11-05 13:54 | 1242a | - | - | ? | results/phase17_new_vectors/1242a_sys532_cmd31_gate_20261105_135459.txt |
+| 2026-11-05 14:01 | 98a | - | - | ? | results/phase34_shm_race/98a_mmap_munmap_race_20261105_140102.txt |
 | 2026-11-05 14:05 | 1243a | - | - | ? | results/phase17_new_vectors/1243a_sys587_shape_20261105_140511.txt |
+| 2026-11-05 14:07 | 98a | - | - | ? | results/phase34_shm_race/98a_mmap_munmap_race_20261105_140715.txt |
+| 2026-11-05 14:09 | 98b | - | - | ? | results/phase34_shm_race/98b_mmap_munmap_race_v2_20261105_140924.txt |
+| 2026-11-05 14:13 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_141334.txt |
 | 2026-11-05 14:13 | 1244a | - | - | ? | results/phase17_new_vectors/1244a_aio_mode_guard_coverage_20261105_141334.txt |
+| 2026-11-05 14:24 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_142445.txt |
+| 2026-11-05 14:32 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_143249.txt |
+| 2026-11-05 14:35 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_143542.txt |
+| 2026-11-05 14:40 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_144026.txt |
+| 2026-11-05 14:44 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_144459.txt |
+| 2026-11-05 14:49 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_144943.txt |
+| 2026-11-05 14:56 | 1199k | - | - | ? | results/phase9_kaslr_defeat/1199k-single-counter-test_20261105_145638.txt |
+| 2026-11-05 14:59 | p570 | - | - | ? | results/phase13_webkit/p570_browser_launch_20261105_145944.txt |
+| 2026-11-05 15:06 | 1199l | - | - | ? | results/phase9_kaslr_defeat/1199l-counting-timer_20261105_150604.txt |
+| 2026-11-05 15:08 | 1199l | - | - | ? | results/phase9_kaslr_defeat/1199l-counting-timer_20261105_150825.txt |
+| 2026-11-05 15:09 | 1199l | - | - | ? | results/phase9_kaslr_defeat/1199l-counting-timer_20261105_150946.txt |
 | 2026-11-05 15:10 | 1245a | - | - | ? | results/phase17_new_vectors/1245a_uninit_copyout_dynamic_20261105_151028.txt |
+| 2026-11-05 15:12 | 1199l | - | - | ? | results/phase9_kaslr_defeat/1199l-counting-timer_20261105_151235.txt |
+| 2026-11-05 15:16 | 1199m | - | - | ? | results/phase9_kaslr_defeat/1199m-cache-timing_20261105_151615.txt |
 | 2026-11-05 15:25 | 1245a | - | - | ? | results/phase17_new_vectors/1245a_native_exec_feasibility_20261105_152559.txt |
 | 2026-11-05 15:27 | 1245b | - | - | ? | results/phase17_new_vectors/1245b_exec_rdtsc_clflush_20261105_152714.txt |
+| 2026-11-05 15:29 | p572 | - | - | ? | results/p572_browser_scan_20261105_152941.txt |
+| 2026-11-05 15:30 | 1199n | - | - | ? | results/phase9_kaslr_defeat/1199n-kernel-cache-footprint_20261105_153031.txt |
+| 2026-11-05 15:34 | p573 | - | - | ? | results/p573_browser_launch_20261105_153403.txt |
+| 2026-11-05 15:35 | 1199o | - | - | ? | results/phase9_kaslr_defeat/1199o-spectre-v1-discriminator_20261105_153500.txt |
+| 2026-11-05 15:37 | p574 | - | - | ? | results/p574_sysservice_exports_20261105_153706.txt |
+| 2026-11-05 15:38 | p575 | - | - | ? | results/p575_lua_api_scan_20261105_153822.txt |
+| 2026-11-05 15:39 | 1199p | - | - | ? | results/phase9_kaslr_defeat/1199p-spectre-oob-range_20261105_153930.txt |
+| 2026-11-05 15:39 | p576 | - | - | ? | results/p576_dlsym_browser_20261105_153926.txt |
+| 2026-11-05 15:40 | p577 | - | - | ? | results/p577_raw_dlsym_20261105_154021.txt |
+| 2026-11-05 15:40 | p578 | - | - | ? | results/p578_kernel_rw_check_20261105_154052.txt |
+| 2026-11-05 15:41 | p579 | - | - | ? | results/p579_ipv6_exploit_20261105_154129.txt |
+| 2026-11-05 15:42 | p580 | - | - | ? | results/p580_fw_offsets_20261105_154208.txt |
+| 2026-11-05 15:42 | p581 | - | - | ? | results/p581_ofiles_setup_20261105_154259.txt |
+| 2026-11-05 15:44 | p582 | - | - | ? | results/p582_page_walk_20261105_154401.txt |
 | 2026-11-05 15:44 | 1247b | - | - | ? | results/phase17_new_vectors/1247b_dmem_physical_sweep_20261105_154409.txt |
 | 2026-11-05 15:44 | 1247b | - | - | ? | results/phase17_new_vectors/1247b_dmem_physical_sweep_20261105_154430.txt |
 | 2026-11-05 15:44 | 1248a | - | - | ? | results/phase17_new_vectors/1248a_exec_page_hunt_20261105_154412.txt |
 | 2026-11-05 15:44 | 1249a | - | - | ? | results/phase17_new_vectors/1249a_sys607_path_oracle_20261105_154410.txt |
+| 2026-11-05 15:48 | 1199q | - | - | ? | results/phase9_kaslr_defeat/1199q-spectre-fstat-fd_20261105_154802.txt |
+| 2026-11-05 15:48 | p583 | - | - | ? | results/p583_kernel_lua_dump_20261105_154827.txt |
+| 2026-11-05 15:49 | p584 | - | - | ? | results/p584_full_kernel_lua_20261105_154921.txt |
+| 2026-11-05 15:50 | p585 | - | - | ? | results/p585_find_exploit_20261105_155031.txt |
+| 2026-11-05 15:52 | p586 | - | - | ? | results/p586_launch_browser_20261105_155203.txt |
+| 2026-11-05 15:54 | p587 | - | - | ? | results/p587_ipv6_race_20261105_155414.txt |
 | 2026-11-05 16:56 | 1249a | - | - | ? | results/phase17_new_vectors/1249a_sys607_path_oracle_20261105_165652.txt |
 | 2026-11-05 16:57 | 1250a | - | - | ? | results/phase17_new_vectors/1250a_shm_faultin_and_exec_20261105_165710.txt |
 | 2026-11-05 16:57 | 1250b | - | - | ? | results/phase17_new_vectors/1250b_shm_shape_and_copyin_20261105_165752.txt |
@@ -3721,6 +3768,24 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-05 21:01 | 1254a | - | - | ? | results/phase17_new_vectors/1254a_kill_list_presence_20261105_210158.txt |
 | 2026-11-05 21:03 | 1255a | - | - | ? | results/phase17_new_vectors/1255a_presence_map_538_676_20261105_210306.txt |
 | 2026-11-05 21:03 | 1256a | - | - | ? | results/phase17_new_vectors/1256a_presence_map_622_676_20261105_210353.txt |
+| 2026-11-05 21:34 | 1199a | - | - | ? | results/1199a_20261105_213431.txt |
+| 2026-11-06 00:06 | 500a | - | - | ? | results/phase23_cve_2026/500a_poll_close_race_20261106_000628.txt |
+| 2026-11-06 00:09 | 500b | - | - | ? | results/phase23_cve_2026/500b_poll_close_minimal_20261106_000923.txt |
+| 2026-11-06 00:23 | 500c | - | - | ? | results/phase23_cve_2026/500c_poll_close_gated_20261106_002340.txt |
+| 2026-11-06 00:27 | 500d | - | - | ? | results/phase23_cve_2026/500d_poll_close_spray_20261106_002740.txt |
+| 2026-11-06 00:32 | 500e | - | - | ? | results/phase23_cve_2026/500e_poll_close_doublepoll_20261106_003229.txt |
+| 2026-11-06 00:35 | 500e | - | - | ? | results/phase23_cve_2026/500e_poll_close_doublepoll_20261106_003546.txt |
+| 2026-11-06 01:11 | 500f | - | - | ? | results/phase23_cve_2026/500f_kqueue_crosszone_spray_20261106_011110.txt |
+| 2026-11-06 01:15 | 500g | - | - | ? | results/phase23_cve_2026/500g_sockopt_spray_sweep_20261106_011530.txt |
+| 2026-11-06 01:25 | 500h | - | - | ? | results/phase23_cve_2026/500h_recvmsg_iov_spray_20261106_012529.txt |
+| 2026-11-06 01:46 | 500i | - | - | ? | results/phase23_cve_2026/500i_si_mtx_offset_scan_20261106_014631.txt |
+| 2026-11-06 01:57 | 500j | - | - | ? | results/phase23_cve_2026/500j_precision_retest_20261106_015755.txt |
+| 2026-11-06 02:13 | 500k | - | - | ? | results/phase23_cve_2026/500k_crash_oracle_20261106_021322.txt |
+| 2026-11-06 02:25 | 500l | - | - | ? | results/phase23_cve_2026/500l_page_level_spray_20261106_022538.txt |
+| 2026-11-06 02:31 | 500m | - | - | ? | results/phase23_cve_2026/500m_multisize_spray_20261106_023158.txt |
+| 2026-11-06 04:04 | 500n | - | - | ? | results/phase23_cve_2026/500n_same_cpu_readback_oracle_20261106_040421.txt |
+| 2026-11-06 04:11 | 500n | - | - | ? | results/phase23_cve_2026/500n_same_cpu_readback_oracle_20261106_041102.txt |
+| 2026-11-06 04:53 | 500o | - | - | ? | results/phase23_cve_2026/500o_safe_reclaim_oracle_20261106_045302.txt |
 | 2026-11-06 14:37 | 1331a | - | - | ? | results/1331a_20261106_143746.txt |
 | 2026-11-06 14:38 | 1332a | - | - | ? | results/1332a_20261106_143858.txt |
 | 2026-11-06 14:40 | 1334a | - | - | ? | results/1334a_20261106_144023.txt |
@@ -3804,76 +3869,11 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-06 23:16 | 1340f | - | - | ? | results/1340f_multiround_20261106_231621.txt |
 | 2026-11-06 23:19 | 1340f | - | - | ? | results/1340f_multiround_20261106_231918.txt |
 | 2026-11-06 23:24 | 1340f | - | - | ? | results/1340f_multiround_20261106_232418.txt |
-| 2026-10-26 | p550 | - | - | ? | results/phase13_webkit/p550_canvas_uaf_transform_leak_20261026.txt |
-| 2026-10-26 | p551 | - | - | ? | results/phase13_webkit/p551_canvas_uaf_variants_20261026.txt |
-| 2026-10-26 | p552 | - | - | ? | results/phase13_webkit/p552_canvas_uaf_desync_exploit_20261026.txt |
-| 2026-10-26 | p553 | - | - | ? | results/phase13_webkit/p553_canvas_uaf_write_confirm_20261026.txt |
-| 2026-10-26 | p554 | - | - | ? | results/phase13_webkit/p554_canvas_crosstype_offsetmap_20261026.txt |
-| 2026-10-26 | p554b | - | - | ? | results/phase13_webkit/p554b_crosstype_lean_20261026.txt |
-| 2026-10-26 | p554c | - | - | ? | results/phase13_webkit/p554c_crosstype_safe_20261026.txt |
-| 2026-10-26 | p554d | - | - | ? | results/phase13_webkit/p554d_sametype_deep_20261026.txt |
-| 2026-10-26 | p556 | - | - | ? | results/phase13_webkit/p556_rab_offset_race_20261026.txt |
-| 2026-10-27 | p555 | - | - | ? | results/phase13_webkit/p555_reentrancy_timing_20261027.txt |
-| 2026-10-27 | p557 | - | - | ? | results/phase13_webkit/p557_ssv_desync_test_20261027.txt |
-| 2026-10-27 | p558 | - | - | ? | results/phase13_webkit/p558_rab_escalation_20261027.txt |
-| 2026-10-27 | p559 | - | - | ? | results/phase13_webkit/p559_rab_oob_values_20261027.txt |
-| 2026-10-27 | p560 | - | - | ? | results/phase13_webkit/p560_sort_oob_write_20261027.txt |
-| 2026-10-28 | p561 | - | - | ? | results/phase13_webkit/p561_transfer_sort_uaf_20261028.txt |
-| 2026-10-28 | p562 | - | - | ? | results/phase13_webkit/p562_double_detach_uaf_20261028.txt |
-| 2026-10-28 | p563 | - | - | ? | results/phase13_webkit/p563_canvas_crosstype_reclaim_20261028.txt |
-| 2026-10-28 | p564 | - | - | ? | results/phase13_webkit/p564_canvas_force_reclaim_20261028.txt |
-| 2026-10-28 | p565 | - | - | ? | results/phase13_webkit/p565_canvas_offset128_20261028.txt |
-| 2026-10-28 | p566 | - | - | ? | results/phase13_webkit/p566_canvas_full_reclaim_20261028.txt |
-| 2026-10-28 | v700b | - | - | ? | results/phase13_webkit/v700b_string_crosstype_768_20261028.txt |
-| 2026-10-28 | v700c | - | - | ? | results/phase13_webkit/v700c_string_payload_dead_20261028.txt |
-| 2026-10-28 | v701 | - | - | ? | results/phase13_webkit/v701_sametype_state_grow_20261028.txt |
-| 2026-10-28 | v702 | - | - | ? | results/phase13_webkit/v702_gc_free_variant_a_20261028.txt |
-| 2026-10-28 | v703 | - | - | ? | results/phase13_webkit/v703_gc_free_variant_b_20261028.txt |
-| 2026-10-28 | v704 | - | - | ? | results/phase13_webkit/v704_ab768_direct_reclaim_20261028.txt |
-| 2026-10-28 | v705 | - | - | ? | results/phase13_webkit/v705_property_survival_scan_20261028.txt |
-| 2026-10-28 | v706 | - | - | ? | results/phase13_webkit/v706_factory_method_scan_20261028.txt |
-| 2026-10-28 | v707 | - | - | ? | results/phase13_webkit/v707_ab_fill_pattern_20261028.txt |
-| 2026-10-28 | v707b | - | - | ? | results/phase13_webkit/v707b_ab_fill_variant_b_20261028.txt |
-| 2026-10-28 | v707c | - | - | ? | results/phase13_webkit/v707c_ab_fill_variant_c_20261028.txt |
-| 2026-10-29 | v674 | - | - | ? | results/phase13_webkit/v674_canvas_api_info_leak_20261029.txt |
-| 2026-10-29 | v674b | - | - | ? | results/phase13_webkit/v674b_apng_decoder_overread_20261029.txt |
-| 2026-10-29 | v675 | - | - | ? | results/phase13_webkit/v675_same_type_alias_baseline_20261029.txt |
-| 2026-10-29 | v676 | - | - | ? | results/phase13_webkit/v676_ab_spray_miss_20261029.txt |
-| 2026-10-29 | v677 | - | - | ? | results/phase13_webkit/v677_gc_pressure_free_20261029.txt |
-| 2026-10-29 | v677b | - | - | ? | results/phase13_webkit/v677b_gc_pressure_variant_b_20261029.txt |
-| 2026-10-29 | v677c | - | - | ? | results/phase13_webkit/v677c_gc_pressure_variant_c_20261029.txt |
-| 2026-10-29 | v677d | - | - | ? | results/phase13_webkit/v677d_gc_pressure_variant_d_20261029.txt |
-| 2026-10-29 | v678 | - | - | ? | results/phase13_webkit/v678_staged_alloc_gc_20261029.txt |
-| 2026-10-29 | v679 | - | - | ? | results/phase13_webkit/v679_aslr_spray_probabilistic_20261029.txt |
-| 2026-10-29 | v679b | - | - | ? | results/phase13_webkit/v679b_aslr_spray_1gb_20261029.txt |
-| 2026-10-29 | v680 | - | - | ? | results/phase13_webkit/v680_address_space_mapper_20261029.txt |
-| 2026-10-29 | v681 | - | - | ? | results/phase13_webkit/v681_aslr_zero_spray_20261029.txt |
-| 2026-10-29 | v682 | - | - | ? | results/phase13_webkit/v682_aslr_low_range_20261029.txt |
-| 2026-10-29 | v683 | - | - | ? | results/phase13_webkit/v683_oob_state_stack_20261029.txt |
-| 2026-10-29 | v684 | - | - | ? | results/phase13_webkit/v684_weakref_ab_scan_20261029.txt |
-| 2026-10-29 | v685 | - | - | ? | results/phase13_webkit/v685_opaque_root_gc_dead_20261029.txt |
-| 2026-10-29 | v707e | - | - | ? | results/phase13_webkit/v707e_ab_fill_variant_e_20261029.txt |
-| 2026-10-29 | v707f | - | - | ? | results/phase13_webkit/v707f_ab_fill_variant_f_20261029.txt |
-| 2026-10-29 | v707g | - | - | ? | results/phase13_webkit/v707g_ab_fill_variant_g_20261029.txt |
-| 2026-10-29 | v707h | - | - | ? | results/phase13_webkit/v707h_ab_fill_variant_h_20261029.txt |
-| 2026-11-03 | p588d | - | - | ? | results/phase13_webkit/p588d_v6_definitive_null_test_20261103.txt |
-| 2026-11-03 | p588d | - | - | ? | results/phase13_webkit/p588d_v7_trigger_sweep_20261103.txt |
-| 2026-11-03 | p588d | - | - | ? | results/phase13_webkit/p588d_v8b_engine_write_map_20261103.txt |
-| 2026-11-03 | p589 | - | - | ? | results/phase13_webkit/p589_alpha_fontfaceset_trigger_20261103.txt |
-| 2026-11-03 | p590 | - | - | ? | results/phase13_webkit/p590_two_uaf_test_20261103.txt |
-| 2026-11-05 | p629 | - | - | ? | results/phase13_webkit/p629_canvas2d_offset_map_20261105.txt |
-| 2026-11-05 | p630 | - | - | ? | results/phase13_webkit/p630_textbase_leak_survey_20261105.txt |
-| 2026-11-05 | p631 | - | - | ? | results/phase13_webkit/p631_webp_cve_2023_4863_20261105.txt |
-| 2026-11-05 | p632 | - | - | ? | results/phase13_webkit/p632_cve_2025_43529_dfg_storebarrier_20261105.txt |
-| 2026-11-05 | p633 | - | - | ? | results/phase13_webkit/p633_dom_stale_css_sidechannel_20261105.txt |
-| 2026-11-05 | p634 | - | - | ? | results/phase13_webkit/p634_cve_2018_4416_structureid_20261105.txt |
-| 2026-11-05 | p635 | - | - | ? | results/phase13_webkit/p635_cve_2026_43720_canvas_reentry_20261105.txt |
-| 2026-11-05 | p636 | - | - | ? | results/phase13_webkit/p636_isoheap_gigacage_jit_20261105.txt |
+| 2026-11-07 17:02 | 1335a | 622 entry check is on the size field: 0x100 rejects, 0x40 dispatches; status word, not ret, is the discriminator | 0x200 arg4=0x100 -> 0x800E0001; arg4=0x40 -> 0xFFFFFFFF | M | results/1335a_20261106_150315.txt |
+| 2026-11-07 17:02 | 55c_sys622_careful | void: every call passed arg4=0x100, rejected at the 622 entry check before dispatch | 0x800E0001 on all 402 reads, zero 0xFFFFFFFF, ret 0 in both shapes | V | results/phase14_final_push/55c_sys622_careful_20261018_095816.txt |
 | 2026-11-07~ | 168 | - | - | ? | results/phase21/168_page_reuse_summary.txt |
 | 2026-11-07~ | 526a | - | - | ? | results/phase23_cve_2026/526a_scm_rights_deep_results.txt |
 | 2026-11-07~ | P3 | - | - | ? | results/phase22_dem9n101/P3_thr_create_console.txt |
-| 2026-11-07 17:02 | 1335a | 622 entry check is on the size field: 0x100 rejects, 0x40 dispatches; status word, not ret, is the discriminator | 0x200 arg4=0x100 -> 0x800E0001; arg4=0x40 -> 0xFFFFFFFF | M | results/1335a_20261106_150315.txt |
-| 2026-11-07 17:02 | 55c_sys622_careful | void: every call passed arg4=0x100, rejected at the 622 entry check before dispatch | 0x800E0001 on all 402 reads, zero 0xFFFFFFFF, ret 0 in both shapes | V | results/phase14_final_push/55c_sys622_careful_20261018_095816.txt |
 | 2026-11-09 09:14 | 361b | The /system_tmp sockets | === 361b DONE === | M | results/phase17_new_vectors/361b_socket_consumption_20261022_175443.txt |
 | 2026-11-09 09:14 | 377a | module .rodata (prot=0x1) is unreadable: eboot read at [A] succeeded, the first .sprx read kills past pcall | read ok=true len=256 first=2F6C6962; [B] regions: 317; died at libSceNpGameIntent.sprx 0x4E8000 prot=0x1 | M | results/phase17_new_vectors/377a_sprx_read_ladder_20261022_181129.txt |
 | 2026-11-09 09:14 | 376a | void: died before any result line; capture is a header plus a fault dump | 4 lines: header, '77', fault bytes | V | results/phase17_new_vectors/376a_module_strings_20261022_180910.txt |
@@ -3984,22 +3984,28 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-09 09:30 | 546d | void: fault dump during polling, no MapDM result | [F] Polling... then fault bytes | V | results/phase30_mapdirect_loader/546d_mapdm_fixed_20261026_134339.txt |
 | 2026-11-09 09:30 | 156d | child executes via marker write through make_syscall thr_create; the resolve() filter is not measured here | === PROBE 156d COMPLETE === | M | results/phase17_new_vectors/156d_thr_create_child_executes_20261025_125313.txt |
 | 2026-11-09 09:44 | 1331a | fault-oracle sweep: image mapped 0xFFFFFFFFC1000000-0xFFFFFFFFC6C00000 at 4MB resolution, stub alone at 0xFFFFFFFFC0000000; slide 0xC000000 from the 2026-11-06 boot | 25/512 present: C0000000 then C1000000..C6C00000 contiguous, spawned=512 failed=0 | M | results/1331a_20261109_094441.txt |
+| 2026-11-09 09:51 | 1341a | - | - | ? | results/phase35_dead_end_reruns/1341a_resolve_vs_raw_20261109_095129.txt |
 | 2026-11-09 09:52 | 1341a2 | syscall.resolve() installs any name->number pair (zzz20=20 became callable) and the named thr_new(455)/thr_create(430) calls return 0 with real TIDs, identical to make_syscall; the 'resolve() filter' is only the loader's 26-name registration list, while fork(2)/rfork(251) return -1 on both paths | thr_new raw/named=0 tid 0x18F0A/0x18F0B; thr_create raw/named=0 tid 0x18F0C/0x18F0D; fork/rfork=-1; table=26 names; canary OK | M | results/phase35_dead_end_reruns/1341a2_resolve_vs_raw_fixed_20261109_095214.txt |
 | 2026-11-09 09:53 | 1341b | Re-run of the uncaptured 524a surface: 645/647/648/654/655/658/660/667 all return -1 with no output written (zero kptr-shaped dwords), and 653 is the exception - 653(0) returns 22 (EINVAL) while 653(mapped, attr) returns -1, so the handler validates arg0 before the permission check | 645()=-1; 648/647/667 nothing written; 660 only echoes size; 654/655 all -1; 653(0)=22, 653(gpu,1/3/5/7/0x33)=-1; canary OK, 0.406s | M | results/phase35_dead_end_reruns/1341b_vm_ops_ordered_20261109_095307.txt |
 | 2026-11-09 09:55 | 1341c | kenv(390) called from a child thread with (0, 'kernel', buf, 0x100) never returns: the capture stops right after that child was spawned, and a fresh connection gets no script execution (a PING OK probe prints nothing), so the call blocks and wedges the loader thread | spawn(20) tid=0x18F0F; spawn(390) tid=0x18F10 then IDLE_TIMEOUT 26.4s; follow-up ping_loader: 0 bytes; child RAX unobserved | M | results/phase35_dead_end_reruns/1341c_kenv_390_child_20261109_095444.txt |
 | 2026-11-09 10:01 | 1341d | sys 601 cmd 0x04 terminates the whole process, not just the calling thread: the child faulted, the loader wrote its ucontext-shaped fault dump to the socket, the parent's own spawn line never printed, and 9026 then refused connections | last ASCII line is the [B] CALL banner, then 496 raw bytes starting 37 13 37 13; tail holds SS=0x3b, flags=0x480, type=0x10002, rflags=0x40e; ping afterwards CONNECTION_REFUSED | M | results/phase35_dead_end_reruns/1341d_sys601_cmd04_child_20261109_100048.txt |
 | 2026-11-09 10:05 | 1331a | kernel image base unchanged across the 1341c/1341d relaunches: same 25 present samples, stub alone at 0xFFFFFFFFC0000000 then a contiguous image 0xFFFFFFFFC1000000-0xFFFFFFFFC6C00000; the 512 faulting children also re-prove that an ordinary child fault is contained by the loader handler | 25/512 present, image 0xFFFFFFFFC1000000-0xFFFFFFFFC6C00000 (last present sample C6C00000), slide 0xC000000, spawned=512 failed=0 alive pid=92 | M | results/1331a_20261109_100517.txt |
 | 2026-11-09 10:06 | 1342a | sys 568 is lethal on both pointer classes: an absent arg1 kills the process just as a mapped one did, so 568 dies before it looks at its first argument | run stopped after the 'CALL 568 N' line; ping afterwards CONNECTION_REFUSED; sweep 590..676 left for the next run | M | results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_100539.txt |
+| 2026-11-09 10:10 | 1342a | - | - | ? | results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101034.txt |
+| 2026-11-09 10:11 | 1342a | - | - | ? | results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101145.txt |
 | 2026-11-09 10:12 | 1342a | with SIGSYS ignored the previous 'lethal' numbers are nosys slots: 568/569/589/590 plus 597/610/619/620 answer ENOSYS, so every U-pass kill at 568/569/589 was the nosys trampoline raising the signal, not a hostile handler; 568-620 also yields a full N-class map and the range's only real faulting handler is 622 | 48 calls, 568..620 minus 570/571/573/609/614/621; sigaction(12,SIG_IGN)=0; ENOSYS on 568,569,574-584,589,590,597,610,619,620; died at CALL 622 N | M | results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101208.txt |
 | 2026-11-09 10:14 | 1342a | arg1 pointer-class sweep completes 532-676 with no kernel read anywhere: 131 of 145 numbers measured, the K pass rejects every supervisor pointer, and only eight handlers branch on arg1 (538 and 557 mint an id, 563-566 invert, 572 and 653 flip) -- 1342a run 4 ran all three phases in one connection and survived | 157 calls, COMPLETE 0.109s, alive pid=113; N 623..676 + U 568..676 + K on 11; 27 ENOSYS stubs; no K call returned data | M | results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt |
+| 2026-11-09 10:18 | 1343b | - | - | ? | results/phase35_dead_end_reruns/1343b_outpage_scorer_20261109_101811.txt |
 | 2026-11-09 10:20 | 1343a | arg2 and arg3 are dereferenced by 20 and 10 handlers respectively; holding arg1 mapped and switching arg2/arg3 between mapped and absent changes the answer for those numbers, and 557 mints a different handle for every phase (16901/519/520) | 131 numbers x 3 phases, COMPLETE 0.359s, alive pid=113; 20 differ on arg2, 10 on arg3 | M | results/phase35_dead_end_reruns/1343a_arg23_classes_20261109_101720.txt |
 | 2026-11-09 10:20 | 1343b | seven syscalls write into the pages they are handed (547 region record, 592 handle list, 598 param, 638/639 time conversion, 657, 659) and none leaks a kernel pointer: every out-page holds userland addresses or small integers, and the end checkpoint was intact in all cases | 131 numbers, 7 writers, COMPLETE 34.14s, alive pid=113, no 0xFFFF8xxx value | M | results/phase35_dead_end_reruns/1343b_outpage_scorer_20261109_101855.txt |
 | 2026-11-09 10:28 | 1344a | arg2 and arg3 are class-checked by the same copyin/copyout as arg1: with the boot's kernel image base in either slot, every handler that touches the pointer answers EFAULT and none returns 0 while writing, so no call in 532-676 writes through a pointer it never validated | 131 numbers; 21 change with arg2=K, 10 with arg3=K, all EFAULT/EINVAL/ESRCH, alive pid=113 | M | results/phase35_dead_end_reruns/1344a_arg23_kernel_class_20261109_102818.txt |
+| 2026-11-09 10:28 | ping | - | - | ? | results/ping_loader_20261109_102815.txt |
 | 2026-11-09 10:30 | 1345a | no handler in 532-676 dereferences args four to six: with args 1-3 mapped and each of arg4/5/6 switched between a mapped page and zero, only 557's object id and 624's VM-op counter move, so the fourth-to-sixth positions are scalars everywhere in the range | 131 numbers x 4 phases, 2 differences (557 id 525-528, 624 counter 3480-3483), alive pid=113 | M | results/phase35_dead_end_reruns/1345a_arg456_classes_20261109_102955.txt |
 | 2026-11-09 10:46 | 1346a | sys 622 low dispatch table has a live entry at cmd 0x00 that kills with a null arg3. | died at cmd 0x00 before any post-call line; 110-byte capture | M | results/phase35_dead_end_reruns/1346a_sys622_low_commands_20261109_104306.txt |
 | 2026-11-09 10:46 | 1347a | 622 cmd 0x372 is auth-gated and cmd 0x520's callee refuses; low commands 0x01-0x0F kill. | 0x372 -> ret 0 buf 0x8002004E on all 32 subs; 0x520 -> -1 on all 32; died inside 0x01..0x0F | M | results/phase35_dead_end_reruns/1347a_sys622_low_resume_20261109_104444.txt |
 | 2026-11-09 10:46 | 1348a | A mapped zero page in arg3 does not rescue low cmd 0x01, so the kill is not a copyin from a bad pointer. | died at cmd 0x01; 130-byte capture | M | results/phase35_dead_end_reruns/1348a_sys622_low_page_20261109_104528.txt |
 | 2026-11-09 10:54 | 1351a | 622 cmd 0x01's process kill is not a catchable fatal signal: with SIG_IGN on 5/6/7/8/12/24-26/30/31 the call still ends the process. | sigaction readback handler=1 for sig 12; killed at the first 622(0x01) call, no canary line | M | results/phase35_dead_end_reruns/1351a_sys622_kill_signal_20261109_105100.txt |
+| 2026-11-09 11:00 | 1350a | - | - | ? | results/phase35_dead_end_reruns/1350a_sys622_kill_containment_20261109_110035.txt |
 | 2026-11-09 11:01 | 1349a | 622 cmd 0x01 kills with a self-referential page too, so the low-command kill is not a NULL deref of the supplied struct. | died in [A] before the canary; [B] and [C] never ran | M | results/phase35_dead_end_reruns/1349a_sys622_low_deref_20261109_105753.txt |
 | 2026-11-09 11:01 | 1350b | A 622 kill in a spawned Lua thread takes the whole process. | thread printed T-ENTER then the connection ended; main never printed MAIN-2 | M | results/phase35_dead_end_reruns/1350b_sys622_kill_containment_20261109_110109.txt |
 | 2026-11-09 11:01 | 1352a | 532 dispatches for a game process on exactly the codes its priv_check failure path allows. | 0x1E and 0x2F rv=0 status 0; 0x20 0x800D0219 at size 0x30 and 0x800D0208 elsewhere; 0x18/0x19 0x800D0203; 0x1F -1 | M | results/phase35_dead_end_reruns/1352a_sys532_unpriv_commands_20261109_105538.txt |
@@ -4011,32 +4017,58 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-09 11:23 | 1331a | kernel image base for the 2026-11-09 11:23 boot is 0xFFFFFFFFC1000000, unchanged from the 09:44 measurement after the user rebooted the console | 25/512 present: stub C0000000 alone, image C1000000-C6C00000 on the 4MB grid, next absent C7000000 | M | results/1331a_20261109_112311.txt |
 | 2026-11-09 11:33 | 1359a | syscall 417 installs a caller-written trapframe verbatim: patching RIP to 0x10000 produced a SIGSEGV whose dumped frame carries RIP=0x10000, CS=0x43, SS=0x3B | signo=11, mcontext RIP=0x10000 CS=0x43 RFLAGS=0x10202 RSP=0x31111C868 SS=0x3B; loader died after the dump | M | results/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt |
 | 2026-11-09 11:33 | 1358a | 417 accepts an unchanged frame (ret=0) and dies when only CS is set to 0x08, the ring-0 code selector | B: 417 unchanged ret=0 and caller continued; C: CS=0x08 -> no further output | M | results/phase35_dead_end_reruns/1358a_sys417_selectors_20261109_112355.txt |
+| 2026-11-09 11:35 | 1360a | - | - | ? | results/phase35_dead_end_reruns/1360a_eboot_ring0_gadgets_20261109_113530.txt |
+| 2026-11-09 11:39 | 1361a | - | - | ? | results/phase35_dead_end_reruns/1361a_eboot_gadgets_dword_20261109_113907.txt |
+| 2026-11-09 11:39 | 1362a | - | - | ? | results/phase35_dead_end_reruns/1362a_sys547_record_shape_20261109_113946.txt |
+| 2026-11-09 11:40 | 1364a | - | - | ? | results/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114043.txt |
+| 2026-11-09 11:41 | 1364a | - | - | ? | results/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114123.txt |
+| 2026-11-09 11:42 | 1364a | - | - | ? | results/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114214.txt |
+| 2026-11-09 11:47 | 1365a | - | - | ? | results/phase35_dead_end_reruns/1365a_chain_gadget_validate_20261109_114725.txt |
 | 2026-11-09 11:59 | 1367b | the ring-0 chain runs (dump RIP = the chain's own return-frame value) but the return is structurally broken: with CS=0x08 the kernel skips its swapgs, so userland resumes with GS = the kernel per-CPU base and libkernel's post-syscall code dies at si_addr 0x16 -- pointing rax/rsi/rdi at a self-referential page changes nothing | signo=SIGBUS, si_addr=0x16, mcontext RIP=0x81B6F8B5C (= resumed stub), CS=0x43, RFLAGS=0x202, RSP=0x311374868, SS=0x3B | M | results/phase35_dead_end_reruns/1367b_ring0_safe_return_20261109_115658.txt |
+| 2026-11-09 12:00 | 1367c | - | - | ? | results/phase35_dead_end_reruns/1367c_ring0_two_qword_dump_20261109_120047.txt |
 | 2026-11-09 12:29 | 1366a | VOID: 1366a did not reach CPL0 -- the dump's mcontext is the pre-417 user context (mc_rax=0x1A1=417, mc_rdi=the frame buffer, mc_err=2), which 1367d proved by installing a 0x10000 landmark and getting the pre-417 context back instead | signo=10, mc_rip=live post-syscall, mc_cs=0x43, mc_err=2 | V | results/phase35_dead_end_reruns/1366a_ring0_kernel_read_20261109_115002.txt |
 | 2026-11-09 12:29 | 1367d | 417 with a kernel CS faults inside the kernel and never installs the frame: a frame carrying CS=0x08 plus a 0x10000 landmark RIP produces the same pre-417 SIGBUS dump as the earlier chain probes, so no ring-0 code has ever executed on 14.10 | signo=10, mc_rip=0x83A2D4B5C (live), mc_cs=0x43, mc_err=2, mc_rax=0x1A1, no 0x10000 anywhere | M | results/phase35_dead_end_reruns/1367d_chain_reach_qword_20261109_122935.txt |
+| 2026-11-09 12:30 | 1369a | - | - | ? | results/phase35_dead_end_reruns/1369a_sys669_tail_leak_20261109_123052.txt |
 | 2026-11-09 12:32 | 1370a | sys 669's 16-byte destination write is deterministic per file offset (identical bytes across 8 calls at 0x1000, and 2 at 0x2000), so it is request payload, not uninitialised kernel memory -- the 4-byte over-copy in the 13.60 listing does not leak on 14.10 | offset 0x1000 -> 04936EDF 72609230 5F745831 E6C92398 eight times; offset 0x2000 -> 3E0FE1C5 ... twice; unmapped and null destination both ret=0 | D | results/phase35_dead_end_reruns/1370a_sys669_determinism_20261109_123204.txt |
+| 2026-11-09 12:33 | 1371a | - | - | ? | results/phase35_dead_end_reruns/1371a_sys601_writer_sweep_20261109_123328.txt |
 | 2026-11-09 12:41 | 1372a | sys 601 reaches at most a status word: 0x10 with a null arg2 writes nothing, 0x1C returns -1 with a null arg2 but kills the process when arg2 is a valid pointer, so the 0x1000-byte alloc-and-copyout block at ca0d6c is not 0x10 or 0x1C | 0x10 arg2=0 rv=-1 wrote=0; 0x1C arg2=0 rv=-1 wrote=0; 0x1C arg2=ptr -> process death, no further output | M | results/phase35_dead_end_reruns/1372a_sys601_high_commands_20261109_124039.txt |
 | 2026-11-09 12:42 | 1372b | no 601 command in 0x00-0x26 writes more than a status dword into arg1: 0x1D and 0x20 return 0 with no write under both arg2 shapes, 0x1E-0x1F and 0x21-0x26 return -1, so the 0x1000-byte alloc-and-copyout block at ca0d6c is not reachable as any non-lethal command | 0x1D rv=0 0x20 rv=0 (no write, both shapes); 0x1E,0x1F,0x21-0x26 rv=-1; process survived to COMPLETE | D | results/phase35_dead_end_reruns/1372b_sys601_high_null_20261109_124221.txt |
 | 2026-11-09 12:43 | 1373a | sys 601 moves no 0x1000-byte block through arg1 in any non-lethal command: the return value for 0x1C/0x10/0x1D/0x20/0x00/0x0E/0x1A/0x0D/0x13/0x14/0x19 is identical when arg1 has a 0x4000-byte run, an 8-byte tail or is unmapped, so the ca0d6c alloc-and-copyout block is not reachable in 0x00-0x26 and 601 is closed as a read surface (this also makes 1372b's direction-blind D verdict sound) | every command room=tail; only 0x00/0x0E/0x1A read arg1 (2/2/1 dwords, unmapped -> EFAULT) | M | results/phase35_dead_end_reruns/1373a_sys601_transfer_direction_20261109_124318.txt |
 | 2026-11-09 12:49 | 1374a | the arg1-class sweep over 1-531 hangs inside its baseline pass; sys 95 (fsync) is the only NO_OUTPUT number below the next progress mark, so it is the candidate and 95/432/530 are now skipped | 89 bytes: pid=261, sigign=10/10, then no output for 30 s | V | results/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_124849.txt |
 | 2026-11-09 12:57 | 1374a | second attempt with the three doc NO_OUTPUT numbers skipped hangs at syscall 93 instead, so the BSD range blocks in more than one place and cannot be swept in one thread | hung at marker Z93; 95/432/530 already skipped; loader accepts TCP and returns 0 bytes afterwards | V | results/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_125432.txt |
+| 2026-11-09 13:01 | 1375a | - | - | ? | results/phase35_dead_end_reruns/1375a_arg1_sweep_threaded_20261109_130102.txt |
 | 2026-11-09 13:03 | 1376a | arg1 = a mapped user page over 1-73: most of the BSD range is nosys (errno 78), the identity calls answer (getpid 278, getppid 54, getuid/geteuid/getegid/getgid 1), compat10.pipe returns 22, and mprotect (74) faults the caller on a mapped heap page with len 0 and prot 0 | n=2..73 measured; died inside 74 (mprotect); sigign 10/10 held | M | results/phase35_dead_end_reruns/1376a_arg1_user_sweep_20261109_130223.txt |
 | 2026-11-09 13:05 | 1376b | arg1 = mapped user page over 75-340 classifies the BSD range: 212 numbers are nosys (errno 78), 123 are real handlers with specific errnos (socket EAFNOSUPPORT, ioctl ENOTTY, kill ESRCH, madvise/mincore/mlock/msync/poll/sync return 0), and sigsuspend (341) blocks by design | 265 numbers measured, stopped at n=341 (sigsuspend); loader wedged | M | results/phase35_dead_end_reruns/1376b_arg1_user_sweep_75_20261109_130404.txt |
 | 2026-11-09 13:07 | 1376c | sigpending (343) copies out four zero dwords for a null sigset argument; sigtimedwait (345) blocks with a null timeout, so the wait family 346/359/363/402/429/441/522 and 417 are skipped | 342 ENOSYS, 343 rv=0 wrote 4 dwords, stopped at 345 | M | results/phase35_dead_end_reruns/1376c_arg1_user_sweep_342_20261109_130627.txt |
 | 2026-11-09 13:09 | 1376d | getcontext (421) is a working 280-byte context copyout to a caller buffer and ksem_init/ksem_open (404/405) accept a real pointer and write an id; thr_exit (431) ends the loader's own thread, so the threading family is skipped | 79 numbers measured 346-430, stopped at 431 (thr_exit) | M | results/phase35_dead_end_reruns/1376d_arg1_user_sweep_346_20261109_130840.txt |
 | 2026-11-09 13:25 | 1376e | 433-531 is entirely nosys: 433 is the last real handler (ESRCH) and every number above it is ENOSYS with SIGSYS ignored, so the BSD-native range has no handler past 430 | 88 numbers 433-531, 0 non-negative, all errno 78 | M | results/phase35_dead_end_reruns/1376e_arg1_user_sweep_433_20261109_132246.txt |
 | 2026-11-09 13:25 | 1377a | the five BSD copy-out handlers (116/343/404/405/421) answer EFAULT for a supervisor destination, so the destination predicate holds and the range holds no kernel read | 24 live rows, 12 identical, 5 EFAULT wrote=0, 65/75 EINVAL, 78 ENOMEM | M | results/phase35_dead_end_reruns/1377a_arg1_kernel_class_bsd_20261109_132333.txt |
+| 2026-11-09 13:27 | 1378a | - | - | ? | results/phase35_dead_end_reruns/1378a_sys677_sigign_20261109_132716.txt |
+| 2026-11-09 13:28 | 1379a | - | - | ? | results/phase35_dead_end_reruns/1379a_dev_write_gate_20261109_132830.txt |
+| 2026-11-09 13:29 | 1380a | - | - | ? | results/phase35_dead_end_reruns/1380a_dev_bt_camera_write_20261109_132901.txt |
+| 2026-11-09 13:30 | 1381a | - | - | ? | results/phase35_dead_end_reruns/1381a_hmd2_cmd_sweep_20261109_133040.txt |
+| 2026-11-09 13:31 | 1382a | - | - | ? | results/phase35_dead_end_reruns/1382a_hmd2_bc_ladder_20261109_133124.txt |
 | 2026-11-09 13:34 | 1383a | 601's 14.10 command table is reduced and gated: 0x00 arg1 is the output buffer, 0x01 copies 16 bytes from arg1 and answers EINVAL, 0x02/0x05/0x06 are ENOSYS, 0x0A is EPERM, and 0x0C blocks the caller forever rather than killing | 0x00 a1 rv=0 writes 0x100+0; 0x01 a1 EINVAL(22) / 0/0 EFAULT(14); 0x07,0x09,0x0B rv=0; 0x0C IDLE_TIMEOUT with the connection open | M | results/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt |
 | 2026-11-09 14:00 | 1383b | 601's 14.10 table: 0x0D returns 0 silently, 0x0E writes two zero dwords only when arg1 is a buffer, 0x0F EPERM, 0x10 EINVAL, and 0x11 with arg2 non-null kills the process | 0x0D rv=0 all shapes; 0x0E 0/0 EFAULT(14) but a1 rv=0 wrote 2 dwords; 0x0F EPERM(1); 0x10 EINVAL(22); 0x11 0/0 EFAULT(14), a1 EINVAL(22), a2 -> CONNECTION_REFUSED after 8.8 s | M | results/phase35_dead_end_reruns/1383b_sys601_shape_matrix2_20261109_135948.txt |
+| 2026-11-09 14:00 | 1384a | - | - | ? | results/phase35_dead_end_reruns/1384a_sys601_cmd01_payload_20261109_140049.txt |
 | 2026-11-09 14:01 | 1384a | 601 cmd 0x01 is EINVAL for every flags word and every 16-byte struct shape tried, and its twin 0x24 is EPERM for all of them, so the 13.60 flags-word model does not reproduce on 14.10 | 32 flags x 24 struct shapes: 0x01 EINVAL(22) in every case, 0x24 EPERM(1) in every case; 0x12 with arg1=buffer arg2=0 is EINVAL(22) | M | results/phase35_dead_end_reruns/1384a_sys601_cmd01_payload_20261109_140135.txt |
+| 2026-11-09 14:02 | 1387a | - | - | ? | results/phase36_realargs/1387a_bsd_realargs_leak_sweep_20261109_140206.txt |
 | 2026-11-09 14:04 | 1385a | Opening every /dev node the process can open does not install the 601 attach object: 0x01-adjacent commands answer identically before, during and after | 0x00 rv=0 writes 0x100, 0x0A EPERM(1), 0x0E EFAULT(14), 0x12 EFAULT(14), 0x13 rv=0 - identical with 0, 14 and 2 descriptors open | M | results/phase35_dead_end_reruns/1385a_sys601_attach_by_open_20261109_140401.txt |
 | 2026-11-09 14:06 | 1387a | The real-descriptor sweep is still blocked by process-control numbers: 1 is exit and 2 is fork, both fatal to the loader, so the sweep now skips them | run 1 died at n=1, run 2 died at n=2 after 8.8 s; skip set now includes 0,1,2 plus the 1376a-1376e union | V | results/phase36_realargs/1387a_bsd_realargs_leak_sweep_20261109_140419.txt |
+| 2026-11-09 14:08 | 1388a | - | - | ? | results/phase35_dead_end_reruns/1388a_sys601_cmd12_consumer_20261109_140806.txt |
 | 2026-11-09 14:09 | 1389a | 601 cmd 0x12 is not reachable on 14.10 with any identifier-shaped 0x20-byte block, and its consumer sweep finds no writer beyond the known zero-dword 0x0E/0x1A paths | 12 identifier shapes + 4 pointer shapes: rv=-1 every time (EFAULT when block+8 is zero, ENOENT otherwise); consumer sweep 0x00/0x0E/0x1A write only zero dwords | M | results/phase35_dead_end_reruns/1389a_sys601_cmd12_ids_20261109_140845.txt |
 | 2026-11-09 14:10 | 1390a | The /dev read path is closed as well: only /dev/usb returns data (280 bytes of USB descriptors) and every other node answers ENOTTY or a Sony error, with fstat returning an ordinary 120-byte stat record | usb read rv=280 descriptor bytes; 17 nodes ENOTTY(19); hmd_cmd 0x81110106, hmd2_cmd 0x8a721006, camera 0x802e0010; fstat rv=0 with mode 0x000021A4-0x000021FF and no kernel qword | M | results/phase35_dead_end_reruns/1390a_dev_read_path_20261109_140949.txt |
+| 2026-11-09 14:10 | 1331a | - | - | ? | results/1331a_20261109_141053.txt |
 | 2026-11-09 14:12 | 1391a | No syscall in 532..676 treats an argument as a kernel pointer: a mapped supervisor page and an absent one produce identical returns, errnos and buffers everywhere | 131 numbers x 3 kernel classes: zero differences; 532(0x2F) copies only the constant status 0x800D0210 into a user out-pointer after a failed copyin | M | results/phase35_dead_end_reruns/1391a_kernel_arg_sweep_20261109_141210.txt |
 | 2026-11-09 14:13 | 1392a | A user struct whose contents are kernel addresses produces no kernel-band output anywhere in 532..676, so no handler feeds a struct-embedded pointer to an unchecked kernel read | 131 numbers x 2 patterns, zero kernel-band dwords; only 557 differs (handle 16901 vs 518); 532 dispatcher writes only its status word | M | results/phase35_dead_end_reruns/1392a_struct_smuggle_20261109_141321.txt |
+| 2026-11-09 14:14 | 1393a | - | - | ? | results/phase35_dead_end_reruns/1393a_sys601_cmd11_kernel_arg2_20261109_141450.txt |
+| 2026-11-09 14:15 | 1394a | - | - | ? | results/phase35_dead_end_reruns/1394a_sys601_cmd11_field_deref_20261109_141535.txt |
+| 2026-11-09 14:17 | 1395a | - | - | ? | results/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141728.txt |
 | 2026-11-09 14:18 | 1395a | Device mmap is bounded by offset and the address map, but /dev/gc and /dev/dmem0/1 do map pages a game process can read, and dmem0 at offset 0 exposes the GPU register block while /dev/gc reads all-ones | dmem0/dmem1 off=0 reads 80000000C0012800 80000000 80000000 C0001200... (GPU regs), off=0x1000 zeros, >=0x10000000 refused; /dev/gc off 0 and 0x1000 map and read 0xFFFFFFFF, larger offsets EINVAL; dmem2/dce refuse all; MAP_FIXED at kernel addrs EINVAL; wrapping lengths EINVAL | M | results/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt |
 | 2026-11-09 14:21 | 1396a | blockpool_open(653) mints live file descriptors for a game process on 14.10 -- fd 22 / 23 / 527 for flags 0 / 0x100000 / 0x400000, EMFILE for 0x500000, EINVAL outside the 0x100000\|0x400000 mask -- so every earlier '653(0) = 22 EINVAL' reading was a descriptor number misread as an errno | 653(0)=22 653(0x100000)=23 653(0x400000)=527 653(0x500000)=-1/EMFILE(24) 653(1\|0x200000\|0x1000\|0x10000000)=-1/EINVAL; fstat and mmap(0x40000,PROT_RW,SHARED,off 0) on each descriptor refuse EINVAL; 657(fd)=0 | M | results/phase36_realargs/1396a_blockpool_open_20261109_142118.txt |
+| 2026-11-09 14:22 | 1397a | - | - | ? | results/phase36_realargs/1397a_blockpool_map_probe_20261109_142241.txt |
+| 2026-11-09 14:23 | 1398a | - | - | ? | results/phase36_realargs/1398a_blockpool_type_hunt_20261109_142336.txt |
+| 2026-11-09 14:24 | 1399a | - | - | ? | results/phase36_realargs/1399a_blockpool_device_20261109_142445.txt |
 | 2026-11-09 14:36 | 1396b | dmem0/dmem1 are two descriptors on one writable backing store: a store at offset 0x1000 is visible through a second mapping and through dmem1 | store landed, both readers saw it; prot 3 at offsets 0 and 0x1000 | M | results/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt |
 | 2026-11-09 14:36 | 1397b | every dmem0 offset 0..0x10000000 maps with both prot 1 and prot 3; 1395a's EINVAL was an argument-shape artifact | all rungs mapped; rung 0x1000 held the 1396b marker, rest zero | M | results/phase36_realargs/1397b_dmem_offset_ladder_20261109_142645.txt |
 | 2026-11-09 14:36 | 1397c | the prot=1 mapping of a dmem page faults on store, so the window is only writable with prot 3 | death on store into prot=1 map; capture tail is the loader mcontext dump | M | results/phase36_realargs/1397c_dmem_ladder_contents_20261109_142729.txt |
@@ -4050,38 +4082,71 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-09 14:36 | 1397k | the dmem 0x800 record table is descriptive only: rewriting record[0].addr and remapping leaves offset 0x000 unchanged, and the table ends at record 47 | offset 0x000 still C0012800/80000000 after C0038000->C0039000 and ->0; last non-zero record 47 | M | results/phase36_realargs/1397k_dmem_record_steer_20261109_143442.txt |
 | 2026-11-09 14:36 | 1397l | the records do not steer the 0xF000 window: pointing record[0] at the next physical chunk or at zero changes nothing after munmap/mmap | 0xF000 reads BEEB03FF... before, after C0039000, after 0x00000000, and after restore | M | results/phase36_realargs/1397l_dmem_steer_f000_20261109_143526.txt |
 | 2026-11-09 14:42 | 1400a | 601 cmd 0x11 kills the process even with an all-zero struct, so its body dereferences a field the caller cannot supply safely: every shape tried is lethal | death after 'calling 601(0x11,0,page)' with a zeroed page; 184-byte capture | M | results/phase36_realargs/1400a_sys601_cmd11_struct_20261109_144119.txt |
+| 2026-11-09 15:18 | 1401a | - | - | ? | results/phase36_realargs/1401a_sys601_cmd12_errno_20261109_151844.txt |
 | 2026-11-09 15:23 | 1401a | 601 cmd 0x12 on 14.10: a null arg1 answers EFAULT, a mapped arg1 answers EINVAL, so a content-independent gate sits after the pointer check | 12(0,x)=EFAULT(14); 12(addr,x)=EINVAL(22); copyin bounds exact at addr+0x10000-0x08 | M | results/phase36_realargs/1401a_sys601_cmd12_errno_20261109_151911.txt |
 | 2026-11-09 15:23 | 1402a | 601 cmd 0x12's EINVAL does not depend on any single struct qword or on arg2, so the gate reads process state rather than caller data | 60 shapes, all EINVAL(22); q1-q3 over {1..0xFFFFFFFF}; arg2 over {0,1,8,0x100,0x4000,page} | M | results/phase36_realargs/1402a_sys601_cmd12_field_gate_20261109_152003.txt |
 | 2026-11-09 15:23 | 1403a | 601 errno map for 22 commands plus the discovery that 0x12(0,mapped) answers ENOENT, so EFAULT comes from the destination and EINVAL is a range rejection of arg1 | 0x12(0,out)=ENOENT(2) ch=0; 0x0A/0x0F/0x18=EPERM; 0x02/0x05/0x06/0x16/0x17=ENOSYS; 0x10/0x15=EINVAL; died at cmd 0x1C | M | results/phase36_realargs/1403a_sys601_write_dest_map_20261109_152155.txt |
+| 2026-11-09 15:25 | 1404a | - | - | ? | results/phase36_realargs/1404a_sys601_cmd12_index_20261109_152525.txt |
+| 2026-11-09 15:25 | 1405a | - | - | ? | results/phase36_realargs/1405a_sys601_cmd12_field_20261109_152556.txt |
+| 2026-11-09 15:26 | 1406a | - | - | ? | results/phase36_realargs/1406a_sys601_cmd12_qword8_20261109_152629.txt |
+| 2026-11-09 15:26 | 1407a | - | - | ? | results/phase36_realargs/1407a_sys601_cmd12_key_class_20261109_152658.txt |
+| 2026-11-09 15:27 | 1408a | - | - | ? | results/phase36_realargs/1408a_sys601_producer_map_20261109_152747.txt |
+| 2026-11-09 15:29 | 1409a | - | - | ? | results/phase36_realargs/1409a_637_dmem_ceiling_20261109_152907.txt |
+| 2026-11-09 15:33 | 1413a | - | - | ? | results/phase36_realargs/1413a_dmem_ioctl_acl_20261109_153304.txt |
 | 2026-11-09 15:35 | 1409a | 637 does not move the dmem window: 637(0,0xFFFFFFFFFFFFF000) answers EINVAL and every offset keeps its previous answer | 637=-1 errno=22; offsets unchanged | M | results/phase36_realargs/1409a_637_dmem_ceiling_20261109_152941.txt |
 | 2026-11-09 15:35 | 1410a | the dmem offset space is two ACL windows, not a ceiling: 4 GiB contiguous plus a lone rung at exactly 0x1000000000 | 6 of 513 rungs map; first refusal 0x140000000 | M | results/phase36_realargs/1410a_dmem_offset_space_20261109_153054.txt |
 | 2026-11-09 15:35 | 1411a | dmem mmap validates offset+length, and the 64 GiB window is granted read-only (prot 0/1 only) | off=0,len=0x140000000 -> EACCES; 64 GiB prot=3 -> EACCES | M | results/phase36_realargs/1411a_dmem_range_check_20261109_153133.txt |
 | 2026-11-09 15:35 | 1412a | the 64 GiB dmem window is read-only, ~16-64 MiB wide, and reads as zeros except +0x120=2 | 1 of 256 dwords non-zero; prot 2/3/5/7/0x13 all EACCES | M | results/phase36_realargs/1412a_dmem_64g_window_20261109_153207.txt |
 | 2026-11-09 15:35 | 1413a | every /dev/dmem ioctl in the 0x80 group answers EPERM and no /dev/dmem/cntN node exists | 10 commands all -1 errno=1 | M | results/phase36_realargs/1413a_dmem_ioctl_acl_20261109_153310.txt |
 | 2026-11-09 15:35 | 1414a | the dmem node has no read or write path at all - pread/pwrite answer ENXIO at every offset including ones mmap refuses | rv=-1 errno=19 for 0/0x1000/0x120000000/0x1000000000 | M | results/phase36_realargs/1414a_dmem_readwrite_offsets_20261109_153451.txt |
+| 2026-11-09 15:36 | 1415a | - | - | ? | results/phase36_realargs/1415a_sys601_sequence_20261109_153605.txt |
+| 2026-11-09 15:43 | 1416a | - | - | ? | results/phase36_realargs/1416a_blockpool_open_20261109_154348.txt |
+| 2026-11-09 15:45 | 1417a | - | - | ? | results/phase36_realargs/1417a_blockpool_descriptor_20261109_154513.txt |
+| 2026-11-09 15:48 | 1418a | - | - | ? | results/phase36_realargs/1418a_sys673_remap_shape_20261109_154819.txt |
+| 2026-11-09 15:51 | 1419a | - | - | ? | results/phase36_realargs/1419a_sys628_container_sweep_20261109_155132.txt |
+| 2026-11-09 15:53 | 1420a | - | - | ? | results/phase36_realargs/1420a_cold_628_and_pool_fd_20261109_155321.txt |
+| 2026-11-09 15:55 | 1421a | - | - | ? | results/phase36_realargs/1421a_umtx_kernel_addr_20261109_155519.txt |
 | 2026-11-09 15:59 | 1422a | the 14.10 sysent ends at 676: every number 677-735 and every out-of-range value answers ENOSYS(78) with SIGSYS ignored, while 676 answers EINVAL, so 275b's 'sysent extends past 676' banner is wrong | 677-735 all -1/ENOSYS; 676 -1/EINVAL; controls 568 nosys, 596 rv=0, 557 rv=0x4205 | M | results/phase36_realargs/1422a_sysent_tail_errno_20261109_155915.txt |
 | 2026-11-09 16:01 | 1423a | the only socket families a game process can create are AF_UNIX, AF_INET, AF_ROUTE and AF_INET6 - families 3-27 and 29-45 all answer EAFNOSUPPORT(47) with type 1/2/3 | 1/2/17/28 open; AF_NETGRAPH(32) and every other family -1 EAFNOSUPPORT; family numbering per FreeBSD 11 sys/socket.h (28=INET6 not NATM) | M | results/phase36_realargs/1423a_af_space_20261109_160029.txt |
 | 2026-11-09 16:01 | 1424a | PF_KEY(27), bluetooth(36), ATM(30), netgraph(32), SDP(40/42) and AF_LINK(18) are all absent; a non-zero protocol does not open any of them, and AF_UNIX SOCK_SEQPACKET(5) does open | 20 family/proto pairs all -1 EAFNOSUPPORT(47); (1,5,0) fd=34 and fd=35; (1,4,0) EPROTOTYPE(41) | M | results/phase36_realargs/1424a_socket_family_matrix_20261109_160101.txt |
+| 2026-11-09 16:11 | 1426a | - | - | ? | results/phase36_realargs/1426a_range_predicate_wrap_20261109_161120.txt |
 | 2026-11-09 16:14 | 1426a | Address+length wraparound is rejected by the user-range predicate: every wrap shape returns EFAULT, so no read-only call can be aimed at a kernel address. | write 0xFFFFFFFFC1000000+0x3F000000 (sum 0) EFAULT; stub+0x40000000 EFAULT; sendto and kevent wrap EFAULT; getsockopt dest at kernel base EFAULT; controls copy 64 bytes | M | results/phase36_realargs/1426a_range_predicate_wrap_20261109_161403.txt |
+| 2026-11-09 16:20 | 1427a | - | - | ? | results/phase36_realargs/1427a_msfilter_readback_20261109_162035.txt |
+| 2026-11-09 16:21 | 1427a | - | - | ? | results/phase36_realargs/1427a_msfilter_readback_20261109_162121.txt |
+| 2026-11-09 16:22 | 1427a | - | - | ? | results/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt |
+| 2026-11-09 16:25 | 1428a | - | - | ? | results/phase36_realargs/1428a_msfilter_readback_count_20261109_162551.txt |
+| 2026-11-09 16:26 | 1428a | - | - | ? | results/phase36_realargs/1428a_msfilter_readback_count_20261109_162620.txt |
+| 2026-11-09 16:26 | 1428a | - | - | ? | results/phase36_realargs/1428a_msfilter_readback_count_20261109_162635.txt |
+| 2026-11-09 16:27 | 1429a | - | - | ? | results/phase36_realargs/1429a_msfilter_overread_20261109_162726.txt |
+| 2026-11-09 16:39 | 1433a | - | - | ? | results/phase36_realargs/1433a_msfilter_ifindex_family_20261109_163942.txt |
 | 2026-11-09 16:40 | 1432a | the getsockopt(41,74) reply tail is a kernel zero-fill, not a recycled allocation: claim=128 on a 1-source group returns zeros even after 512 KiB of tagged 16 KiB filter blocks were freed into that size bucket | B: claim=128 on a 128-src group -> 127 populated entries (tags A0@1..); C: after shrink to 1 src -> numsrc=1, headers=0, nonzero=0; D: after 32x128-src churn + leave -> headers=0, nonzero=0; E control claim=1 -> 32 changed dwords | M | results/phase36_realargs/1432a_msfilter_tail_reuse_20261109_163702.txt |
 | 2026-11-09 16:40 | 1433a | IPV6_MSFILTER validates msfr_ifindex and both sockaddrs; no unchecked index and no cross-family confusion | GET/SET: only ifindex 1 returns 0, 2/3/4/0x10/0xFF/0xFFFF/0x10000/0x1000000/0x7FFFFFFF/0xFFFFFFFF all -1 with no crash; group family 28 + ss_len 28 -> 0, families 0/1/2/255 and ss_len 0/1/16/255 -> -1; source family 28 + ss_len 28 -> 0, all others -1 | M | results/phase36_realargs/1433a_msfilter_ifindex_family_20261109_163958.txt |
+| 2026-11-09 16:42 | 1434a | - | - | ? | results/phase36_realargs/1434a_ip_mcast_surface_20261109_164208.txt |
+| 2026-11-09 16:42 | 1434a | - | - | ? | results/phase36_realargs/1434a_ip_mcast_surface_20261109_164217.txt |
+| 2026-11-09 16:46 | 1436a | - | - | ? | results/phase36_realargs/1436a_mmap_dmem_phys_sweep_20261109_164602.txt |
 | 2026-11-09 16:49 | 1434a | The IPv4 multicast surface is live: ip_mreq join succeeds with an interface ADDRESS (0 or 127.0.0.1), not an index | join=0, second join EADDRINUSE(48), drop=0; IP_MSFILTER needs ifindex 3 | M | results/phase36_realargs/1434a_ip_mcast_surface_20261109_164244.txt |
 | 2026-11-09 16:49 | 1435a | IPv4 IP_MSFILTER works with msfr_ifindex=3: set and get answer 0, numsrc is exact and the reply is n*128 bytes | n=1/2/8/128 -> changed 32/64/256/4096 dwords, d0=0x00000210 | M | results/phase36_realargs/1435a_ip_msfilter_ifindex_20261109_164339.txt |
 | 2026-11-09 16:49 | 1436a | 628 mmap_dmem answers EBUSY for every container index 0..20 and EINVAL for 21+ | -1 errno=16 for idx 0..20, errno=22 for idx 21; no physical address maps | M | results/phase36_realargs/1436a_mmap_dmem_phys_sweep_20261109_164617.txt |
 | 2026-11-09 16:49 | 1437a | Opening and mapping /dev/dmem0/dmem1 does not change the 628 refusal: EBUSY is process-container state, not the descriptor | still -1 errno=16 for all phys and idx after open+mmap | M | results/phase36_realargs/1437a_mmap_dmem_descriptor_20261109_164725.txt |
 | 2026-11-09 16:49 | 1438a | dmem window writes do not survive the process: the 1397j markers are zeroed and the ONION header regenerates byte-identical | 0xBF0=0, 0x16F00=0, 0xF000=BEEB03FF 00000003 | M | results/phase36_realargs/1438a_dmem_marker_persistence_20261109_164756.txt |
 | 2026-11-09 16:49 | 1439a | The IPv4 msfilter set path validates before swapping: every rejected list leaves the previous group list intact | bad family EAFNOSUPPORT(47), bad len EINVAL(22), numsrc stays 2 after all seven shapes | M | results/phase36_realargs/1439a_ip_msfilter_bad_entry_20261109_164928.txt |
+| 2026-11-09 16:49 | 1439a | - | - | ? | results/phase36_realargs/1439a_ip_msfilter_bad_entry_20261109_164901.txt |
+| 2026-11-09 16:49 | 1439a | - | - | ? | results/phase36_realargs/1439a_ip_msfilter_bad_entry_20261109_164912.txt |
 | 2026-11-09 16:54 | 1440a | madvise is inert on device-pager pages: all nine advice codes and sub-page lengths leave every marker intact, so the CVE-2026-49418 page-removal path is not reachable through madvise either | 9/9 advice codes rv=0, 0 markers changed; whole-mapping DONTNEED intact=64 zeroed=0 | M | results/phase36_realargs/1440a_madvise_device_pager_20261109_165141.txt |
 | 2026-11-09 16:54 | 1441a | the 64 GiB dmem window is 2 pages wide and enforces read-only through mprotect (EACCES for prot 2/3/5/7), while the low window accepts a post-mmap mprotect to RW; a store to the read-only page faults and the loader's SIGSEGV handler catches it without killing the process | window = 64 GiB + {0, 0x1000000}; mprotect(3/2/5/7) = EACCES; low-window control mprotect(3) = 0 with store landing | M | results/phase36_realargs/1441a_mprotect_device_window_20261109_165212.txt |
 | 2026-11-09 16:54 | 1442a | the GPU MMIO aperture is not reachable through the dmem identity map: every page around 0x80000000 and 0xC0000000 reads zero, and 0x800000000 and above answer EACCES | 30 offsets mapped, nz=0 on all but the two control rungs; 3 offsets EACCES | M | results/phase36_realargs/1442a_dmem_mmio_aperture_20261109_165321.txt |
 | 2026-11-09 16:54 | 1443a | with the correct mmap shape /dev/gc still exposes exactly two pages (offset 0 and 0x1000, all 0xFFFFFFFF), /dev/dce exposes none and /dev/ajm refuses open | gc 2 offsets map, 13 EINVAL; dce 0 of 15; ajm open = -1 | M | results/phase36_realargs/1443a_graphics_node_offsets_20261109_165418.txt |
 | 2026-11-09 16:59 | 1444a | the 64 GiB read-only device window is at least 32 MiB of zeros with one non-zero dword (+0x120 = 2); it exposes no device state | mapped=128 of 128 samples at 256 KiB stride, 1 non-zero dword in the whole scan | M | results/phase36_realargs/1444a_high_window_scan_20261109_165553.txt |
+| 2026-11-09 17:06 | 1446a | - | - | ? | results/phase36_realargs/1446a_select_fdset_bound_20261109_170651.txt |
+| 2026-11-09 17:08 | 1446b | - | - | ? | results/phase36_realargs/1446b_select_fdset_guard_20261109_170830.txt |
 | 2026-11-09 17:13 | 1446a | select/pselect accept nfds and leave the fd_set untouched when the bitmap is all-set (EBADF first), and select(0xFFFFFFFFFFFFFFFF,...) returns 0 rather than EINVAL | EBADF on every nfds, changed=4 dwords (timeval only); select(8) and pselect(8) both 3 | M | results/phase36_realargs/1446a_select_fdset_bound_20261109_170718.txt |
 | 2026-11-09 17:13 | 1446b | V from munmap: the guard-page instrument was invalid because syscall 73 removes the whole mapping, so the bitmap page itself disappeared | EFAULT at every nfds; capture carries a raw mcontext dump | V | results/phase36_realargs/1446b_select_fdset_guard_20261109_170934.txt |
 | 2026-11-09 17:13 | 1446c | V: same invalid instrument, the mapping was gone before the first measurement line | binary mcontext dump, 0x13371337 then 0x0b (SIGSEGV) | V | results/phase36_realargs/1446c_select_fdset_len_20261109_171018.txt |
 | 2026-11-09 17:13 | 1446d | munmap(73) on 14.10 destroys the whole mmap region, not the requested page: after munmap(base+0x3000,0x1000) returns 0 a read at base faults | steps 1-11 all succeed, step 12 faults at base | M | results/phase36_realargs/1446d_instrument_selftest_20261109_171122.txt |
 | 2026-11-09 17:13 | 1446e | select(93)/pselect(522) do NOT clamp nfds to FD_SETSIZE: the fd_set copy length is nfds/8, measured by an EFAULT that appears exactly when nfds/8 exceeds the mapped region | 64KiB region: nfds<=524288 rv=0, nfds=1048576 and 4194304 EFAULT(14); 4MiB region: nfds=8388608 rv=0 | M | results/phase36_realargs/1446e_select_fdset_span_20261109_171239.txt |
 | 2026-11-09 17:13 | 1445a | AIO ids are 13-bit slot plus a 3-bit per-slot generation that increments on every reuse (slot 0x20C: gen 0 on first use, gen 1 after the delete) and concurrent submits get sequential slots, while a second 662 on the same ids returns 0x80020003 | 8 concurrent submits slots 517-524; 662 #1 all 0, 662 #2 all 0x80020003; reuse of 524 gave 0x220C | M | results/phase36_realargs/1445a_aio_id_generation_20261109_171255.txt |
+| 2026-11-09 17:28 | 1451a | - | - | ? | results/phase36_realargs/1451a_sys673_object_type_20261109_172807.txt |
+| 2026-11-09 17:28 | 1451a | - | - | ? | results/phase36_realargs/1451a_sys673_object_type_20261109_172818.txt |
 | 2026-11-09 17:29 | 1448a | probe 1448a called syscall 166 (rtprio) instead of 165 (sysarch) and the first call killed the process, so the sysarch family was never exercised | died at 166(128,struct); 166 is rtprio in docs/sysent-names-13.60.csv | V | results/phase36_realargs/1448a_sysarch_family_20261109_171956.txt |
 | 2026-11-09 17:29 | 1449a | sysarch(165) cmd 132 (GET_XFPUSTATE) takes a {addr,len} parms struct, copies at most 0x200 bytes then answers EINVAL; cms 128/129/130/131 behave and 133-140 are EINVAL | 132 len 0x40/0x200 rv=0 full write (xstate_bv 7), len 0x240+ EINVAL | M | results/phase36_realargs/1449a_sysarch_xfpustate_20261109_172134.txt |
 | 2026-11-09 17:29 | 1450a | munmap(73) removes the entire vm_map_entry that contains addr, not the requested sub-range; a partial munmap of one region leaves a neighbouring region intact | [A][B][C] all 4 pages unmapped after one-page munmap; [D] second region still mapped | M | results/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt |
@@ -4090,16 +4155,25 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-09 17:40 | 1454a | The 1453a signatures read back, but both runs report pid 439, so the loader did not spawn a new process and cross-process persistence is still unmeasured | 3/3 survived in the SAME pid; persistence test confounded | M | results/phase36_realargs/1454a_dmem_persist_read_20261109_174019.txt |
 | 2026-11-09 17:41 | 1452a | A loader Lua thread that faults on an unmapped address takes the whole process down: the handler dumps its mcontext to the socket and the connection then dies, so loader threads are not fault containers and no race can be built on a faulting child | MAIN-1 then a 216-byte truncated mcontext dump (sig 0x13371337, signo 0x0B, fault VA 0x7FFFFF000000, error word 5 = present supervisor) then CONNECTION_REFUSED | M | results/phase36_realargs/1452a_fault_teardown_race_20261109_174104.txt |
 | 2026-11-09 17:44 | 1455a | /dev/dmem0 is a per-process copy: after the loader pid changed 439 -> 446 every signature written by 1453a is gone and 0xF000+0x20 is back to the original 5362724F, so the window is not a cross-process write path | survived=0/3, pid 446 vs 439, 0xF000+0x20 back to 5362724F | M | results/phase36_realargs/1455a_dmem_persist_after_restart_20261109_174425.txt |
+| 2026-11-09 17:44 | 1456a | - | - | ? | results/phase36_realargs/1456a_kernel_readable_20261109_174438.txt |
+| 2026-11-09 17:45 | 1457a | - | - | ? | results/phase36_realargs/1457a_kernel_readable_thrcreate_20261109_174540.txt |
 | 2026-11-09 17:49 | 1457a | the thr_create(430) harness runs the ROP chain (control stored 0x41424344) but every spawn after that chained child ends the process, so the readability targets it was built to test are unmeasured | control marker 0x41424344, died at the first kernel target (C0000000) | M | results/phase36_realargs/1457a_kernel_readable_thrcreate_20261109_174702.txt |
 | 2026-11-09 17:49 | 1458a | a plain 1331a-style FETCH fault at 0xFFFFFFFFC0000000 ends the process when a chained child has already run in the same process, so the earlier containment was a property of the fault-only loop, not of faults in general | control OK 0x41424344; the 1331a repeat fetch fault produced a context dump and the process died | M | results/phase36_realargs/1458a_first_insn_data_fault_20261109_174839.txt |
+| 2026-11-09 17:49 | 1459a | - | - | ? | results/phase36_realargs/1459a_fault_poison_isolation_20261109_174957.txt |
 | 2026-11-09 17:52 | 1460a | 601 command 0x12 still answers EINVAL with the 13.60 magic 0xa0020102 in arg1, arg2 or neither, so the 14.10 gate sits before the magic compare and the caller-struct branch remains unreachable | 0x12 = -1 EINVAL for magic in arg1, byte-swapped, and struct-first; 0x11 also EINVAL; control 0x00 rv=0 writes 0x100 | M | results/phase36_realargs/1460a_sys601_magic_tag_20261109_175209.txt |
 | 2026-11-09 17:53 | 1461a | 601 commands 0x0D-0x10 answer without writing to the caller buffer (0x0D rv=0, 0x0E EFAULT, 0x0F EPERM, 0x10 EINVAL) and 0x11 kills the process whenever arg2 is a mapped user page, so 0x11 is lethal in every shape tried | 0x0D=0, 0x0E=-1 EFAULT, 0x0F=-1 EPERM, 0x10=-1 EINVAL, 0x11 = death (sweep stopped there) | M | results/phase36_realargs/1461a_sys601_matrix_tail_20261109_175249.txt |
 | 2026-11-09 17:54 | 1461a | the 601 tail sweep reaches 0x1C: 0x12 answers ENOENT where the old shape gave EINVAL, 0x13/0x14/0x19 return 0 with no write, 0x16/0x17 are ENOSYS, 0x15/0x10/0x0F keep their codes, and 0x1C kills the process | 0x12 ENOENT, 0x13=0, 0x14=0, 0x15 EINVAL, 0x16/0x17 ENOSYS, 0x18 EPERM, 0x19=0, 0x1A EFAULT, 0x1C death | M | results/phase36_realargs/1461a_sys601_matrix_tail_20261109_175346.txt |
 | 2026-11-09 17:55 | 1463a | mmap is refused with EINVAL by every device node except gc, dmem0, dmem1 and zero, so the readable device surface is exactly the three already mapped plus /dev/zero | hid/bt/camera/gic/dce EINVAL at 0/0x1000/0x10000; rng and ajm EACCES on open; usb EISDIR; dmem2 EACCES on mmap; gc/dmem0/dmem1/zero map | M | results/phase36_realargs/1463a_dev_mmap_census_20261109_175504.txt |
+| 2026-11-09 17:55 | 1462a | - | - | ? | results/phase36_realargs/1462a_sys601_cmd12_name_20261109_175525.txt |
 | 2026-11-09 17:56 | 1464a | sys 601 has no disclosure path: 0x00 writes only the dword 0x100 at +0, and 0x0D/0x13/0x14/0x19 write nothing into a 0x200-byte buffer in either the arg1 or the arg2 shape, in all cases with rv=0 | 1 non-zero dword total across 10 calls; buffer untouched for 8 of 10 | M | results/phase36_realargs/1464a_sys601_full_dump_20261109_175609.txt |
+| 2026-11-09 17:59 | 1466a | - | - | ? | results/phase36_realargs/1466a_sys673_flavours_20261109_175939.txt |
+| 2026-11-09 17:59 | 1466a | - | - | ? | results/phase36_realargs/1466a_sys673_flavours_20261109_175951.txt |
 | 2026-11-09 18:00 | 1465a | 653 blockpool_open is reachable: flags 0x400000 returns handle 0x324, 0x500000 then returns EMFILE(24) so the quota is one pool per process, and 0/0x100000 return 22/23 while 0x1/0xFFFFFFFF return EINVAL; 654 blockpool_map still refuses every 64 KiB-aligned address because the target entry must already be backed by a type-11 vm_object | 653(0x400000)=804; 653(0x500000)=-1 EMFILE; 654 all -1 EINVAL | M | results/phase36_realargs/1465a_blockpool_open_flags_20261109_175825.txt |
+| 2026-11-09 18:01 | 1467a | - | - | ? | results/phase36_realargs/1467a_blockpool_handle_532_20261109_180133.txt |
+| 2026-11-09 18:03 | 1468a | - | - | ? | results/phase36_realargs/1468a_dual_map_wx_20261109_180314.txt |
 | 2026-11-09 18:04 | 1468a | dual mapping does not bypass W^X: one shm object mapped three times at distinct VAs with prot 3, 5 and 7, the stub written through the prot-3 alias is present in the page, and a thr_create child fetched from the prot-5 alias faults with err 0x15 (P=1, I/D=1) at that exact address | RIP=0x3112A4000 err=0x150E faultaddr=0x3112A4000 marker unchanged | M | results/phase36_realargs/1468a_dual_map_wx_20261109_180339.txt |
 | 2026-11-09 18:04 | 1469a | the entry-scoped munmap does not free pages another mapping still owns: two MAP_SHARED aliases of one shm object share pages, unmapping one page of the first alias removes all four of its pages, the second alias keeps every page and its content through a 64-mapping spray, and MAP_FIXED over the middle of a live mapping is refused with -1 leaving the mapping intact | aliases share pages YES; B unchanged 11223344; MAP_FIXED -1 | M | results/phase36_realargs/1469a_munmap_shared_pages_20261109_180445.txt |
+| 2026-11-09 18:04 | 1469a | - | - | ? | results/phase36_realargs/1469a_munmap_shared_pages_20261109_180432.txt |
 | 2026-11-09 18:06 | 277a | mmap2(725) with the 477-known-good shape kills the process before the first result prints, so 725 is either absent on 14.10 or a handler that faults; the probe ran without SIGSYS ignored so the two cases cannot be separated yet | capture stops at the [A] header; CONNECTION_REFUSED after | M | results/phase17_new_vectors/277a_mmap2_realargs_20261109_180550.txt |
 | 2026-11-09 18:07 | 1470a | mmap2(725) is a nosys slot on 14.10: with SIGSYS ignored the 477-known-good shape returns -1 ENOSYS(78) where the identical 477 call returns a mapping, so the 277a kill was the signal, not a handler, and the tail reclassification holds for 725 | 725 -> -1 errno=78; 477 -> 0x310B4A000 | M | results/phase36_realargs/1470a_sys725_sigign_20261109_180703.txt |
 | 2026-11-09 18:08 | 1467a | 532 does not resolve the blockpool handle: 653 returns handle 698 (0x2BA) and 532 cmds 0x18/0x19/0x1A answer 0x800D0204 for in[0]=0x2BA exactly as for junk 0x125/0xFFFFFFFF, 0x800D0203 for 0, so the blockpool object is not addressable through 532 | 653=698; 532 0x18 in[0]=0x2BA -> 0x800D0204, in[0]=0 -> 0x800D0203 | M | results/phase36_realargs/1467a_blockpool_handle_532_20261109_180711.txt |
@@ -4113,6 +4187,9 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-09 19:27 | 1478a | the dmem cdev pager refuses offset+length wrap and ftruncate on the cdev returns 0 without moving the aperture | dmem0/dmem1 near-2^64 offsets EACCES(13), gc EINVAL(22), both-huge EINVAL; ftruncate 0 for 0x1000/0x400000000/0x1000000000/0x10000000000 with the EACCES boundary fixed at 0x120000000 | M | results/phase36_realargs/1478a_dev_mmap_wrap_ftruncate_20261109_192453.txt |
 | 2026-11-09 19:27 | 1479a | sys 548 is a batch VM call that executes for a game process: arg2=flag mask, arg3=0x20-byte entries, arg4=count, opcode at entry+0x1C, arg5=processed count, and op 2 with a zero entry succeeds | count=0 rv=0 processed=0; zero entry op=2 rv=0 processed=1; ops 0/1/3/4/5 EINVAL(22); flags 0x1/0x1000/0x20000000 EINVAL, 0x0/0x10000000 rv=0; arg1 ignored | M | results/phase36_realargs/1479a_sys548_batch_contract_20261109_192503.txt |
 | 2026-11-09 19:27 | 1479b | 548 entry byte sweep: +0x00/+0x01 and +0x10/+0x11 are validated fields, +0x02..+0x0F and +0x12 are inert, and +0x13=0xFF kills the caller | op=2 rv=0 processed=1 for every byte +0x02..+0x12, EINVAL at +0x00/+0x01/+0x10/+0x11, process died at +0x13 | M | results/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt |
+| 2026-11-09 19:53 | 1479c | - | - | ? | results/phase36_realargs/1479c_sys548_protect_foreign_20261109_195337.txt |
+| 2026-11-09 19:54 | 1479d | - | - | ? | results/phase36_realargs/1479d_sys548_map_unmap_20261109_195406.txt |
+| 2026-11-09 19:56 | 1479e | - | - | ? | results/phase36_realargs/1479e_sys548_prot_matrix_20261109_195619.txt |
 | 2026-11-09 19:57 | 1479e | sys 548 op 2 is a working protection change on a page the process owns: the entry needs 16 KiB alignment (0x3fff mask), not 4 KiB, and 547 confirms prot 3 -> 1 | len 0x4000 -> rv=0 processed=1 547 prot=1; len 0x1000/0x2000 -> EINVAL(22); all 60 op x prot combinations with len 0x1000 -> EINVAL | M | results/phase36_realargs/1479e_sys548_prot_matrix_20261109_195636.txt |
 | 2026-11-09 20:04 | 1480a | sys 548 op 2 changes protections among 0-3 but refuses every value with bit 0x4 with EACCES(13): prot 1 and 3 round-trip on a page we own (547 confirms 3->1->3), prot 5 and prot 7 are refused on both an own page and on eboot text (0x69188000-0x6961C000, prot 5) | prot1 rv=0 547 prot=1; prot3 rv=0 547 prot=3; prot5 rv=-1 EACCES(13); prot7 rv=-1 EACCES(13); eboot prot7 rv=-1 EACCES(13). NOTE the probe's own 'at prot 5: W is NOT enforced' line is a false positive - that PROTECT had been refused, so the store ran on a prot-3 page | M | results/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt |
 | 2026-11-09 20:05 | 1480b | sys 548 ops 0/1/3/4 return 0 with processed=1 for a 16 KiB-aligned entry on a page we own but change nothing (547 identical, marker intact), and op 0 at a 16 KiB-aligned unmapped address answers EBUSY(16) rather than EINVAL | op0/1/3/4 rv=0 processed=1, 547 unchanged; op0 at 0x0/0x10000/0x40000/0x100000/0x310000000 -> EBUSY(16); 0x1000 (unaligned) -> EINVAL(22) | M | results/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt |
@@ -4120,9 +4197,12 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-09 20:08 | 1331a | reboot after the hard power-off moved KASLR again: stub C0000000 alone, image contiguous from CC800000 (24 present samples, last D2400000) | 2525 present, image 0xFFFFFFFFCC800000-0xFFFFFFFFD2400000+0x400000, span 0x5C00000, slide 0xCC800000 | M | results/1331a_20261109_200838.txt |
 | 2026-11-09 20:17 | 1481c | the GPU regions 548 makes readable are empty: 16 MiB Cwsr and 1.9 MiB ACQRB are all zero with no protect or read failures, so no kernel pointer and no driver data is exposed there | 0 image candidates, 0 other kernel-half values, 1 string (FOrbShdr in SceGnmTrapCode), 0 read fails, 0 protect fails, pid 87 | M | results/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt |
 | 2026-11-09 20:17 | 1481a | the 19 device windows 548 moved to prot 3 stay readable for the process and split in 674 at the new boundary; contents are zeros except TrapCode, TrapData and SceGnmDriver, which mirrors the dmem0 page-0 register block | 19 windows, 4 kernel-shaped qwords all register pairs, 0 writes attempted | M | results/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt |
+| 2026-11-09 20:17 | 1481b | - | - | ? | results/phase36_realargs/1481b_gpu_windows_write_20261109_201732.txt |
+| 2026-11-09 20:20 | 1481g | - | - | ? | results/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202017.txt |
 | 2026-11-09 20:21 | 1481f | 674 enumerates the complete 336-record map: 279 readable, module text prot 4, 11 prot-0 stack guards, a 4 GB prot-0x33 GPU pool, and every device window now at prot 3 | 336 records; 279 readable; SceKernelInternalMemory 16 MiB prot 3; SceGnmDumpArea 1 MiB zeros; eboot.bin windows 0xC80000000 prot 3 / 0xC80010000 prot 0x33 | M | results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt |
 | 2026-11-09 20:21 | 1481e | the 0xC8000C000 device window is not an alias of executable memory: 0 of 5 offsets agree, and the executable view compared against was ld-elf, not eboot | 0/5 offsets equal; [D] skipped because no offset read zero in both; device dwords all zero | M | results/phase36_realargs/1481e_device_alias_test_20261109_201808.txt |
 | 2026-11-09 20:21 | 1481g | 548 op 2 accepts exactly the protections whose low nibble is 0,1,2 or 3 and refuses every value carrying bit 2 or bit 3, so the exec refusal is a filter and not max_prot; prot 0x10/0x20/0x33 are accepted on a device page but prot 0x10 kills the process on an anonymous page | device 0xF00004000: 0x0/0x1/0x3/0x10/0x20/0x33 taken, 0x4-0xF rv=-1; anon 0x31137C000: 0x0/0x1/0x3 taken, prot 0x2 silently becomes 3, 0x4 refused, prot 0x10 killed the process | M | results/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202102.txt |
+| 2026-11-09 20:33 | 1482a | - | - | ? | results/phase36_realargs/1482a_jitshm_contract_20261109_203354.txt |
 | 2026-11-09 20:38 | 1483a | SceGnmDriver and dmem0 page 0 hold the same GPU register-init table, not live MMIO; no kernel data in any device window | TrapCode 2442/4096 dwords shader, DumpArea 2 dwords, InternalMemory 0/256 | M | results/phase36_realargs/1483a_driver_window_content_20261109_203533.txt |
 | 2026-11-09 20:38 | 1484a | blockpool_open creates no mapping, so no type-11 vm_object exists and 673/654 stay unreachable | 653 -> handle 771, 674 diff shows only 5 SceLibcHeap growth entries; 673 and 654 all EINVAL | M | results/phase36_realargs/1484a_blockpool_mapping_20261109_203703.txt |
 | 2026-11-09 20:38 | 1485a | 548 cannot lower an execute-only entry: every prot-4 .sprx text and sigtramp_alias refuses prot 1/2/3 with EACCES, so module text stays unreadable | 8 entries tried plus sigtramp prot 2 and 1, all -1 errno 13 | M | results/phase36_realargs/1485a_protect_exec_only_entry_20261109_203825.txt |
@@ -4132,19 +4212,25 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-09 21:53 | 1488b | 548's op map is resolved: op 0 is the only op that takes a descriptor (entry+0x08) and it answers EINVAL for every fd including /dev/dmem0 and /dev/gc; op 3 maps anonymous memory at the requested 16 KiB slot and returns the address in rax with the fd field ignored | op0 -1 EINVAL(22), op1 rv=0 no-op, op2 protect, op3 rv=0x311220000 processed=1 creating start=0x311220000 end=0x311224000 prot=3, op4 -1 EOPNOTSUPP(45); same for fd 22/23/24/25 and -1 | M | results/phase36_realargs/1488b_sys548_map_desc_20261109_215258.txt |
 | 2026-11-09 21:55 | 1489a | 548 op 2 raises ./AOSharedState from prot 1 to prot 3 and restores it, so the only shared-flag entry in the map is read-only by policy and not by max_prot | 674: ./AOSharedState 0x310D80000 len 0x8000 prot=1 flags=0xC; op2(3) rv=0 processed=1 prot 1->3, op2(1) rv=0 prot 3->1 | M | results/phase36_realargs/1489a_ao_shared_prot_20261109_215505.txt |
 | 2026-11-09 21:55 | 1489b | a store into ./AOSharedState written while 548 has it at prot 3 is still there after the protection is restored to 1, so 548 turns the read-only shared region into ordinary writable memory | baseline at prot 1 +0x100 = 08000000 08000000; after op2(3), store DEAD1234/CAFEBABE/55667788/99AABBCC reads back; after op2(1) +0x100 still DEAD1234 and +0x108 still 55667788; an earlier run read back the original pattern so the pager re-fetch is not deterministic | M | results/phase36_realargs/1489b_ao_shared_write_20261109_215541.txt |
+| 2026-11-09 21:55 | 1489b | - | - | ? | results/phase36_realargs/1489b_ao_shared_write_20261109_215530.txt |
 | 2026-11-09 21:57 | 1489c | ./AOSharedState is regenerated per process: the marker written at +0x100 by 1489b is gone after the relaunch and the header is byte-identical, so the region gives no cross-process channel | pid 111 (was 106), ./AOSharedState moved 0x310D80000 -> 0x310534000, +0x100 = 08000000, header 00000000 C28C0000 0000003B 00000000 | M | results/phase36_realargs/1489c_ao_state_persist_20261109_215707.txt |
 | 2026-11-09 21:58 | 1490a | 548 cannot lower any executable entry to RW: all 41 prot-4 and prot-5 mappings answer EACCES(13) with the protection unchanged, so max_prot is exec-only for every module text and the W^X bypass is closed on this path too | 41 executable entries, 0 lowered; .executable/.libSceFios2.prx/.libc.prx at prot 5 and 37 .sprx texts at prot 4 all rv=-1 EACCES(13) processed=0; control op2 on an anon page rv=0 prot 3->1 | M | results/phase36_realargs/1490a_rx_to_rw_20261109_215813.txt |
 | 2026-11-09 22:00 | 1491a | the dmem read-only window above the 4 GiB ACL is read-only by max_prot, not by policy: it maps only prot 1 and 548 op 2 answers EACCES(13) for prot 3, so the ACL boundary cannot be lifted | off 0x120000000 and 0x140000000 EACCES for prot 1 and 3; off 0x1000000000 prot 1 maps at 0x3106DC000 and prot 3 EACCES; op2(3) rv=-1 EACCES processed=0, 547 stays 1 | M | results/phase36_realargs/1491a_dmem_ro_window_prot_20261109_215915.txt |
 | 2026-11-09 22:02 | 1494a | 560 debug_init does not install the mdbg context: 601 attach answers EINVAL/EFAULT exactly as before it, and commands 0x02/0x05/0x06 stay ENOSYS, so the 601 bitfield-setter family stays unreachable | 601(0x01) opt1 EFAULT opt2 EINVAL opt3 EFAULT opt4 EINVAL before AND after 560(1) rv=0 and after 643(0) rv=0; 0x02/0x05/0x06 ENOSYS(78); 0x00 control rv=0 writing 00000100 | M | results/phase36_realargs/1494a_debuginit_attach_20261109_220219.txt |
 | 2026-11-09 22:02 | 1493a | 548 op 3 ignores the entry+0x08 flags field: a proposed MAP_FIXED at the middle of a 64 MiB entry allocated a fresh address instead, so the flags-to-map-flags reading is wrong or 0x10 is not MAP_FIXED here | op3 at MID 0x3129C8000 returned 0x3149C8000; 547 at A/MID/END all 3; markers 1111AAAA/2222BBBB/3333CCCC intact; flags=0 at an occupied address returned -1 | M | results/phase36_realargs/1493a_mapfixed_scope_20261109_220131.txt |
 | 2026-11-09 22:02 | 1492a | 548 op 3 respects the same address ceiling mmap has, and without MAP_FIXED the start field is only a hint that is abandoned when the address is occupied | op3 refused all five high addresses (ENOMEM 12 at four, EINVAL 22 at 0x7FFFFFFFFFF000); op3 at an occupied anon page 0x3106E8000 returned 0x3106F0000 leaving the marker AABBCCDD intact | M | results/phase36_realargs/1492a_sys548_map_ceiling_20261109_220048.txt |
+| 2026-11-09 22:05 | 1495a | - | - | ? | results/phase36_realargs/1495a_named_shared_persist_20261109_220500.txt |
 | 2026-11-09 22:07 | 1496a | the 548 op-2 protection transform ((p>>1)&0xffffffc1)\|p turns a request for prot 6 into 7, but it cannot grant execution because mmap clamps max_prot: mmap(prot 7) comes back as prot 3 | mmap(prot 7) -> 0x310C04000, 547 prot 3; 548 op2 1 -> rv=0 547=1, 3 -> rv=0 547=3, 6 -> rv=-1 EACCES(13) processed=0, 547 stays 3 | M | results/phase36_realargs/1496a_sys548_prot6_exec_20261109_220652.txt |
 | 2026-11-09 22:08 | 1497a | 601 cmd 0x11 is not a caller-pointer primitive: a page filled with a valid mapped user address kills exactly like a zero fill and a kernel fill, so the body dereferences the absent mdbg context ([proc+0x568] is NULL) rather than anything we supplied | page filled with 0x310C08000 qwords, marker sentinelled A5A5A5A5; 601(0x00) control rv=0 writing 00000100; 601(0x11,0,page) ended the capture with no return line | M | results/phase36_realargs/1497a_sys601_cmd11_userptr_20261109_220733.txt |
+| 2026-11-09 22:08 | 1498a | - | - | ? | results/phase36_realargs/1498a_dev_entry_munmap_20261109_220807.txt |
 | 2026-11-09 22:13 | 1500a | 657 does not take a struct thread pointer from userland: the [rdi+8] dereference uses the original td because arg2 is never reloaded, and the only use of arg2 is a suword32 zero-dword write in the arg3!=0 path | 657(E,1,fake_thread,0) -> rv=-1 EINVAL(22) with every fake-page canary untouched, including M[+0x1c4]=0; control 657(E,0,...) -> 0 | M | results/phase36_realargs/1500a_sys657_thread_ptr_20261109_221321.txt |
 | 2026-11-09 22:15 | 1501a | the object table's generation counter is per slot and shared across families (namedobj 0x4205 slot 0x205 gen 2 freed, then the AIO request took slot 0x205 gen 3 as id 0x6205), but every family's delete and poll rejects a handle minted by another family, so the wrong-type free is closed | 557 -> 0x4205 slot 0x205 gen2; 669 -> 0x6205 slot 0x205 gen3 (SHARED); 558(0x6205) -> -1; 664 -> rv=0 state=0x2 still healthy; mirror 662 -> 0x80020010, 557 -> 0x206, 664(0x206) -> 0x80020003 | M | results/phase36_realargs/1501a_cross_family_handle_20261109_221511.txt |
+| 2026-11-09 22:15 | 1501a | - | - | ? | results/phase36_realargs/1501a_cross_family_handle_20261109_221501.txt |
+| 2026-11-09 22:17 | 1502a | - | - | ? | results/phase36_realargs/1502a_dmem_aperture_edge_20261109_221724.txt |
 | 2026-11-09 22:18 | 1502a | the dmem aperture tops out at 0x11FFF0000 (0x11FFC000 maps at prot 1, 0x11FFF0000 and everything above answers EACCES) and the lone 0x1000000000 rung maps at prot 1 but reads all zeros, so the aperture exposes no kernel data | off 0 reads C0012800 80000000 (register table); off 0x11FFC000 maps prot 1; off 0x11FFF0000/0x120000000/0x140000000/0x200000000/0x800000000 all EACCES(13); rung 0x1000000000 maps 547=0 prot=1 reads 16 zero dwords; +0x1000..+0x7000 also map and read zero | M | results/phase36_realargs/1502a_dmem_aperture_edge_20261109_221730.txt |
 | 2026-11-09 22:19 | 1503a | mincore(78) is a non-faulting residency oracle over the dmem pager: it reports 16 of 64 pages resident at phys 0 (0x0B for pages 00-0F, 0x00 for 10-3F) while an 8 MiB window at the pool base 0x100000000 is fully resident, so the 512 MiB of direct-memory pool inside the aperture can be scanned without risking a hole fault | mincore over phys 0 len 0x40000 rv=0 vec=0B x16 then 00 x48 -> 16/64 resident; over phys 0x100000000 len 0x800000 rv=0 -> 512/512 resident; phys 0 read back C0012800 80000000 80000000 C0001200 | M | results/phase36_realargs/1503a_mincore_aperture_20261109_221835.txt |
 | 2026-11-09 22:19 | 1504a | the direct-memory pool is almost entirely outside the aperture: 16 MiB from 0x100000000 maps but every offset from 0x110000000 up answers EACCES, and the 1024 resident pages of that 16 MiB are all zeros with no PTE-shaped qwords, so the GPU page tables are not reachable from userland and the GPU branch needs the command processor | map 0x100000000 len 0x1000000 prot 1 -> va ok, mincore 1024/4096 resident, dense pages 0, qwords with bits32-63==1 0; 0x110000000/0x118000000/0x11F000000 -> EACCES(13) | M | results/phase36_realargs/1504a_pool_content_20261109_221927.txt |
+| 2026-11-09 22:21 | 1505a | - | - | ? | results/phase36_realargs/1505a_clip_object_window_20261109_222116.txt |
 | 2026-11-09 22:26 | 1506a | profil(44) is armable and returns 0, but the first readout was stale: the zeroing loop stepped 0x1000 and wrote 2 bytes, so the two non-zero bytes survived a re-zero and appeared in the scale-0 control | 2 non-zero bytes at idx 0x4D9 in every arm incl. the control; not a measurement | V | results/phase36_realargs/1506a_profil_consumer_live_20261109_222347.txt |
 | 2026-11-09 22:26 | 1506b | profil(44) is LIVE on 14.10: with a clean baseline an arm at scale 1 / pr_off 0 collects 0x06A4 ticks on exactly ONE index (0x4D9), a re-zero returns 0, and pr_off 0x10000000 collects nothing, so the tick write is a fixed offset pr_base+0x9B2 | baseline 0, armed 1700 ticks at idx 0x4D9, re-zero 0, shifted-offset 0 | M | results/phase36_realargs/1506b_profil_clean_20261109_222420.txt |
 | 2026-11-09 22:26 | 1507a | the profil tick store is validated or masked, not a raw kernel store: arming pr_base=0x1000 (unmapped) returned rv=0 and the process survived, as did the kernel image base and kernel data arms | rv=0 on all three arms, pid 125 alive before and after, no panic | M | results/phase36_realargs/1507a_profil_kernel_write_20261109_222649.txt |
@@ -4152,6 +4238,7 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-09 22:50 | 1505a | a 548 op2 sub-range protect over a double-mapped POSIX shm object, and over a /dev/dmem0 mapping, returns rv=0 processed=1 and leaves every marker intact in both aliases, so a forced clip does not visibly rewrite the shared object's window (547 reports the head entry only, so the split itself is unconfirmed) | A/B markers 11110000/22220001/33330002/44440003 all intact after the clip; dmem markers B2B20001/C3C30002/D4D40003 intact; 547 returns prot 3 at both aliases before and after | M | results/phase36_realargs/1505a_clip_object_window_20261109_225006.txt |
 | 2026-11-09 22:53 | 1509b | 548 op 3 does not refuse PROT_EXEC the way op 2 does, it silently STRIPS bit 0x4 and then applies write-implies-read, so an anonymous page can never be executable through this path either | op3 MAP_FIXED prot 0->547 0; 1->1 (store faults, not writable); 2->3; 3->3; 4->0; 5->1; 6->3; 7->3; every call rv=the requested address with processed=1; canary pid 80 alive | M | results/phase36_realargs/1509b_sys548_op3_exec_20261109_225307.txt |
 | 2026-11-09 22:54 | 1510a | 548 op 3 MAP_FIXED maps below the mmap floor: a writable 16 KiB page lands at 0x4000, while page 0 itself is refused, so op 3 bypasses mmap's floor and overlap checks and enforces only the ceiling plus the exec strip | 0x4000/0x10000/0x100000/0x1000000 all rv=the requested address, processed=1, 547 prot=3, store/read OK; 0x0 rv=-1 processed=0; plain mmap(0x0,...,MAP_ANON\|MAP_FIXED) rv=-1; mmap(NULL) -> 0x311088000 | M | results/phase36_realargs/1510a_low_address_ladder_20261109_225354.txt |
+| 2026-11-09 22:54 | 1509a | - | - | ? | results/phase36_realargs/1509a_graft_kernel_pages_20261109_225429.txt |
 | 2026-11-09 22:55 | 1509a | void: the 674 record qwords were read as single dwords, so every graft target was a 32-bit-truncated address; the third run grafted at those wrong addresses (e.g. SceGnmTrapData 'at 0x4000', /AOSharedState 'at 0x10CF0000') and killed the loader | runs 1 and 2 printed 'nothing grafted -- VERDICT VOID' because name_at read dwords where it needed bytes; run 3 (unsaved) grafted at truncated addresses and the next connection was CONNECTION_REFUSED | V | results/phase36_realargs/1509a_graft_kernel_pages_20261109_225436.txt |
 | 2026-11-09 22:58 | 1509a | grafting our own anonymous page over a live kernel-authored region is survivable at every target (SceGnmTrapData, /AOSharedState, the GPU pool, SceNpGlobalHeap, SceKernelInternalMemory) and nothing kernel-side writes into the replacement: 0 of 5 pages changed across three rounds of syscall driving | 5/5 grafts landed at the exact addresses (0xF00004000, 0x310920000, 0x211220000, 0x881F50000, 0x88170C000), sentinel 0xCCCCCCCC held, TOTAL changed dwords 0, canary pid 92 alive | M | results/phase36_realargs/1509a_graft_kernel_pages_20261109_225814.txt |
 | 2026-11-09 22:59 | 1511a | destroying device vm_map entries does not attack object lifetime: 200 rounds of mmap(/dev/dmem0) followed by a 548 op3 MAP_FIXED replacement over the returned address all succeeded, and the descriptor still maps, reads the register table and round-trips data afterwards | 200/200 rounds rv=the requested address processed=1 bad=0; after the loop mmap -> 0x3110A0000 reads AABBCCDD, offset 0 reads C0012800, second descriptor fd23 maps and round-trips 13572468; pid 92 alive | M | results/phase36_realargs/1511a_device_entry_churn_20261109_225908.txt |
@@ -4162,139 +4249,45 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-09 23:16 | 1516a | 548 op 3 raced against a fault taken inside copyin (unmapped source returns EFAULT, so no signal is possible) still ended the process; 1517a's [C] control then showed a child-thread write loop dies with no op 3 at all, so the kernel race is untested | 1516a: control 200 rounds 0 failures; racing phase spawn=OK then the connection ended at 526 bytes; EFAULT self-validation passed | V | results/phase36_realargs/1516a_sys548_op3_kernel_fault_race_20261109_231009.txt |
 | 2026-11-09 23:16 | 1517a | a spawned Lua thread making repeated write() calls takes the whole process down by itself -- [C] ran 200000 child writes with NO 548 op 3 call and the loader died at spawn+7 s -- so every Lua-thread race probe in this tree has an invalid instrument | 1517a: [A] EFAULT from an unmapped source confirmed, [B] 300 serial op3 rounds replacement_failures=0, [C] spawn=OK then connection ended at 455 bytes, pid 106 | M | results/phase36_realargs/1517a_sys548_op3_race_bisect_20261109_231611.txt |
 | 2026-11-09 23:20 | 1518a | a spawned Lua thread running a syscall loop takes the whole process down even with no socket to fill and exactly one closure -- so every Lua-thread race probe in this tree is an invalid instrument; separately, write() to /dev/zero ignores its source pointer entirely, returning 4 for an unmapped buffer instead of EFAULT | 1518a: 200000 serial main-side writes OK (sum=800000); child with /dev/zero destination, one closure, spawn=OK then connection ended at 528 bytes, pid 113 | M | results/phase36_realargs/1518a_child_thread_stability_20261109_232028.txt |
+| 2026-11-09 23:39 | 1522a | - | - | ? | results/phase36_realargs/1522a_mapdm_fcall_sixarg_20261109_233917.txt |
+| 2026-11-09 23:39 | 1522a | - | - | ? | results/phase36_realargs/1522a_mapdm_fcall_sixarg_20261109_233942.txt |
 | 2026-11-09 23:45 | 1522b | the loader exposes native.fcall/fcall_with_rax (6 register args from the main thread); libkernel+0x15020 is sceKernelMapDirectMemory by behaviour (returns Sony status 0x80020016 for a zero-length request) and +0x17EF0 AllocateDirectMemory returns rv=0 phys=0x110010000, but the first real map (len 0x4000, prot 3, flags 0) still takes SIGSEGV 0x0b | identity call rv=0x80020016; alloc rv=0 phys=0x110010000; map -> SIGSEGV rip=0x7286e4c0 err=0x4 fault=0x310b847c7 | M | results/phase36_realargs/1522b_mapdm_fcall_offsets_20261109_234027.txt |
 | 2026-11-09 23:50 | 1523a | MapDirectMemory crashes with the payload's own prot/flags pair exactly as with prot 3/flags 0, so neither prot nor flags triggers it; the decoded fault RIP is eboot.bin+0x1BA4C0, inside the loader's own fcall ROP chain (near luaL_checklstring 0x1BA970 and luaL_optinteger 0x1BAD80), not in libkernel | identity rv=0x80020016; alloc rv=0 phys=0x110010000; first real map -> SIGSEGV rip=eboot+0x1BA4C0 err=0x4 fault=rsi+7 | M | results/phase36_realargs/1523a_mapdm_prot_matrix_20261109_234855.txt |
+| 2026-11-09 23:50 | 1523b | - | - | ? | results/phase36_realargs/1523b_mapdm_fault_attribution_20261109_235029.txt |
 | 2026-11-09 23:51 | 1523b | a real length alone breaks the MapDirectMemory call through native.fcall: map_fn(out, 0x4000, prot 0, flags 0, phys 0, align 0x4000) crashes exactly like the owned-phys shape, so the physical address is not the trigger and the fcall route to MapDirectMemory is unusable | identity len=0 -> 0x80020016; real len -> SIGSEGV, 2nd run rip=eboot+0x1AE841 err=0x4 fault=rsi+0x10 on the main stack | M | results/phase36_realargs/1523b_mapdm_fault_attribution_20261109_235053.txt |
 | 2026-11-10 10:18 | 1523c | pre-filling *out with a page we already own does not save the MapDirectMemory call: a real length still faults inside the loader's fcall chain at the same Lua-string-hash instruction (fault = r15+7, rdx=8), so the destination hint is not honoured and the fcall route to MapDirectMemory is unusable | identity 0x80020016; B2 (dest hint 0x310A18000, phys 0x110010000) -> SIGSEGV in the chain, fault=0x310876B67 | M | results/phase36_realargs/1523c_mapdm_fixed_addr_20261109_235204.txt |
 | 2026-11-10 10:18 | 1331a | kernel image base after the 2026-11-10 console reboot: image at 0xFFFFFFFFDDC00000-0xFFFFFFFFE3800000 (24 4MB samples, span 0x5C00000), stub alone at 0xFFFFFFFFC0000000 | 25/512 present; slide moved from 0xFFFFFFFFCC800000 | M | results/1331a_20261110_101848.txt |
+| 2026-11-10 10:19 | 1524a | - | - | ? | results/phase36_realargs/1524a_sys570_budget_get_20261110_101944.txt |
 | 2026-11-10 10:23 | 1525a | the MapDirectMemory SIGSEGVs are not caused by the length: with every other argument real and len=0 the call returns 0x80020016, a huge refused length returns 0, and len=0x4000/align=0x4000 returns rv=0 with the process alive -- the same shape that crashed 1523b | B len=0 prot 0x33 flags 0x400000 phys 0x110010000 -> 0x80020016; C len=0xFFFFFFFFFFFFF000 -> 0; D len=0x4000 -> 0, survived, COMPLETE | M | results/phase36_realargs/1525a_mapdm_length_discriminator_20261110_102146.txt |
 | 2026-11-10 10:23 | 1526a | a MapDirectMemory call that returns rv=0 leaves the loader's Lua state corrupted -- the very next connection's script died before printing its banner, inside the same eboot Lua string-hash code as the 1523a crash, so the fcall route to MapDirectMemory is unusable and the earlier SIGSEGVs are the same corruption reached sooner | 1525a completed but the following run's 280-byte capture is only the fault record: RIP 0x1AA7DE74F, err=0x04 user-read-not-present, fault=RSI+8=0x310F02338 on the heap (RSP 0x310F14580), zero script output | M | results/phase36_realargs/1526a_mapdm_round_trip_20261110_102226.txt |
-| 2026-11-10 10:28 | 1527a | the /AO* family is 15 entries: one AOSharedState (0x8000, prot 1, 70 non-zero dwords of colour/format tables) and 14 /AOCtx_* or /AOP_* shared buffers that are already prot 3 and entirely zero, with zero kernel-shaped qwords anywhere in the 0x180 dwords sampled from each | 15/313 records match /AO; 674 rv=0; all unlocks rv=0 processed=1; only 0x200698000 holds data; 0 kernel-shaped qwords in all 15 | M | results/phase36_realargs/1527a_ao_regions_dump_20261110_102811.txt |
-| 2026-11-10 10:39 | 1528a | the native thr_new child-ROP chain works (catalog gadgets verify exactly: pop_rax 0x992, pop_rdi 0xC9DFE, pop_rsi 0xD77D, bare 0x42) and racing munmap(V,0x1000) from the child against 548 op-3 MAP_FIXED over the same address for 400 rounds produced zero placement failures, zero protection failures, zero non-zero reads before write, and no process death -- but only ONE collision landed because the child finished its 8000 munmaps inside the first few rounds, so the negative is thin | bad_place=0 bad_prot=0 nz=0/39 racy_unmapped=1 over 400 rounds; rv=V=0x3114E4000 every round; final 547 prot=3, mark round-trips, pid 108 alive | M | results/phase36_realargs/1528a_native_race_op3_munmap_20261110_103848.txt |
-| 2026-11-10 10:39 | 1528b | a sustained native child-ROP munmap loop racing 548 op-3 MAP_FIXED on the same 16 KiB address for 800 rounds produced 56 observed collisions (547 reports the entry already gone) and ZERO corruption: op 3 returned the requested address on all 800 rounds, every gated read-before-write returned zeros (24/24), no non-zero page residue, process alive -- the vm_map locking serialises entry delete/insert on this path and the op-3 UAF hypothesis is closed | spawned=101 spawn_fail=0 collisions=56 bad_place=0 nz=0/24 final 547=-1 (child won the last round) pid 108 alive | M | results/phase36_realargs/1528b_native_race_waves_20261110_103928.txt |
-| 2026-11-10 10:45 | 1529a | the copyin race instrument is built and its oracle is validated (3328 bytes drained from the child's write(fd,V,0x100) were all zero, so any non-zero byte would be a stale page), and the fake-TCB preamble from 384b is REQUIRED for a child whose syscall fails (without it the stub faults at %fs:0 -> FAULT=0x10); the racing phase has not produced a measurement yet because two children shared one ROP stack and ran off its end into RIP=0, which killed the game | baseline naive: child SIGSEGV RIP in libkernel FAULT=0x10 (no TLS); with sysarch(165,&tcb) baseline clean bytes=3328 nonzero=0; race run died at RIP=0 after a successful write (RAX=0x100) from stack overlap | V | results/phase36_realargs/1529a_copyin_race_op3_20261110_104407.txt |
-| 2026-11-10 10:49 | 1529b | racing 100000 kernel copyin calls from V against 20000 sequential 548 op-3 MAP_FIXED replacements of V produced 25608192 bytes of copied data, all zero, with 0 placement failures and 0 rounds where V held a non-zero word -- the vm_map delete/insert is serialised against the page fault that the copyin needs, so no stale-page read is reachable | scanned=25608192 chunks_with_data=0 bad_place=0/20000 bad_prot=0/20000 pid 129 alive | M | results/phase36_realargs/1529b_copyin_race_shm_20261110_104907.txt |
-| 2026-11-10 10:53 | 1530a | racing 12000 lseek+read(shmfd,V,0x1000) pairs against 3000 ftruncate-to-zero-and-regrow cycles returned 3000 samples of 0x1000 bytes with zero bytes outside {0x41,0x00}, and the positive control proved the child was really copying shm pages out -- the posixshm read path does not hand back pages the object has released | positive control true; samples=3000 foreign_bytes=0; child_tid=101357; pid 143 alive | M | results/phase36_realargs/1530a_shm_truncate_race_20261110_105303.txt |
-| 2026-11-10 10:55 | 1529b | rerun with a liveness counter: the child completed all 100000 writes (shared offset exactly 25600000), so the earlier clean scan covered the whole race window rather than a dead child, and 25608192 scanned bytes still held zero non-zero bytes | shared offset 25600000 = ITERS*CHUNK exactly; scanned=25608192 chunks_with_data=0; bad_place=0/20000; pid 143 alive | M | results/phase36_realargs/1529b_copyin_race_shm_20261110_105548.txt |
-| 2026-11-10 10:58 | 1530a | the 0x42 dead-child stamp invalidated the earlier clean result: with a finite chain, 2815 of 3000 samples still held our own stamp, so the child had finished by round 185 and 94 percent of the run raced nothing | stale=2815/3000, foreign_bytes=182975 all our own 0x42, first foreign at round 186 | M | results/phase36_realargs/1530a_shm_truncate_race_20261110_105801.txt |
-| 2026-11-10 11:08 | 1529b | with a discriminating oracle (V filled 0x41 before its page was replaced, scan restricted to log bytes after that replacement, child completed all 100000 writes) the copyin-vs-548-op3 race produced zero 0x41 across 25608192 scanned bytes | 0x41 count 0 of 25608192; shared offset 25600000 = ITERS*CHUNK; bad_place 0/20000; processed==1 every round | M | results/phase36_realargs/1529b_copyin_race_shm_20261110_110638.txt |
-| 2026-11-10 11:08 | 1530a | shm read vs ftruncate over 3000 cycles with a per-round fill byte and a dead-child stamp: 3 of 3000 samples were stale and none of the 2997 live samples carried a foreign byte | stale=3/3000, foreign_bytes=0, positive control exact on 0x1000 bytes | M | results/phase36_realargs/1530a_shm_truncate_race_20261110_110751.txt |
-| 2026-11-10 11:09 | 1530a | repeat run with the chain integrity check moved after the write (first and tail qwords both verified against the expected gadgets): same result, 2 of 3000 samples stale and zero foreign bytes | chain check first/tail match; stale=2/3000; foreign_bytes=0 | M | results/phase36_realargs/1530a_shm_truncate_race_20261110_110919.txt |
-| 2026-11-10 11:45 | 1529b | with the child lap-bounded and proven live by the shared offset taking 5 distinct values across the loop, 500 op-3 replacements of V's page produced no byte of the 0x41-filled page in 524288 bytes copied out | bad_place=0 bad_prot=0 dead=0 foreign=0 scanned=524288 distinct=5 pid 186 alive | M | results/phase36_realargs/1529b_copyin_race_shm_20261110_114359.txt |
-| 2026-11-10 11:45 | 1530a | with the oracle buffer cleared after the truncate releases page 1 and before the regrow recreates it, 120 samples from a child proven live in all four quarters found no stale page content | samples=120 dead=0 foreign_bytes=0 quarters 30/30/30/30 pid 186 alive | M | results/phase36_realargs/1530a_shm_truncate_race_20261110_114527.txt |
-| 2026-11-10 11:51 | 1531a | the same read-vs-truncate race on an MLFS file (a different pager and zone from the shm object) found no stale page bytes, with every sample gated on the main thread first proving the regrown page reads zero | samples=120 dead=0 foreign_bytes=0 gate_control_nonzero=0 skipped=0 quarters 30/30/30/30 pid 186 alive | M | results/phase36_realargs/1531a_mlfs_truncate_race_20261110_115112.txt |
-| 2026-11-10 11:57 | 1529b | correction to the earlier row: the child now installs a fake TCB, the shm window is scanned every round instead of once at the end, and liveness requires the last two samples to differ -- 500 op-3 replacements still produced no byte of the released page | bad_place=0 bad_prot=0 stale_during_loop=0 scanned=524288 distinct=5 still_moving=true pid 186 alive | M | results/phase36_realargs/1529b_copyin_race_shm_20261110_115537.txt |
-| 2026-11-10 11:57 | 1530a | all three ftruncate returns are now checked per cycle and the verdict requires zero dead samples; the shm read-vs-truncate race is clean | samples=120 dead=0 truncate_fail=0 foreign_bytes=0 quarters 30/30/30/30 pid 186 alive | M | results/phase36_realargs/1530a_shm_truncate_race_20261110_115645.txt |
-| 2026-11-10 11:57 | 1531a | same hardening on the MLFS probe: truncate returns checked, verdict requires zero dead samples, oracle gated on the control read -- still no stale page | samples=120 dead=0 truncate_fail=0 gate_skipped=0 foreign_bytes=0 quarters 30/30/30/30 pid 186 alive | M | results/phase36_realargs/1531a_mlfs_truncate_race_20261110_115707.txt |
-| 2026-11-10 12:01 | 1531a | after the review's seven findings were applied the MLFS probe proves its own preconditions: page 1 is read back and must hold the marker before every release, all three ftruncate returns are checked, only the marker byte counts in the oracle channel, and the control read gates every sample -- 120 samples still found no byte of a released page | samples=120 dead=0 truncate_fail=0 arm_fail=0 otherbad=0 gate_skipped=0 foreign_bytes=0 control_nonzero=0 pid 193 alive | M | results/phase36_realargs/1531a_mlfs_truncate_race_20261110_120137.txt |
-| 2026-11-09 09:51 | 1341a | - | - | ? | results/phase35_dead_end_reruns/1341a_resolve_vs_raw_20261109_095129.txt |
-| 2026-11-09 10:10 | 1342a | - | - | ? | results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101034.txt |
-| 2026-11-09 10:11 | 1342a | - | - | ? | results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101145.txt |
-| 2026-11-09 10:18 | 1343b | - | - | ? | results/phase35_dead_end_reruns/1343b_outpage_scorer_20261109_101811.txt |
-| 2026-11-09 10:28 | ping | - | - | ? | results/ping_loader_20261109_102815.txt |
-| 2026-11-09 11:00 | 1350a | - | - | ? | results/phase35_dead_end_reruns/1350a_sys622_kill_containment_20261109_110035.txt |
-| 2026-11-09 11:35 | 1360a | - | - | ? | results/phase35_dead_end_reruns/1360a_eboot_ring0_gadgets_20261109_113530.txt |
-| 2026-11-09 11:39 | 1361a | - | - | ? | results/phase35_dead_end_reruns/1361a_eboot_gadgets_dword_20261109_113907.txt |
-| 2026-11-09 11:39 | 1362a | - | - | ? | results/phase35_dead_end_reruns/1362a_sys547_record_shape_20261109_113946.txt |
-| 2026-11-09 11:40 | 1364a | - | - | ? | results/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114043.txt |
-| 2026-11-09 11:41 | 1364a | - | - | ? | results/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114123.txt |
-| 2026-11-09 11:42 | 1364a | - | - | ? | results/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114214.txt |
-| 2026-11-09 11:47 | 1365a | - | - | ? | results/phase35_dead_end_reruns/1365a_chain_gadget_validate_20261109_114725.txt |
-| 2026-11-09 12:00 | 1367c | - | - | ? | results/phase35_dead_end_reruns/1367c_ring0_two_qword_dump_20261109_120047.txt |
-| 2026-11-09 12:30 | 1369a | - | - | ? | results/phase35_dead_end_reruns/1369a_sys669_tail_leak_20261109_123052.txt |
-| 2026-11-09 12:33 | 1371a | - | - | ? | results/phase35_dead_end_reruns/1371a_sys601_writer_sweep_20261109_123328.txt |
-| 2026-11-09 13:01 | 1375a | - | - | ? | results/phase35_dead_end_reruns/1375a_arg1_sweep_threaded_20261109_130102.txt |
-| 2026-11-09 13:27 | 1378a | - | - | ? | results/phase35_dead_end_reruns/1378a_sys677_sigign_20261109_132716.txt |
-| 2026-11-09 13:28 | 1379a | - | - | ? | results/phase35_dead_end_reruns/1379a_dev_write_gate_20261109_132830.txt |
-| 2026-11-09 13:29 | 1380a | - | - | ? | results/phase35_dead_end_reruns/1380a_dev_bt_camera_write_20261109_132901.txt |
-| 2026-11-09 13:30 | 1381a | - | - | ? | results/phase35_dead_end_reruns/1381a_hmd2_cmd_sweep_20261109_133040.txt |
-| 2026-11-09 13:31 | 1382a | - | - | ? | results/phase35_dead_end_reruns/1382a_hmd2_bc_ladder_20261109_133124.txt |
-| 2026-11-09 14:00 | 1384a | - | - | ? | results/phase35_dead_end_reruns/1384a_sys601_cmd01_payload_20261109_140049.txt |
-| 2026-11-09 14:02 | 1387a | - | - | ? | results/phase36_realargs/1387a_bsd_realargs_leak_sweep_20261109_140206.txt |
-| 2026-11-09 14:08 | 1388a | - | - | ? | results/phase35_dead_end_reruns/1388a_sys601_cmd12_consumer_20261109_140806.txt |
-| 2026-11-09 14:10 | 1331a | - | - | ? | results/1331a_20261109_141053.txt |
-| 2026-11-09 14:14 | 1393a | - | - | ? | results/phase35_dead_end_reruns/1393a_sys601_cmd11_kernel_arg2_20261109_141450.txt |
-| 2026-11-09 14:15 | 1394a | - | - | ? | results/phase35_dead_end_reruns/1394a_sys601_cmd11_field_deref_20261109_141535.txt |
-| 2026-11-09 14:17 | 1395a | - | - | ? | results/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141728.txt |
-| 2026-11-09 14:22 | 1397a | - | - | ? | results/phase36_realargs/1397a_blockpool_map_probe_20261109_142241.txt |
-| 2026-11-09 14:23 | 1398a | - | - | ? | results/phase36_realargs/1398a_blockpool_type_hunt_20261109_142336.txt |
-| 2026-11-09 14:24 | 1399a | - | - | ? | results/phase36_realargs/1399a_blockpool_device_20261109_142445.txt |
-| 2026-11-09 15:18 | 1401a | - | - | ? | results/phase36_realargs/1401a_sys601_cmd12_errno_20261109_151844.txt |
-| 2026-11-09 15:25 | 1404a | - | - | ? | results/phase36_realargs/1404a_sys601_cmd12_index_20261109_152525.txt |
-| 2026-11-09 15:25 | 1405a | - | - | ? | results/phase36_realargs/1405a_sys601_cmd12_field_20261109_152556.txt |
-| 2026-11-09 15:26 | 1406a | - | - | ? | results/phase36_realargs/1406a_sys601_cmd12_qword8_20261109_152629.txt |
-| 2026-11-09 15:26 | 1407a | - | - | ? | results/phase36_realargs/1407a_sys601_cmd12_key_class_20261109_152658.txt |
-| 2026-11-09 15:27 | 1408a | - | - | ? | results/phase36_realargs/1408a_sys601_producer_map_20261109_152747.txt |
-| 2026-11-09 15:29 | 1409a | - | - | ? | results/phase36_realargs/1409a_637_dmem_ceiling_20261109_152907.txt |
-| 2026-11-09 15:33 | 1413a | - | - | ? | results/phase36_realargs/1413a_dmem_ioctl_acl_20261109_153304.txt |
-| 2026-11-09 15:36 | 1415a | - | - | ? | results/phase36_realargs/1415a_sys601_sequence_20261109_153605.txt |
-| 2026-11-09 15:43 | 1416a | - | - | ? | results/phase36_realargs/1416a_blockpool_open_20261109_154348.txt |
-| 2026-11-09 15:45 | 1417a | - | - | ? | results/phase36_realargs/1417a_blockpool_descriptor_20261109_154513.txt |
-| 2026-11-09 15:48 | 1418a | - | - | ? | results/phase36_realargs/1418a_sys673_remap_shape_20261109_154819.txt |
-| 2026-11-09 15:51 | 1419a | - | - | ? | results/phase36_realargs/1419a_sys628_container_sweep_20261109_155132.txt |
-| 2026-11-09 15:53 | 1420a | - | - | ? | results/phase36_realargs/1420a_cold_628_and_pool_fd_20261109_155321.txt |
-| 2026-11-09 15:55 | 1421a | - | - | ? | results/phase36_realargs/1421a_umtx_kernel_addr_20261109_155519.txt |
-| 2026-11-09 16:11 | 1426a | - | - | ? | results/phase36_realargs/1426a_range_predicate_wrap_20261109_161120.txt |
-| 2026-11-09 16:20 | 1427a | - | - | ? | results/phase36_realargs/1427a_msfilter_readback_20261109_162035.txt |
-| 2026-11-09 16:21 | 1427a | - | - | ? | results/phase36_realargs/1427a_msfilter_readback_20261109_162121.txt |
-| 2026-11-09 16:22 | 1427a | - | - | ? | results/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt |
-| 2026-11-09 16:25 | 1428a | - | - | ? | results/phase36_realargs/1428a_msfilter_readback_count_20261109_162551.txt |
-| 2026-11-09 16:26 | 1428a | - | - | ? | results/phase36_realargs/1428a_msfilter_readback_count_20261109_162620.txt |
-| 2026-11-09 16:26 | 1428a | - | - | ? | results/phase36_realargs/1428a_msfilter_readback_count_20261109_162635.txt |
-| 2026-11-09 16:27 | 1429a | - | - | ? | results/phase36_realargs/1429a_msfilter_overread_20261109_162726.txt |
-| 2026-11-09 16:39 | 1433a | - | - | ? | results/phase36_realargs/1433a_msfilter_ifindex_family_20261109_163942.txt |
-| 2026-11-09 16:42 | 1434a | - | - | ? | results/phase36_realargs/1434a_ip_mcast_surface_20261109_164208.txt |
-| 2026-11-09 16:42 | 1434a | - | - | ? | results/phase36_realargs/1434a_ip_mcast_surface_20261109_164217.txt |
-| 2026-11-09 16:46 | 1436a | - | - | ? | results/phase36_realargs/1436a_mmap_dmem_phys_sweep_20261109_164602.txt |
-| 2026-11-09 16:49 | 1439a | - | - | ? | results/phase36_realargs/1439a_ip_msfilter_bad_entry_20261109_164901.txt |
-| 2026-11-09 16:49 | 1439a | - | - | ? | results/phase36_realargs/1439a_ip_msfilter_bad_entry_20261109_164912.txt |
-| 2026-11-09 17:06 | 1446a | - | - | ? | results/phase36_realargs/1446a_select_fdset_bound_20261109_170651.txt |
-| 2026-11-09 17:08 | 1446b | - | - | ? | results/phase36_realargs/1446b_select_fdset_guard_20261109_170830.txt |
-| 2026-11-09 17:28 | 1451a | - | - | ? | results/phase36_realargs/1451a_sys673_object_type_20261109_172807.txt |
-| 2026-11-09 17:28 | 1451a | - | - | ? | results/phase36_realargs/1451a_sys673_object_type_20261109_172818.txt |
-| 2026-11-09 17:44 | 1456a | - | - | ? | results/phase36_realargs/1456a_kernel_readable_20261109_174438.txt |
-| 2026-11-09 17:45 | 1457a | - | - | ? | results/phase36_realargs/1457a_kernel_readable_thrcreate_20261109_174540.txt |
-| 2026-11-09 17:49 | 1459a | - | - | ? | results/phase36_realargs/1459a_fault_poison_isolation_20261109_174957.txt |
-| 2026-11-09 17:55 | 1462a | - | - | ? | results/phase36_realargs/1462a_sys601_cmd12_name_20261109_175525.txt |
-| 2026-11-09 17:59 | 1466a | - | - | ? | results/phase36_realargs/1466a_sys673_flavours_20261109_175939.txt |
-| 2026-11-09 17:59 | 1466a | - | - | ? | results/phase36_realargs/1466a_sys673_flavours_20261109_175951.txt |
-| 2026-11-09 18:01 | 1467a | - | - | ? | results/phase36_realargs/1467a_blockpool_handle_532_20261109_180133.txt |
-| 2026-11-09 18:03 | 1468a | - | - | ? | results/phase36_realargs/1468a_dual_map_wx_20261109_180314.txt |
-| 2026-11-09 18:04 | 1469a | - | - | ? | results/phase36_realargs/1469a_munmap_shared_pages_20261109_180432.txt |
-| 2026-11-09 19:53 | 1479c | - | - | ? | results/phase36_realargs/1479c_sys548_protect_foreign_20261109_195337.txt |
-| 2026-11-09 19:54 | 1479d | - | - | ? | results/phase36_realargs/1479d_sys548_map_unmap_20261109_195406.txt |
-| 2026-11-09 19:56 | 1479e | - | - | ? | results/phase36_realargs/1479e_sys548_prot_matrix_20261109_195619.txt |
-| 2026-11-09 20:17 | 1481b | - | - | ? | results/phase36_realargs/1481b_gpu_windows_write_20261109_201732.txt |
-| 2026-11-09 20:20 | 1481g | - | - | ? | results/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202017.txt |
-| 2026-11-09 20:33 | 1482a | - | - | ? | results/phase36_realargs/1482a_jitshm_contract_20261109_203354.txt |
-| 2026-11-09 21:55 | 1489b | - | - | ? | results/phase36_realargs/1489b_ao_shared_write_20261109_215530.txt |
-| 2026-11-09 22:05 | 1495a | - | - | ? | results/phase36_realargs/1495a_named_shared_persist_20261109_220500.txt |
-| 2026-11-09 22:08 | 1498a | - | - | ? | results/phase36_realargs/1498a_dev_entry_munmap_20261109_220807.txt |
-| 2026-11-09 22:15 | 1501a | - | - | ? | results/phase36_realargs/1501a_cross_family_handle_20261109_221501.txt |
-| 2026-11-09 22:17 | 1502a | - | - | ? | results/phase36_realargs/1502a_dmem_aperture_edge_20261109_221724.txt |
-| 2026-11-09 22:21 | 1505a | - | - | ? | results/phase36_realargs/1505a_clip_object_window_20261109_222116.txt |
-| 2026-11-09 22:54 | 1509a | - | - | ? | results/phase36_realargs/1509a_graft_kernel_pages_20261109_225429.txt |
-| 2026-11-09 23:39 | 1522a | - | - | ? | results/phase36_realargs/1522a_mapdm_fcall_sixarg_20261109_233917.txt |
-| 2026-11-09 23:39 | 1522a | - | - | ? | results/phase36_realargs/1522a_mapdm_fcall_sixarg_20261109_233942.txt |
-| 2026-11-09 23:50 | 1523b | - | - | ? | results/phase36_realargs/1523b_mapdm_fault_attribution_20261109_235029.txt |
-| 2026-11-10 10:19 | 1524a | - | - | ? | results/phase36_realargs/1524a_sys570_budget_get_20261110_101944.txt |
 | 2026-11-10 10:26 | 1526a | - | - | ? | results/phase36_realargs/1526a_mapdm_round_trip_20261110_102643.txt |
 | 2026-11-10 10:27 | 1527a | - | - | ? | results/phase36_realargs/1527a_ao_regions_dump_20261110_102757.txt |
 | 2026-11-10 10:27 | t | - | - | ? | results/t_flush_20261110_102740.txt |
+| 2026-11-10 10:28 | 1527a | the /AO* family is 15 entries: one AOSharedState (0x8000, prot 1, 70 non-zero dwords of colour/format tables) and 14 /AOCtx_* or /AOP_* shared buffers that are already prot 3 and entirely zero, with zero kernel-shaped qwords anywhere in the 0x180 dwords sampled from each | 15/313 records match /AO; 674 rv=0; all unlocks rv=0 processed=1; only 0x200698000 holds data; 0 kernel-shaped qwords in all 15 | M | results/phase36_realargs/1527a_ao_regions_dump_20261110_102811.txt |
+| 2026-11-10 10:39 | 1528a | the native thr_new child-ROP chain works (catalog gadgets verify exactly: pop_rax 0x992, pop_rdi 0xC9DFE, pop_rsi 0xD77D, bare 0x42) and racing munmap(V,0x1000) from the child against 548 op-3 MAP_FIXED over the same address for 400 rounds produced zero placement failures, zero protection failures, zero non-zero reads before write, and no process death -- but only ONE collision landed because the child finished its 8000 munmaps inside the first few rounds, so the negative is thin | bad_place=0 bad_prot=0 nz=0/39 racy_unmapped=1 over 400 rounds; rv=V=0x3114E4000 every round; final 547 prot=3, mark round-trips, pid 108 alive | M | results/phase36_realargs/1528a_native_race_op3_munmap_20261110_103848.txt |
+| 2026-11-10 10:39 | 1528b | a sustained native child-ROP munmap loop racing 548 op-3 MAP_FIXED on the same 16 KiB address for 800 rounds produced 56 observed collisions (547 reports the entry already gone) and ZERO corruption: op 3 returned the requested address on all 800 rounds, every gated read-before-write returned zeros (24/24), no non-zero page residue, process alive -- the vm_map locking serialises entry delete/insert on this path and the op-3 UAF hypothesis is closed | spawned=101 spawn_fail=0 collisions=56 bad_place=0 nz=0/24 final 547=-1 (child won the last round) pid 108 alive | M | results/phase36_realargs/1528b_native_race_waves_20261110_103928.txt |
 | 2026-11-10 10:42 | 1529a | - | - | ? | results/phase36_realargs/1529a_copyin_race_op3_20261110_104244.txt |
+| 2026-11-10 10:45 | 1529a | the copyin race instrument is built and its oracle is validated (3328 bytes drained from the child's write(fd,V,0x100) were all zero, so any non-zero byte would be a stale page), and the fake-TCB preamble from 384b is REQUIRED for a child whose syscall fails (without it the stub faults at %fs:0 -> FAULT=0x10); the racing phase has not produced a measurement yet because two children shared one ROP stack and ran off its end into RIP=0, which killed the game | baseline naive: child SIGSEGV RIP in libkernel FAULT=0x10 (no TLS); with sysarch(165,&tcb) baseline clean bytes=3328 nonzero=0; race run died at RIP=0 after a successful write (RAX=0x100) from stack overlap | V | results/phase36_realargs/1529a_copyin_race_op3_20261110_104407.txt |
 | 2026-11-10 10:46 | 1529a | - | - | ? | results/phase36_realargs/1529a_copyin_race_op3_20261110_104611.txt |
 | 2026-11-10 10:48 | 1529b | - | - | ? | results/phase36_realargs/1529b_copyin_race_shm_20261110_104839.txt |
+| 2026-11-10 10:49 | 1529b | racing 100000 kernel copyin calls from V against 20000 sequential 548 op-3 MAP_FIXED replacements of V produced 25608192 bytes of copied data, all zero, with 0 placement failures and 0 rounds where V held a non-zero word -- the vm_map delete/insert is serialised against the page fault that the copyin needs, so no stale-page read is reachable | scanned=25608192 chunks_with_data=0 bad_place=0/20000 bad_prot=0/20000 pid 129 alive | M | results/phase36_realargs/1529b_copyin_race_shm_20261110_104907.txt |
 | 2026-11-10 10:51 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_105119.txt |
 | 2026-11-10 10:52 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_105204.txt |
 | 2026-11-10 10:52 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_105250.txt |
+| 2026-11-10 10:53 | 1530a | racing 12000 lseek+read(shmfd,V,0x1000) pairs against 3000 ftruncate-to-zero-and-regrow cycles returned 3000 samples of 0x1000 bytes with zero bytes outside {0x41,0x00}, and the positive control proved the child was really copying shm pages out -- the posixshm read path does not hand back pages the object has released | positive control true; samples=3000 foreign_bytes=0; child_tid=101357; pid 143 alive | M | results/phase36_realargs/1530a_shm_truncate_race_20261110_105303.txt |
+| 2026-11-10 10:55 | 1529b | rerun with a liveness counter: the child completed all 100000 writes (shared offset exactly 25600000), so the earlier clean scan covered the whole race window rather than a dead child, and 25608192 scanned bytes still held zero non-zero bytes | shared offset 25600000 = ITERS*CHUNK exactly; scanned=25608192 chunks_with_data=0; bad_place=0/20000; pid 143 alive | M | results/phase36_realargs/1529b_copyin_race_shm_20261110_105548.txt |
 | 2026-11-10 10:56 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_105601.txt |
 | 2026-11-10 10:56 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_105617.txt |
 | 2026-11-10 10:56 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_105630.txt |
 | 2026-11-10 10:56 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_105644.txt |
 | 2026-11-10 10:56 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_105658.txt |
+| 2026-11-10 10:58 | 1530a | the 0x42 dead-child stamp invalidated the earlier clean result: with a finite chain, 2815 of 3000 samples still held our own stamp, so the child had finished by round 185 and 94 percent of the run raced nothing | stale=2815/3000, foreign_bytes=182975 all our own 0x42, first foreign at round 186 | M | results/phase36_realargs/1530a_shm_truncate_race_20261110_105801.txt |
 | 2026-11-10 11:00 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_110027.txt |
 | 2026-11-10 11:06 | 1529b | - | - | ? | results/phase36_realargs/1529b_copyin_race_shm_20261110_110611.txt |
 | 2026-11-10 11:06 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_110657.txt |
+| 2026-11-10 11:08 | 1529b | with a discriminating oracle (V filled 0x41 before its page was replaced, scan restricted to log bytes after that replacement, child completed all 100000 writes) the copyin-vs-548-op3 race produced zero 0x41 across 25608192 scanned bytes | 0x41 count 0 of 25608192; shared offset 25600000 = ITERS*CHUNK; bad_place 0/20000; processed==1 every round | M | results/phase36_realargs/1529b_copyin_race_shm_20261110_110638.txt |
+| 2026-11-10 11:08 | 1530a | shm read vs ftruncate over 3000 cycles with a per-round fill byte and a dead-child stamp: 3 of 3000 samples were stale and none of the 2997 live samples carried a foreign byte | stale=3/3000, foreign_bytes=0, positive control exact on 0x1000 bytes | M | results/phase36_realargs/1530a_shm_truncate_race_20261110_110751.txt |
+| 2026-11-10 11:09 | 1530a | repeat run with the chain integrity check moved after the write (first and tail qwords both verified against the expected gadgets): same result, 2 of 3000 samples stale and zero foreign bytes | chain check first/tail match; stale=2/3000; foreign_bytes=0 | M | results/phase36_realargs/1530a_shm_truncate_race_20261110_110919.txt |
 | 2026-11-10 11:19 | 1529b | - | - | ? | results/phase36_realargs/1529b_copyin_race_shm_20261110_111941.txt |
 | 2026-11-10 11:20 | 1529b | - | - | ? | results/phase36_realargs/1529b_copyin_race_shm_20261110_112019.txt |
 | 2026-11-10 11:20 | 1529b | - | - | ? | results/phase36_realargs/1529b_copyin_race_shm_20261110_112043.txt |
@@ -4303,6 +4296,8 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-10 11:44 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_114404.txt |
 | 2026-11-10 11:44 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_114424.txt |
 | 2026-11-10 11:44 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_114445.txt |
+| 2026-11-10 11:45 | 1529b | with the child lap-bounded and proven live by the shared offset taking 5 distinct values across the loop, 500 op-3 replacements of V's page produced no byte of the 0x41-filled page in 524288 bytes copied out | bad_place=0 bad_prot=0 dead=0 foreign=0 scanned=524288 distinct=5 pid 186 alive | M | results/phase36_realargs/1529b_copyin_race_shm_20261110_114359.txt |
+| 2026-11-10 11:45 | 1530a | with the oracle buffer cleared after the truncate releases page 1 and before the regrow recreates it, 120 samples from a child proven live in all four quarters found no stale page content | samples=120 dead=0 foreign_bytes=0 quarters 30/30/30/30 pid 186 alive | M | results/phase36_realargs/1530a_shm_truncate_race_20261110_114527.txt |
 | 2026-11-10 11:45 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_114507.txt |
 | 2026-11-10 11:48 | 1531a | - | - | ? | results/phase36_realargs/1531a_mlfs_truncate_race_20261110_114828.txt |
 | 2026-11-10 11:49 | 1531a | - | - | ? | results/phase36_realargs/1531a_mlfs_truncate_race_20261110_114906.txt |
@@ -4310,10 +4305,15 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-10 11:50 | 1531a | - | - | ? | results/phase36_realargs/1531a_mlfs_truncate_race_20261110_115016.txt |
 | 2026-11-10 11:50 | 1531a | - | - | ? | results/phase36_realargs/1531a_mlfs_truncate_race_20261110_115027.txt |
 | 2026-11-10 11:50 | 1531a | - | - | ? | results/phase36_realargs/1531a_mlfs_truncate_race_20261110_115054.txt |
+| 2026-11-10 11:51 | 1531a | the same read-vs-truncate race on an MLFS file (a different pager and zone from the shm object) found no stale page bytes, with every sample gated on the main thread first proving the regrown page reads zero | samples=120 dead=0 foreign_bytes=0 gate_control_nonzero=0 skipped=0 quarters 30/30/30/30 pid 186 alive | M | results/phase36_realargs/1531a_mlfs_truncate_race_20261110_115112.txt |
 | 2026-11-10 11:55 | 1529b | - | - | ? | results/phase36_realargs/1529b_copyin_race_shm_20261110_115515.txt |
 | 2026-11-10 11:55 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_115555.txt |
 | 2026-11-10 11:56 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_115620.txt |
 | 2026-11-10 11:56 | 1530a | - | - | ? | results/phase36_realargs/1530a_shm_truncate_race_20261110_115629.txt |
+| 2026-11-10 11:57 | 1529b | correction to the earlier row: the child now installs a fake TCB, the shm window is scanned every round instead of once at the end, and liveness requires the last two samples to differ -- 500 op-3 replacements still produced no byte of the released page | bad_place=0 bad_prot=0 stale_during_loop=0 scanned=524288 distinct=5 still_moving=true pid 186 alive | M | results/phase36_realargs/1529b_copyin_race_shm_20261110_115537.txt |
+| 2026-11-10 11:57 | 1530a | all three ftruncate returns are now checked per cycle and the verdict requires zero dead samples; the shm read-vs-truncate race is clean | samples=120 dead=0 truncate_fail=0 foreign_bytes=0 quarters 30/30/30/30 pid 186 alive | M | results/phase36_realargs/1530a_shm_truncate_race_20261110_115645.txt |
+| 2026-11-10 11:57 | 1531a | same hardening on the MLFS probe: truncate returns checked, verdict requires zero dead samples, oracle gated on the control read -- still no stale page | samples=120 dead=0 truncate_fail=0 gate_skipped=0 foreign_bytes=0 quarters 30/30/30/30 pid 186 alive | M | results/phase36_realargs/1531a_mlfs_truncate_race_20261110_115707.txt |
+| 2026-11-10 12:01 | 1531a | after the review's seven findings were applied the MLFS probe proves its own preconditions: page 1 is read back and must hold the marker before every release, all three ftruncate returns are checked, only the marker byte counts in the oracle channel, and the control read gates every sample -- 120 samples still found no byte of a released page | samples=120 dead=0 truncate_fail=0 arm_fail=0 otherbad=0 gate_skipped=0 foreign_bytes=0 control_nonzero=0 pid 193 alive | M | results/phase36_realargs/1531a_mlfs_truncate_race_20261110_120137.txt |
 | 2026-11-10 12:01 | 1531z | - | - | ? | results/phase36_realargs/1531z_mlfs_diag_20261110_120122.txt |
 | 2026-11-10 12:01 | 1531z | - | - | ? | results/phase36_realargs/1531z_mlfs_diag_20261110_120131.txt |
 | 2026-11-10 12:08 | 1531a | repeat of the hardened MLFS run reproduces the result exactly, and the per-quarter denominator is now correct (quart*CYCLES) after the review flagged it | samples=120 dead=0 truncate_fail=0 arm_fail=0 otherbad=0 foreign_bytes=0 control_nonzero=0 quarters 30/30/30/30 of 30 each pid 193 alive | M | results/phase36_realargs/1531a_mlfs_truncate_race_20261110_120847.txt |
@@ -4352,6 +4352,7 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-10 17:40 | 601ioctl2 | 601's forwarder is the debugger stop-the-world, and its download path needs a registration bit no reachable command sets, so 601 has no pointer-store-then-read body at all | allowlist 0x8b65fae0 admits exactly 0xa002830e/f/0xa0028310/0xa002c315/0xa0020102/0xa0020311/0xa0020319; body sets [proc+0x560]\|=0x4000 and walks [proc+0x10] clearing bit 0x200 per thread; download case 0x8b661032 returns rv=2 when td+0x528 lacks 0x400 and no 1538b command returned 2 | S | - |
 | 2026-11-10 18:07 | voidaudit | the seven 'no complete capture' dead ends are all carried by a second capture; the only defect was a wrong attribution, not a missing measurement | kenv->1341c; kld*->353d (kldstat 0.81C/0x60/0x1C all -1, 307(0)=-1, 306(0)=-1); 601 0x03->323a (printed 0x00-0x02, died at 0x03), 0x04->324a (banner only, loop starts 0x04); 629 jail->54b phase 1; resolve()->1341a2; MapDM->546c/552a/552c/552e; VM ops->1341b not 524a (524a is an AIO probe with no VM-op section) | S | - |
 | 2026-11-10 18:13 | 1549a | syscall 601 command 0x03 terminates the process on the 323a shape, now measured with a pre-printed call instead of inferred from a loop's order | pid 249: `[A] CALL 601(0x03, 310A439E0, 100)` printed then EOF, no rv; 9026 then answered CONNECTION_REFUSED | M | results/phase36_realargs/1549a_sys601_cmd03_printed_20261110_181253.txt |
+| 2026-11-10 18:19 | 1199b | kernel image at 0xFFFFFFFFD5000000-0xFFFFFFFFDB1FFFFF (98MB, slide +0x55000000) on fresh 14.10 boot | TEXT=0xFFFFFFFFD5000000 DATA=0xFFFFFFFFD5CE0000 ALLPROC=0xFFFFFFFFD85B9EA0 | M | results/phase17_new_vectors/1199b_fault_oracle_upper_20261110_131841.txt |
 | 2026-11-10 19:01 | 1550a | pipe(42) works: it returns fd0 in rax with fildes[] left untouched, so the DEAD_ENDS 'returns fds 0,0' row is a probe artefact | rv=22 = fd0, pair 22/23, byte round-trip in both directions; fildes[] still 0xDEADBEEF | M | results/phase36_realargs/1550a_pipe_rdx_recovery_20261110_190107.txt |
 | 2026-11-10 19:01 | 1552a | 548 op 2 grants WRITE on a MAP_PRIVATE vnode entry and COW still breaks correctly - the store goes to a private copy, the page cache and other mappings are untouched | op2 1->3 rv=0 processed=1, 547=3, store landed 0x5C, V2 read 0xA7, fresh V3 read 0xA7 | M | results/phase36_realargs/1552a_cow_break_via_548_op2_20261110_190131.txt |
 | 2026-11-10 19:21 | 1553a | a native child storing into page P faulted on its first store after 548 op1 unmapped P, then the loader died before any verdict printed; the fault is the correct-kernel signature but nothing was measured about a stale PTE | child RIP=0x2C152C67 (store gadget), rdi=0x31084C000 (P), RSP walked 0x16B70 bytes (about 1938 store pairs) then faulted; no [D] lines, no heartbeat, 9026 CONNECTION_REFUSED after | V | results/phase36_realargs/1553a_munmap_vs_store_race_20261110_192006.txt |
@@ -4369,6 +4370,27 @@ Grade `?` marks a capture that has been indexed but not yet read and graded.
 | 2026-11-10 19:54 | 1565a | 674's record copyout respects the user page write bit: pointing the buffer at a READ-ONLY executable page (eboot 'executable' segment 0x78420000, target inside it) returns rv=-1 with zero of sixteen dwords changed, so a kernel copyout cannot write into a code page and 674 is not a W^X bypass | capture 1565a_sys674_writebit_bypass_20261110_195359.txt pid 319: [A] 674 count=315, largest prot-5 range name='executable' [0x78420000,0x788B4000); [B] before C0FFFBD1 F875FB85 0F6696EB 0000441F; [C] 674(T=0x7866A000,72,1,cnt) rv=-1; [D] changed dwords=0 of 16 (errno not printed) | M | results/phase36_realargs/1565a_sys674_writebit_bypass_20261110_195359.txt |
 | 2026-11-10 20:07 | vmfaulthold | the fault-time map race is closed by construction, which is why 1552a/1554a/1557a all measured clean: vm_fault_hold drops the map lock only at 0x8b0c75ab/0x8b0c7ab7 (vm_map_lookup_done), re-acquires with _sx_try_slock at 0x8b0c7e76, then gates pmap_enter behind a map->timestamp compare at 0x8b0c7e97 and, if it changed, a second full vm_map_lookup at 0x8b0c7ecc with object/pindex equality at 0x8b0c802f/0x8b0c803f; a racing vm_map_delete must take the exclusive lock, which bumps timestamp at 0x8ac864cc, so the stale entry is never used | static from .local/ktext_ins.pkl: vm_fault 0x8b0c69e0, vm_fault_hold 0x8b0c6b40 size 0x1e3f, RetryFault 0x8b0c6c18, pmap_enter 0x8b2a2760 called only at 0x8b0c6f8c (pre-drop) and 0x8b0c86f8 (behind all three gates) | S | - |
 | 2026-11-10 20:11 | 1566a | /dev/dce's real ioctl words are not the 16-bit numbers the earlier sweeps fired: the 13.60 dispatcher compares the command register against thirteen 32-bit constants (group 0x82), and the first two tested on 14.10 diverge -- 0x9CE88210 returns -1 while 0x80208217 BLOCKS the calling thread forever, wedging the loader exactly like 0xC0048125 on /dev/gc | capture 1566a_dce_real_ioctl_words_20261110_201038.txt pid 319 fd=22: [A] 0x80088209 rv=0; [B] 0x9CE88210 rv=-1; [B] 0x80208217 never returned (IDLE_TIMEOUT 30s, then CONNECT_TIMEOUT) | M | results/phase36_realargs/1566a_dce_real_ioctl_words_20261110_201038.txt |
+| 2026-11-10 20:47 | 1199b_fault_oracle_upper | KASLR re-verified same boot: kernel at 0xFFFFFFFFD5000000, 98MB, slide +0x55000000 | 50 mapped pages, stub at C0000000 | M | results/phase17_new_vectors/1199b_fault_oracle_upper_20261110_153847.txt |
 | 2026-11-11 20:26 | 1567a | /dev/dce 0x40D08214 (IOC_OUT, 0xd0 bytes) is inert on 14.10: rv=-1 and the buffer is untouched, so the credential gate in front of it refuses a game process before any copyout | capture 1567a_dce_word_out_d0_20261110_203720.txt pid 81 fd 22: control 0x80088209 rv=0, 0x40D08214 rv=-1 buf[0]=0x0, closed | M | results/phase36_realargs/1567a_dce_word_out_d0_20261110_203720.txt |
 | 2026-11-11 20:26 | 1568a | /dev/dce 0xC008820B (8-byte IN) is also inert on 14.10: rv=-1 with an untouched buffer, so the generic handler 0x8b225380 the four 0x82 words share refuses at its entry rather than entering the driver | capture 1568a_dce_word_in_8_20261110_203803.txt pid 81 fd 22: control 0x80088209 rv=0, 0xC008820B rv=-1 buf[0]=0x0 | M | results/phase36_realargs/1568a_dce_word_in_8_20261110_203727.txt |
 | 2026-11-11 20:26 | 1569a | SECOND CONSOLE-FATAL word: /dev/dce 0x80288208 (group 0x82 function 0x08, 0x28 bytes) blocks the calling thread forever and the whole console dies -- every unmeasured dce word that actually reaches a handler has done this (0x80208217, now 0x80288208), while the three that returned -1 are gate or no-case paths | capture 1569a_dce_word_inout28_20261110_204058.txt (no text received): IDLE_TIMEOUT 30s after the pre-call header, ping then CONNECT_TIMEOUT, console dead before 1570a | M | results/phase36_realargs/1569a_dce_word_inout28_20261111_202545.txt |
+| 2026-11-09 20:41 | p690 | - | - | ? | results/phase13_webkit/p690_walk_forge_oracle_20261109_204155.txt |
+| 2026-11-09 23:54 | p691 | - | - | ? | results/phase13_webkit/p691_walk_forge_fixed_20261109_235425.txt |
+| 2026-11-10 01:32 | p710 | - | - | ? | results/phase13_webkit/p710_base_discovery_20261110_013236.txt |
+| 2026-11-10 04:11 | p803 | - | - | ? | results/phase14_kernel_read/p803_procfs_auxv_20261110_041157.txt |
+| 2026-11-10 13:16 | 1199a | - | - | ? | results/phase17_new_vectors/1199a_fault_oracle_kaslr_20261110_131652.txt |
+| 2026-11-10 13:42 | 1400a | - | - | ? | results/phase17_new_vectors/1400a_ipv6_pktopts_race_20261110_134201.txt |
+| 2026-11-10 13:42 | 1400a | - | - | ? | results/phase17_new_vectors/1400a_ipv6_pktopts_race_20261110_134213.txt |
+| 2026-11-10 13:44 | 1401a | - | - | ? | results/phase17_new_vectors/1401a_ipv6_child_race_20261110_134453.txt |
+| 2026-11-10 13:45 | 1400a | - | - | ? | results/phase17_new_vectors/1400a_ipv6_pktopts_race_20261110_134516.txt |
+| 2026-11-10 13:51 | 1401b | - | - | ? | results/phase17_new_vectors/1401b_ipv6_child_race_v2_20261110_135105.txt |
+| 2026-11-10 13:52 | 1401c | - | - | ? | results/phase17_new_vectors/1401c_ipv6_child_race_v3_20261110_135249.txt |
+| 2026-11-10 14:16 | 1199b | - | - | ? | results/phase17_new_vectors/1199b_fault_oracle_upper_20261110_141647.txt |
+| 2026-11-10 15:38 | 1199a | - | - | ? | results/phase17_new_vectors/1199a_fault_oracle_kaslr_20261110_153801.txt |
+| 2026-11-10 15:39 | 1405a | - | - | ? | results/phase17_new_vectors/1405a_race_orchestrator_20261110_153931.txt |
+| 2026-11-10 16:21 | 01 | - | - | ? | results/phase1_identity_layout/01_identity_20261110_162113.txt |
+| 2026-11-10 19:33 | 1554a | - | - | ? | results/phase36_realargs/1554a_unmap_vs_first_touch_fault_20261110_193300.txt |
+| 2026-11-10 19:35 | 1554a | - | - | ? | results/phase36_realargs/1554a_unmap_vs_first_touch_fault_20261110_193528.txt |
+| 2026-11-10 19:52 | 1564a | - | - | ? | results/phase36_realargs/1564a_sys548_map_fixed_boundary_20261110_195243.txt |
+| 2026-11-10 19:53 | 1565a | - | - | ? | results/phase36_realargs/1565a_sys674_writebit_bypass_20261110_195350.txt |
+| 2026-11-10 20:35 | 1331a | - | - | ? | results/1331a_20261110_203553.txt |
