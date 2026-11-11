@@ -303,3 +303,87 @@ untested `arg2` shape left to try, because the type field is the *only* discrimi
 601 is closed. `docs/MDBG_601_COMMAND_MAP_14_10.md` keeps the behavioural map — it is still the most
 detailed description of a 14.10 mdbg surface we have, and `0x00` answering `{0x100, 0}` is a usable
 capability query — but it is not a kernel-R/W route and nothing further should be spent on it.
+
+### Correction, 2026-11-10: the closure is stronger than "no call sites", and here is why
+
+The argument above leans on a scan for direct `e8 rel32` calls to the second-stage bodies. That test is
+weak on its own, because the command dispatch is an indirect jump table and a table entry is not a
+direct call. The closure does hold, but for a better reason.
+
+The second-stage function at `0xffffffff8b662320` reads a 60-byte struct from `arg1` with
+`copyin(arg1, [rbp-0x74], 0x3c)` at `0x8b662377`, takes the type from `struct+0x24`, and its **first**
+decision is:
+
+```asm
+0x8b6623bf  mov     eax, [rbp - 0x50]      ; type
+0x8b6623c2  mov     r15d, 1
+0x8b6623c8  cmp     eax, 7
+0x8b6623cb  ja      0x8b662383             ; return 1
+0x8b6623d2  bt      ecx, eax               ; ecx = 0xb8
+0x8b6623d5  jae     0x8b662383             ; return 1
+```
+
+`1195a` called every slot as `601(cmd, B, 0x28, 0, 0, 0)` with `B` a mapped page filled with
+`0xA5A5A5A5`. So for any slot that were this function, `copyin` would have succeeded, the type would
+have been `0xA5A5A5A5`, and the answer would have been **`rv = 1`** — because every path through the
+type gate ends at `0x8b662383`, which returns `r15d`.
+
+No slot in `0x00`-`0x27` returned `1`. The six slots `1195a` did not measure are `0x03`, `0x04`
+(panic on a raw `struct proc *`), `0x08`, `0x0C` (park forever) and `0x1B`, `0x27` (kill), and none of
+those behaviours is "return 1 on a bad type". So the second stage is not reachable from the 14.10
+table, and the reason is behavioural rather than structural.
+
+The same reading retires a follow-up that looked promising: the *inner* table at `0x8e031234` (seven
+cases, index `type-1`) contains a case at `0x8b6629e0` that does
+
+```asm
+0x8b6629ef  lea     edi, [rdi + 1]         ; size = struct[0x20] + 1
+0x8b6629f1  call    malloc
+0x8b6629fa  mov     r12, [rbp - 0x5c]     ; source = struct[0x18]
+0x8b662a21  call    copyin                 ; length = struct[0x20]
+```
+
+which is a `malloc(size+1)` followed by a `copyin(size)` — one off the usual shape, and if `size` were
+`0xffffffff` the allocation would be zero bytes and the copy four gigabytes. It is harmless for two
+independent reasons: the case is type 3, and types 3 and 4 pass `cmp dword [rbp-0x54], 0x10000;
+ja 0x3f` at `0x8b6625ed` before the table dispatch, so `size` is capped at 64 KiB; and type 3 is not in
+the unprivileged mask `0xb8` in the first place. Types 4 and 5 are the unprivileged pair
+(`and eax, 0xfffffffe; cmp eax, 4` at `0x8b6623d7` sends 3 and 7 to the privileged continuation), and
+the gate also forces `struct+0x14 == 0` for them, which is exactly the field that the other ingest case
+at `0x8b662aea` uses as both its allocation size and its copy length.
+
+The dump at `results/kernel_handlers/asm/sys_601_deep.asm` prints addresses in a frame based at
+`0x8a9c0000`; add that to every address in that file to get the VA. The table at `0x8e031234` and the
+one at `0x8e031160` are both past the end of `kernel_text.bin`, so op-to-case mapping has to be
+measured, never read.
+
+### The two-step composition was already measured and fails (2026-11-10)
+
+The 13.60 attach body at `0x8b6612d5` calls the context creator **unconditionally**
+(`0x8b6612e3 call 0xffffffff8b65afc0`) and only afterwards fails with EINVAL(22) from
+`0x8b6613b0 cmp dword [r13+0x38],0`, so on 13.60 a *failed* attach still leaves
+`proc+0x568` set. That raised the obvious composition: call `601(0x01,...)` to create the
+context, then call a write-bearing command such as `0x1B`, whose body dereferences
+`[[proc+0x568]+0xf0]` and stores caller qwords at `+0x00/+0x08/+0x10/+0x18/+0x30/+0x60/
++0x68/+0x90/+0xb0` — an arbitrary-qword write if the pointer chain is live.
+
+**That experiment has already been run.** `results/phase35_dead_end_reruns/
+1355a_sys601_cmd12_shape_20261109_110324.txt` is a consumer sweep in one process: it calls
+`0x01` early (`0x01 -1 ch=0`), then `0x02 0x05 0x06 0x07 0x09 0x0A 0x0B 0x0D 0x0E 0x0F
+0x10 0x11 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1A`, and then `calling 0x1B ...` with
+nothing after it — the process died there. So on 14.10 a failed attach does **not** leave a
+usable context: `0x1B` dereferences the same NULL chain it does in a fresh process.
+
+Two consequences, and they settle the family:
+
+1. **No probe needs to be spent on the two-step.** The capture exists; it is the exact
+   shape that would have been written for it.
+2. **The context is never created on 14.10.** Either `0x01` returns EINVAL/EPERM before the
+   creator runs, or the creator itself fails; either way `proc+0x568` stays NULL for every
+   argument shape `1384a` swept (32 flag words x 24 struct shapes). With the context
+   unreachable, the write-bearing commands cannot be reached either, because every one of
+   them dereferences it before it reads an argument.
+
+The second-stage remnants stay as recorded above: the blob-ingest function is unreachable
+because no table slot reaches it, and the type gate it needs (`td+0x528 & 0x100`, set at
+`0x8b66131f` in the attach body) never becomes true either.

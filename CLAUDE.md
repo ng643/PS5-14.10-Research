@@ -84,7 +84,7 @@ This section scopes the current claims; older notes describe their cited probe s
 | Primitive | How |
 |-----------|-----|
 | Tested raw syscall invocation | make_syscall(N) reaches any number the kernel answers; there is no per-call Lua filter (1341a2: `resolve()` installs any name→number pair, the loader's table just carries 26 names); kernel-side restrictions still apply |
-| Heap R/W (256+ pages) | GPU mmap adjacency, no guard pages |
+| Heap R/W (>=1 MiB / 64 x 16 KiB pages) | GPU mmap adjacency, no guard pages. 41c scanned 256 x 0x1000 steps, which is 64 pages of the 16 KiB kernel page size — not 256 pages |
 | Userland module-base discovery | dynlib_get_info(593) returned base information for 39 userland modules; kernel ASLR is separate |
 | Kernel image base per boot | Fault-context oracle: `ctx+0x130` page-fault error word distinguishes mapped from absent supervisor pages, so a one-connection sweep yields base and extent (995a-1006a, 1008a-1010a; `docs/FAULT_CODE_ORACLE_14_10.md`) |
 | eboot gadget catalog | Readable candidate bytes; 56e records nil gadget-test returns, but no working general ROP chain is established |
@@ -472,7 +472,7 @@ Results are saved to `results/<phase>/<name>_<timestamp>.txt`.
 - **CClosure +0x20 function redirect (selected targets)** — Lua arguments, target-like output and restore checks are recorded for rawequal/rawget/select changes (56c/56f); machine-register arguments and general native targets are not established
 - `native.fcall_with_rax` — arbitrary userland function calls: getpid=0x22a, socket=0x16, close=0x0 confirmed (probe 129b)
 - Tested syscall invocation via `make_syscall(N)`; the exact C-level dispatcher implementation is unidentified
-- Heap R/W via GPU mmap (256+ pages)
+- Heap R/W via GPU mmap (41c: 256 x 0x1000 steps = 1 MiB = 64 pages of 16 KiB)
 - Userland ASLR bypass via `dynlib_get_info(593)`
 - Full process VM map via sys 674 (317 named regions with protections)
 - Network packet injection (RAW socket + IP_HDRINCL, TCP connect-back)

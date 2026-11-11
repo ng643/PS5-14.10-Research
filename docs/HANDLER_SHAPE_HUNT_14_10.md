@@ -239,3 +239,312 @@ over the whole command space with the sweep in `docs/MDBG_601_COMMAND_MAP_14_10.
 So the drain body exists but is behind the type gate at `0xca2320`, which is unlocked by attach - and
 attach needs a kernel `struct proc*`. Finding 2 (attach) is therefore the only live item in this document,
 and it is post-leak only.
+
+## Update 2026-11-09 — pointer chasing out of copied user bytes, swept and empty
+
+The audits this document collected up to now each answered a different question: `WriteSites` asked
+whether a handler stores to an argument-derived destination, `UnprivCopyDst` whether a destination comes
+out of a caller structure, `OffsetWrites` whether a caller value indexes a kernel array, and `KptrSource`
+whether a copyout source is caller-selected. None of them asked the simplest question of all: **does any
+handler load a pointer out of a buffer it copied from the caller and then dereference it?**
+
+`.local/ptrchase2.py` answers it over the linear decode of the 13.60 text
+(`.local/ktext_ins.pkl`, 5 343 048 instructions):
+
+1. all 432 call sites of `copyin` (`0xffffffff8ac19280`) are located;
+2. for each, the destination is resolved from the `lea rXX, [rbp - N]` / `mov rsi, rXX` pair that
+   precedes the call (297 of 432 resolve; the rest pass a heap pointer or a register set out of sight)
+   and the copy length from the following `mov edx, imm` (constant lengths only, `0 < len <= 0x400`);
+3. registers loaded with a **qword from inside `[rbp-N, rbp-N+len)`** are tainted, a clobber model drops
+   them at calls and rewrites, and any subsequent instruction with a memory operand based on a tainted
+   register is reported.
+
+790 field loads and 173 deref-shaped hits came back. Bounding the window by the real copy length cuts
+them to one, and that one is a `lea` (`0xffffffff8b344fc3`, `lea rcx, [rax - 1]` — a range check,
+`cmp rcx, [rbp-0x1018]; jae fail`, followed by an alignment test), not a dereference. The other 172 were
+stack locals adjacent to the buffer being mistaken for fields of it: `kevent` (363) reads its `struct
+file *` from `[rbp-0x148]`, four bytes above a 0x10-byte copyin at `[rbp-0x158]`, and `shutdown` (134),
+`setsockopt` (105) and `getsockopt` (118) do the same thing with their own locals.
+
+**Result: no syscall body reachable on 14.10 follows a pointer taken from caller bytes**, at depth 1 and
+with constant copy lengths. Combined with the four audits above, the syscall boundary on this firmware is
+closed for both directions — nothing writes to a caller-chosen address, nothing reads from one, nothing
+indexes a kernel array with a caller value, and nothing chases a caller pointer.
+
+Two limits on that statement, both deliberate:
+
+* the 135 copyin sites whose destination is not a stack local were not followed (they copy into a
+  `kmalloc`ed object, where a field read is a fixed-offset load from a heap base rather than an `rbp`
+  displacement — the taint model would need to track the allocation instead);
+* depth 2 was not swept for this pattern. The 13.60 `PtrChase` scout that was meant to do it died on an
+  upstream model error, and the mechanical scan above replaced it at depth 1.
+
+Correcting the earlier reading of `results/phase36_realargs/1473a_evfilt_aio_lifetime_20261109_181742.txt`:
+that capture's `rv=1` values on `EVFILT_AIO` are `EV_ERROR` echoes, not delivered events. A change-only
+`kevent` on a live AIO identifier returns `-1`/EPERM (`1473b`), so the filter does not exist here and the
+"stale knote" reading is withdrawn.
+
+## Update 2026-11-09 — the copyout LENGTH axis, and the socket-name clamps
+
+The sweeps above all asked "can the caller choose the *address*". They never asked "can the caller choose
+the *length*", which is a different bug: `copyout(kernel_src, user_dst, len)` validates only the
+destination, so a caller-chosen `len` over a fixed kernel buffer is an over-read — a stack or heap
+disclosure — with no address control at all.
+
+That question was opened by a corrected reading of the two helpers. The project had the argument order
+backwards:
+
+* **`0xffffffff8ac191d0` is copyout `(kernel_src = rdi, user_dst = rsi, len = rdx)`.** It validates and
+  masks `rsi` (`add rax, rsi+rdx`, `jb` overflow, `ja 0x800000000000`, `and rsi, 0x7fffffffffff` at
+  `0x8ac19227`), then `xchg rdi, rsi` and `rep movsq`. So the unvalidated register is `rdi`.
+* **`0xffffffff8ac19280` is copyin `(user_src = rdi, kernel_dst = rsi, len = rdx)`**, masking `rdi` at
+  `0x8ac192fd`.
+
+A register-provenance scan over every call site (`.local/copy_dst_scan.py`, 140-instruction backward walk,
+`lea` vs `mov` distinguished — conflating them produces 47 and 81 false hits) gives:
+
+| helper | sites | caller value reaches the unvalidated register | verdict |
+|---|---|---|---|
+| copyin, kernel destination `rsi` | 432 | 0 | no caller-chosen kernel write |
+| copyout, kernel source `rdi` | 539 | 3 | all three in the socket-name family, all safe (below) |
+
+The three survivors are `0xffffffff8aef1151` (accept), `0xffffffff8aef30d5` (getsockname) and
+`0xffffffff8aef33b5` (getpeername). In each one `rdi` is written by an inner helper that returns a kernel
+pointer, and the slot was only matched because a larger `copyin` range overlapped it — the source is not
+caller-derived.
+
+**But the same three sites did expose a caller-controlled *length*.** The pattern in all three handlers is
+
+```
+copyin(4 bytes from uap[2], &len)        ; the caller's *namelen
+helper(td, fd, &sa, &len)                ; fills sa, and clamps len
+copyout(sa, uap[1], len)                 ; len is now the clamped value
+copyout(&len, uap[2], 4)                 ; write the clamped length back
+```
+
+and the clamp is present in every one of them:
+
+* getsockname, helper `0xffffffff8aef2e60`: `mov edx,[r15]` / `movzx eax,byte [rcx]` (sa_len) /
+  `cmp edx,eax` / `cmovb eax,edx` / `mov [r15],eax` at `0x8aef2f9c`-`0x8aef2fb2` — `min(sa_len, caller_len)`.
+* accept, helper `0xffffffff8aef08a0`: `mov rcx,[rbp-0x98]` / `cmp dword ptr [rcx],eax` / `jbe` /
+  `mov dword ptr [rcx],eax` at `0x8aef0ef6`-`0x8aef0f01`.
+* getpeername shares getsockname's helper shape.
+
+So an oversized `namelen` is capped at the sockaddr's own length: **the socket-name family is not an
+over-read**. The lesson is that the clamp lives one call down, inside the helper, not between the `copyin`
+and the `copyout` in the handler — a scan that only reads the handler body would report these as unclamped
+and be wrong.
+
+`probes/phase36_realargs/1520a_sockname_namelen_overflow.lua` was written to measure this on 14.10 and
+then deleted unsent once the clamps were found statically; no console run was spent on it.
+
+Still open: the same length question for every other stack-source copyout. That sweep is running; the
+candidate shape is a frame local as `rdi` with an `rdx` that traces to a `copyin` or to `[uap+N]` and no
+compare in between.
+
+## Update 2026-11-10 - the copyout LENGTH axis, swept separately from the pointer axis
+
+The earlier section swept the SOURCE pointer at all 539 `copyout` sites and found
+no site whose source is caller-selected. That leaves a different question open:
+the source is a kernel stack buffer, and **the length** is the caller's. A kernel
+stack buffer copied out at a length the caller chose discloses stack residue -
+return addresses, saved registers, pointers into kernel data - which would be the
+project's first kernel read.
+
+Re-swept from `.local/ktext_ins.pkl`. Filter: the instruction that last sets
+`rdi` before the call must be `lea rdi,[rbp-N]` (a real stack buffer address,
+**not** `mov rdi,[rbp-N]`, which loads a pointer *stored* on the stack - that
+distinction is the same `lea`-vs-`mov` bug that produced 47 false hits in the
+first pass), and the instruction that last sets `rdx` must not be a constant
+under 0x10000. Result: **20 sites**. Of those, 8 also have a `copyin` within 200
+instructions, i.e. the length plausibly originates in user memory.
+
+Every one is clamped, and the idiom is consistent - `mov reg,SIZE; cmp
+caller_len,SIZE; cmovb reg,caller_len`, i.e. `min(caller_len, sizeof(buffer))`:
+
+| site | stack buffer | clamp |
+|---|---|---|
+| `0xffffffff8b228ddf`-`0x8b228de8` | `[rbp-0xa8]` (0xa8 B) | `mov r14d,0x80` + `cmovb r14d,edx` |
+| `0xffffffff8b228f47`-`0x8b228f4d` | `[rbp-0x60]` (0x60 B) | `mov r14d,0x40` + `cmovb r14d,edx` |
+| `0xffffffff8b1659f5` | `[rbp-0x5b0]` (0x148 B) | `cmp r12,r14; cmovb r14,r12` then `shl r14d,2` - bounded by the entries actually filled |
+| `0xffffffff8b66195a` | `[rbp-0xf0]` (0x40 B) | `and r12d,0x7fffffff; mov ebx,0x28; cmovb rbx,r12` (601 body, unreachable anyway) |
+| `0xffffffff8ad81d63`-`0x8ad81d7e` | `[rbp-0x430]` | formatter `0x8ae04eb0(buf, 0x3ff)` returns its length, `inc eax`, `movsxd r14,eax` |
+
+Two points worth keeping:
+
+- **`movsxd r14,eax` after a formatter is not a bug.** A negative return would
+  sign-extend to a huge length, but `copyout` bounds `dst+len` against
+  `0x800000000000` and fails, so the outcome is EFAULT rather than a leak.
+- **`0x8b1659f5` is the only site where the length tracks a counter rather than
+  a constant.** It is safe in the copyout direction because the copyout is
+  limited to the entries the loop filled; whether the loop itself can index past
+  `0x148` bytes is a separate question and is not a copyout issue.
+
+Conclusion: on the 13.60 text, **no reachable copyout exposes kernel stack
+residue**. Combined with the pointer sweep (no caller-selected source) and the
+copyin sweep (no caller-chosen destination), the three axes of the copy-helper
+surface are each empty.
+
+## Update 2026-11-10 - the one status-array candidate is bounded
+
+`0xffffffff8b1659c0` writes `0x1000000N` status dwords through
+`mov dword ptr [rbp+r12*4-0x5b0], 0x100000NN` into what looks like an unbounded
+loop, and `0x8b165a26` then copies `min(r12,r14)*4` bytes of that array to a user
+pointer. It read as a stack overflow candidate because the array is only
+`0x148` bytes. It is not one:
+
+- Function start `0xffffffff8b163d80`: `push rbp; mov rbp,rsp; push r15/r14/r13/
+  r12/rbx; sub rsp,0x638`. Canary installed at `0x8b163da1`-`0x8b163da5`
+  (`mov [rbp-0x30],rax`), so the array at `[rbp-0x5b0]` spans exactly
+  `0x148` bytes and the locals between it and the canary are untouched.
+- The block is **unrolled, not looped**: `0x8b1658c5 mov r12d,1`, then eight
+  guarded `inc r12` (`0x8b1658e6`, `0x8b16590c`, `0x8b16592c`, `0x8b16594c`,
+  `0x8b16596c`, `0x8b16598c`, `0x8b1659ac`, `0x8b1659cc`), each behind
+  `test eax,eax; jne` after `call 0xffffffff8b65fc00(obj,n)`. Highest store
+  index is 8 of 82.
+- The copyout length is `min(r12,r14)` with `r12 <= 9` unconditionally
+  (`0x8b1659eb cmp r12,r14` / `0x8b1659f5 cmovb r14,r12`), so it can never
+  exceed 36 bytes whatever `r14` holds.
+- The `jmp 0xffffffff8b165850` loop that does iterate (`cmp r12,r9`,
+  `mov [r13+r9*4],r10d`) writes a different array based at `r13`, not the stack.
+
+Verdict: bounded, 89% of the array unused.
+
+## Update 2026-11-10 - the signed-compare length bug cannot become a copy
+
+`LenAudit` swept all 971 `call` sites (539 copyout, 432 copyin) for two classes
+the earlier pointer/destination/length axes did not cover: a **signed** compare on
+the length (48 sites have one; 132 have only an unsigned one) and a **multiplied**
+length (36 sites). 709 of the 971 lengths are compile-time constants.
+
+One site has a genuinely broken test - `0xffffffff8aef265c`, in the socket layer
+near `0xffffffff8aef22a0`:
+
+```asm
+0x8aef2617  mov    r13d, dword ptr [rax+0x28]   ; budget, zero-extended
+0x8aef262f  movsxd r12, dword ptr [r15+0x18]    ; length, SIGN-extended from 32 bits
+0x8aef2633  cmp    r13, r12
+0x8aef2636  jl     0xffffffff8aef2683           ; signed: a negative r12 never takes it
+0x8aef2659  mov    rdx, r12
+0x8aef265c  call   copyout
+```
+
+`[r15+0x18]` is stored as a qword at `0x8aef24ac` (`r14 - [rbp-0x58]`, the bytes
+moved) and read back as a **32-bit sign-extended** value, so a single transfer of
+2 GiB or more would make `r12` negative and skip the budget test entirely.
+
+**It still cannot leak.** `copyout` itself validates first thing:
+
+```asm
+0x8ac191f0  mov  rax, rsi          ; dst
+0x8ac191f3  add  rax, rdx          ; dst + len
+0x8ac191f6  jb   0x8ac19260        ; carry -> clac + EFAULT
+0x8ac191f8  movabs rcx, 0x800000000000
+0x8ac19205  ja   0x8ac19260        ; above the user half -> EFAULT
+```
+
+A sign-extended negative length always carries, so it fails before a byte moves.
+The only shape that would survive is a large *positive* length (e.g. `0x7fffffff`),
+which needs the same 2 GiB single transfer the budget test exists to prevent.
+
+Verdict: a real correctness wart on the socket path, not a copy primitive. The
+signed-compare and multiplied-length classes both close empty.
+
+### Correction: syscall 573 has a native body, so "nosys" was the wrong table
+
+`StatusArray` traced the 0x80-byte stack array to its entry point and found the
+project's own negative was built on the wrong row:
+
+- `docs/sysent-names-13.60.csv:575` -> `573,mdbg_call,0x266360`; the thunk at
+  `0xffffffff8ac26360` is `jmp 0xffffffff8b65c830`, and that body copyins three
+  user structs (`0x40` from `uap+8`, `0x20` from `uap+0x10`, `0x20` from `uap+0`)
+  and dispatches into `0xffffffff8b163d80` at `0x8b65c934` with selector 1.
+- `docs/sysent-compat-names-13.60.csv:575` gives `0x265760`, which is the shared
+  `nosys` trampoline. `results/kernel_handlers/analysis/sys_573.md` was generated
+  from that compat slot, so its "unimplemented / ENOSYS" verdict describes the
+  wrong table.
+
+`337a` measured 573 killing the process (and once powering the console off), and
+under the project's own rule a kill is a result about the call, never proof the
+slot is absent. The two facts are consistent: the native body exists and faults on
+the shapes 337a tried. **The recorded dead-end bullet "573 mdbg_call is the nosys
+trampoline" is withdrawn as a claim about the handler; what survives is "573 kills
+on the shapes tried so far, including a console power-off."**
+
+No probe was written for it. The body's dispatch table (`0x8b0f0600`, 49 cases) is
+undumped in the same way 601's tables are, and 337a's power-off makes it a poor
+first target while cheaper static lines remain.
+
+### The signed-length site is reachable and still an EFAULT
+
+`LenAudit` closed the last question on `0xffffffff8aef265c` - the site is on the
+**`recvmsg`** path (sysent entry 27, stub `0xffffffff8ac25840 jmp 0xffffffff8aef29e0`),
+and the accumulator it sign-extends is genuinely caller-shaped:
+
+```asm
+0x8aef237f  (zero)  [rbp-0x58]
+0x8aef23a0  add     rdx, qword ptr [rax]     ; over [rsi+0x18] iovecs, step 0x10
+0x8aef23a7  js      fail                     ; the only guard
+```
+
+The iovec array lives in the 0x30-byte descriptor the handler copies in at
+`0xffffffff8aef2a2b`, so the total can exceed 2 GiB and bit 31 of the delta at
+`0x8aef24ac` can be set. The budget word `[rax+0x28]` read at `0x8aef2617` is
+caller bytes too, and the `jl` at `0x8aef2636` is signed, so a negative length
+skips it even after the budget has been reset to 0 at `0x8aef261b`.
+
+It still cannot read. Nothing between `0x8aef2636` and the call touches `rdx`, but
+`copyout` validates before moving a byte:
+
+```asm
+0x8ac191f3  add rax, rdx          ; dst + len
+0x8ac191f6  jb  0x8ac19260        ; carry -> clac, then
+0x8ac19205  ja  0x8ac19260        ; above 0x800000000000 -> clac
+0x8ac19277  mov rax, 0xe          ; EFAULT
+```
+
+`and rsi,0x7fffffffffff` and the `rep movsq` are never reached. `copyin` carries
+the identical test at `0x8ac1928a`.
+
+**Consequence for the whole class**: only a positive, zero-extended length
+(<= 0x7fffffff) can over-copy, and every such length has to pass the same
+`dst+len` test - so a top-bit-set length is always an EFAULT and the signed-compare
+family contributes no primitive. Verdict: reachable EFAULT.
+
+### The string axis closes too: all 74 copyinstr sites bounded
+
+`StrAudit` swept the last helper (`0xffffffff8ac19900`, `copyinstr`) and first
+pinned its semantics, which decide every verdict:
+
+```asm
+0x8ac19930  xchg   rdi, rsi                  ; rdi = kernel dst, rsi = user src
+0x8ac19987  inc    rdx; cld
+0x8ac1998b  dec    rdx; je done              ; budget charged BEFORE each byte
+0x8ac19993  lodsb  al, [rsi]
+0x8ac19994  stosb  [rdi], al
+0x8ac19995  or     al, al; jne loop          ; NUL is charged too
+done: 0x8ac1999c dec rdx; xor eax,eax        ; success
+      0x8ac199a3  cmp rsi, 0x800000000000; jae -> EFAULT(14) else ENAMETOOLONG(0x3f)
+```
+
+So the maximum written offset is `len-1`, the terminator counts against the
+budget, `len=0` writes nothing, and there is no `dst+len` off-by-one.
+
+**All 74 sites are bounded.** The failure mode the audit was looking for - a
+constant `MAXPATHLEN 0x400` written into a smaller stack slot or struct field -
+does not exist: every `0x400` bound lands in an exactly-`0x400` allocation, a
+`0x400` UMA zone item, a `>=0x408` stack slot, or a `0x44000` kmem buffer. The
+`0x20`-style bounds land in `0x50`/`0x130` slots or `0x20`/`0x10` mallocs. Two
+sites are the only shapes worth naming: `0x8ad81d49` appends with a budget that
+already shrank (`mov edx,0x400; sub edx,eax`), and `0x8ae3d33a` allocates and
+copies with the same `cmovb`-selected length.
+
+The single site with an unproven capacity - `0x8aeefc6e`, `copyinstr(user, obj+0x4e0, 0x20)`
+- is a field on an object the same function already writes a dword at `+0x440`
+of, so the struct is at least `0x444` and a `0x4e0` field is plausible by design.
+No evidence of a bug; the capacity is unproven rather than violated.
+
+**Result: the copy and string helper surface is empty on every axis** - source
+pointer (539 copyout), destination (432 copyin), length (539), signed compare
+(48), multiplied length (36), string bound (74).
+

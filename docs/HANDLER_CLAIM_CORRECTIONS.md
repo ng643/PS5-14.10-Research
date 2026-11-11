@@ -752,6 +752,37 @@ The record cursor then advances by the raw uap[8] (ADD R15,[RBP-0x110]), which o
 skips regions of the *caller's* buffer only. No kernel write is influenced by the unclamped
 value. Closed.
 
+**Correction, 2026-11-10: uap[8] is a record STRIDE, not an out size.**  The listing makes the
+three roles disjoint, and only the first is clamped:
+
+    abba3f  MOV RBX,[RBX+0x8]          ; map entry list
+    abba46  CMP R12,0x48               ; R12 = uap[8]
+    abba65  CMOVC RAX,R12              ; [rbp-0x108] = min(uap[8], 0x48) -> copy width
+    abba53  MOV [RBP-0x110],R12        ; [rbp-0x110] = uap[8] raw        -> stride
+    abbacb  CMP R13,[RBP-0xf0]         ; [rbp-0xf0] = uap[0x10] max records
+    abbaff  CALL 0x002591d0            ; copyout(&rec, cursor, min(uap[8],0x48))
+    abbb08  ADD R15,[RBP-0x110]        ; cursor += uap[8] raw
+
+So one call touches `min(entries, uap[0x10])` records, each copied at `cursor + i*uap[8]` with a
+width of `min(uap[8], 0x48)`, and **nothing relates that span to any buffer length** -- there is
+no length argument at all.  Consequences the earlier note missed:
+
+* a stride below `0x48` makes the records overlap, so a caller choosing stride 8 gets one
+  eight-byte record field per slot, and stride `0x1000` scatters 72-byte records a page apart;
+* the count is bounded only by the number of map entries and `uap[0x10]`, so a caller that
+  declares more records than its buffer holds takes a linear overrun into whatever follows.
+
+Measured: `results/phase36_realargs/1563a_sys674_record_bound_20261110_194414.txt` (grade M) --
+316 records x 72 bytes = `0x58E0` written at a caller-chosen base; limits 8/1/0 truncate to
+`0x240`/`0x48`/nothing; a limit of 4000 changes nothing because the map caps it.  The overrun is
+real enough to kill the loader: `results/phase36_realargs/1564a_sys548_map_fixed_boundary_20261110_194737.txt`
+(grade V) died at `[0] pid=312` because its record buffer was `memory.alloc(0x4000)` for a
+400-record limit.  The conclusion above still holds -- `copyout` cannot reach kernel memory (the
+`0x800000000000` check in `0x8ac191d0`) and cannot write a page without the write bit
+(`1565a`: pointing the buffer at eboot's prot-5 `executable` segment returns `rv=-1` with 0 of 16
+dwords changed) -- so this is a caller-side overrun, not a kernel write primitive.  A follow-up
+probe should still print `errno` in that last case, which it did not.
+
 ### 10.8 Closed: the shared descriptor-blob consumer (649 / 656 / 659 / 660 / 672)
 
 This is the correct sibling of F1 and the contrast is worth recording. Same sub_34c8c0

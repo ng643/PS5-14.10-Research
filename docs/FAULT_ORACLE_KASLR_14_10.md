@@ -27,18 +27,23 @@ main thread). The low nibble is what matters.
 | Kernel image | `0xFFFFFFFFD4000000` – `0xFFFFFFFFDA5FFFFF` | 102 MB |
 | KASLR slide | `+0x54000000` from canonical `0xFFFFFFFF80000000` | — |
 
-Edge resolution at 4 KB (probe 1199c) confirmed:
+Edge resolution (probe 1199c) confirmed — **page counts corrected 2026-11-10**:
 - Leading edge is exactly at `0xFFFFFFFFD4000000` (2 MB aligned)
-- All 512 pages in the last 2 MB step are mapped
+- All 512 *samples* in the last 2 MB step are mapped. The kernel page is **16 KiB** (`1544a`: one
+  `0x40000` mmap is one 547 record and sixteen addresses at `0x4000` stride each read a distinct
+  sentinel), so 2 MB / `0x4000` = **128 pages**, and the 512 probes are four samples per page. The
+  oracle's true edge resolution is therefore **16 KiB, not 4 KB** — a present/absent fault is uniform
+  across a 16 KiB page, so the first 4 KiB sample of the first absent page still names a true page
+  boundary and every conclusion below survives.
 - First page past image (`DA600000`) is unmapped
-- 8 pages below image start are all unmapped
+- 8 KiB below image start are all unmapped — that is **2 pages** of 16 KiB, not 8
 
 ## Performance
 
 - 512 probes per connection, 33 seconds, process survives
 - 60 ms sleep between child spawns (enough for handler + thr_exit)
 - 1024 total probes (lower + upper half) to cover entire kernel VA range
-- 528 probes for edge resolution at 4 KB
+- 528 probes for edge resolution (4 KiB stride, 16 KiB actual resolution)
 
 ## What it is and is not
 
