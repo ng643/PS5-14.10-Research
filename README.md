@@ -2,7 +2,29 @@
 
 Open community kernel exploit research on PlayStation 5 firmware **14.10**. This project attacks the PS5 security stack from two directions: a **Lua 5.1 loader** (TCP 9026, via game save exploit) for direct kernel/syscall research, and a **WebKit browser engine** targeting CVEs absent from the PS5's Safari 17.0 fork. 3326 probe scripts (2931 Lua, 66 JS, 329 HTML), 3472 result captures, 264 technical documents, 235+ merged PRs, 180+ documented dead ends, 58 research phases.
 
-> **Goal:** Userland code execution → kernel R/W → hypervisor bypass. Kernel read/write on 14.10 is **not demonstrated**. The Lua loader kernel attack surface is **exhausted** — zero kernel pointers across ~400 syscalls, ~32M ioctl calls, and every known info-leak technique. **WebKit FontFaceSet UAF (CVE-2026-43715 variant) is the only live kernel path**: heap pointer leak confirmed on 14.10, three upstream fixes absent from WebKit 605.1.15.
+> **Goal:** Userland code execution → kernel R/W → hypervisor bypass. Kernel read/write on 14.10 is **not demonstrated yet**. The Lua loader kernel attack surface is **exhausted** — zero kernel pointers across ~400 syscalls, ~32M ioctl calls, and every known info-leak technique. **WebKit FontFace UAF is the active exploit vector**: arbitrary WebProcess read primitive, KASLR defeat, WebProcess base address, ROP gadgets, and **RIP control confirmed on device** (instruction pointer redirect via forged vtable). ROP chain toward kernel R/W is in progress.
+
+---
+
+## Community
+
+<a href="https://discord.gg/xdUZ7RpgC4">
+<img src="https://img.shields.io/badge/JOIN-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Discord" height="60"/>
+</a>
+
+Join the Discord to follow progress, offer testing help, or discuss findings. **We need testers with PS5 consoles on firmware 14.00-14.10** to run data-collection probes (read-only, does not modify your console). Instructions are in the `#testing` channel.
+
+---
+
+## Help Wanted: 14.10 Testers
+
+We have **RIP control** (instruction pointer redirect) confirmed on PS5 14.10 via WebKit FontFace UAF. The full exploit chain needs firmware-specific module offsets that can only be gathered from consoles running 14.00-14.10. 
+
+**What testers do:** Change your DNS setting, open the User Guide browser, and run a data-collection probe. It reads memory addresses from the browser process and reports them. Takes 30-60 seconds. Your console is NOT modified in any way.
+
+**What we collect:** WebProcess module layout (base addresses, vtable pointers, RVAs). This data calibrates the ROP chain offsets for your firmware version.
+
+See `probes/phase13_webkit/data-gather/` for the probe tools, or join the Discord for step-by-step instructions.
 
 ---
 
@@ -17,7 +39,7 @@ This work is licensed under [CC BY-NC 4.0](LICENSE). You are free to share and a
 <a href="https://www.paypal.me/SalwanStudios">
 <img src="https://img.shields.io/badge/DONATE-PayPal-blue?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate via PayPal" height="60"/>
 </a>
-<a href="https://ko-fi.com/ng643">
+<a href="https://ko-fi.com/ziggymar">
 <img src="https://img.shields.io/badge/BUY%20A%20COFFEE-Ko--fi-ff5f5f?style=for-the-badge&logo=kofi&logoColor=white" alt="Support on Ko-fi" height="60"/>
 </a>
 
@@ -30,7 +52,7 @@ This work is licensed under [CC BY-NC 4.0](LICENSE). You are free to share and a
 These people believed in this research and put their money where their mouth is. It means the world <3
 
 ```
-Ivan Milinski  ·  Felix Dietz  ·  Brian Alejandro Camacho  ·  Jonathan Moreau  ·  Frank Munsche  ·  Mohammed Kazi  ·  Ismael Jesus  ·  Cassidy Poynter  ·  Mohammad Islam  ·  Flix Rely  ·  Paul E Fox  ·  K Lam  ·  Sean Verkempinck  ·  Jacob Maurer
+Ivan Milinski  ·  Felix Dietz  ·  Brian Alejandro Camacho  ·  Jonathan Moreau  ·  Frank Munsche  ·  Mohammed Kazi  ·  Ismael Jesus  ·  Cassidy Poynter  ·  Mohammad Islam  ·  Flix Rely  ·  Paul E Fox  ·  K Lam  ·  Sean Verkempinck  ·  Jacob Maurer  ·  Bastian Seelbinder  ·  Jose Lazaro Da Cruz Da Silva  ·  James Baldino  ·  Josue Acosta Rocha  ·  Arthur Bernrdo do Nascimento  ·  RamenWing  ·  Christian Knaub  ·  SARL Fabien Giordano  ·  Erez Naar  ·  Muhd Noor Aidil Safiee  ·  Vladislav Petrov  ·  Adrian Nowicki  ·  Erik Figueroa  ·  Sander Stolk
 ```
 
 ---
@@ -58,7 +80,7 @@ The PS5 security stack has multiple layers. This project researches all of them:
 
 ![PS5 Security Architecture](docs/images/architecture.svg)
 
-### Entry Vector 1: Lua 5.1 Loader (Primary)
+### Entry Vector 1: Lua 5.1 Loader (Research Foothold / Syscall Lane)
 
 The game **Hamidashi Creative** (Artemis/Lua engine) loads a modified save file that starts a TCP listener on port 9026. We send Lua probe scripts over the network. This gives us:
 

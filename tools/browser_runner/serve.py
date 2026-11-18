@@ -37,8 +37,41 @@ ROOT = pathlib.Path(__file__).resolve().parent
 PROJECT = ROOT.parent.parent
 
 STATIC = {
-    '/': ROOT / 'redirect.html',
+    '/': ROOT / 'launcher.html',
+    '/p809': PROJECT / 'probes' / 'phase13_webkit' / 'p809-elf-got-reader.html',
+    '/p809v24b.html': PROJECT / 'probes' / 'phase13_webkit' / 'p809v24b.html',
+    '/p809v24b': PROJECT / 'probes' / 'phase13_webkit' / 'p809v24b.html',
+    '/p809v25d.html': PROJECT / 'probes' / 'phase13_webkit' / 'p809v25d.html',
+    '/p809v25d': PROJECT / 'probes' / 'phase13_webkit' / 'p809v25d.html',
+    '/p809v25e.html': PROJECT / 'probes' / 'phase13_webkit' / 'p809v25e.html',
+    '/p809v25e': PROJECT / 'probes' / 'phase13_webkit' / 'p809v25e.html',
+    '/p809v25e37.html': PROJECT / 'probes' / 'phase13_webkit' / 'p809v25e37.html',
+    '/p809v25e37': PROJECT / 'probes' / 'phase13_webkit' / 'p809v25e37.html',
+    '/p811-addrof-read.html': PROJECT / 'probes' / 'phase13_webkit' / 'p811-addrof-read.html',
+    '/p811-addrof-read': PROJECT / 'probes' / 'phase13_webkit' / 'p811-addrof-read.html',
+    '/p811': PROJECT / 'probes' / 'phase13_webkit' / 'p811-addrof-read.html',
+    '/p812-heap-scan.html': PROJECT / 'probes' / 'phase13_webkit' / 'p812-heap-scan.html',
+    '/p812-heap-scan': PROJECT / 'probes' / 'phase13_webkit' / 'p812-heap-scan.html',
+    '/p812': PROJECT / 'probes' / 'phase13_webkit' / 'p812-heap-scan.html',
+    '/p813-arw-read.html': PROJECT / 'probes' / 'phase13_webkit' / 'p813-arw-read.html',
+    '/p813-arw-read': PROJECT / 'probes' / 'phase13_webkit' / 'p813-arw-read.html',
+    '/p813v2-feng-shui.html': PROJECT / 'probes' / 'phase13_webkit' / 'p813v2-feng-shui.html',
+    '/p813v2-feng-shui': PROJECT / 'probes' / 'phase13_webkit' / 'p813v2-feng-shui.html',
+    '/p813': PROJECT / 'probes' / 'phase13_webkit' / 'p813v2-feng-shui.html',
+    '/p814-ur-fengshui.html': PROJECT / 'probes' / 'phase13_webkit' / 'p814-ur-fengshui.html',
+    '/p814-ur-fengshui': PROJECT / 'probes' / 'phase13_webkit' / 'p814-ur-fengshui.html',
+    '/p814': PROJECT / 'probes' / 'phase13_webkit' / 'p814-ur-fengshui.html',
+    '/p815-wide-rs.html': PROJECT / 'probes' / 'phase13_webkit' / 'p815-wide-rs.html',
+    '/p815-wide-rs': PROJECT / 'probes' / 'phase13_webkit' / 'p815-wide-rs.html',
+    '/p815': PROJECT / 'probes' / 'phase13_webkit' / 'p815-wide-rs.html',
+    '/p816-diag.html': PROJECT / 'probes' / 'phase13_webkit' / 'p816-diag.html',
+    '/p816-diag': PROJECT / 'probes' / 'phase13_webkit' / 'p816-diag.html',
+    '/p816': PROJECT / 'probes' / 'phase13_webkit' / 'p816-diag.html',
+    '/p810-gadget-scan.html': PROJECT / 'probes' / 'phase13_webkit' / 'p810-gadget-scan.html',
+    '/p810-gadget-scan': PROJECT / 'probes' / 'phase13_webkit' / 'p810-gadget-scan.html',
+    '/p810': PROJECT / 'probes' / 'phase13_webkit' / 'p810-gadget-scan.html',
     '/p804': PROJECT / 'probes' / 'phase13_webkit' / 'p804-vtable-verify.html',
+    '/p808': PROJECT / 'probes' / 'phase13_webkit' / 'p808-gadget-scan.html',
     '/p807': PROJECT / 'probes' / 'phase13_webkit' / 'p807-base-discovery.html',
     '/p691': PROJECT / 'probes' / 'phase13_webkit' / 'p691-walk-forge-fixed.html',
     '/p690': PROJECT / 'probes' / 'phase13_webkit' / 'p690-walk-forge-oracle.html',
@@ -107,6 +140,7 @@ STATIC = {
     '/launcher.html': ROOT / 'launcher.html',
     '/p550.html': ROOT / 'p550.html',
     '/p550.js': PROJECT / 'probes' / 'phase13_webkit' / 'p550-canvas-uaf-transform-leak.js',
+    '/p553.html': ROOT / 'p553.html',
     '/p553.js': PROJECT / 'probes' / 'phase13_webkit' / 'p553-canvas-uaf-write-confirm.js',
     '/fuzz.html': ROOT / 'fuzz.html',
 }
@@ -273,6 +307,7 @@ class CaptureHTTPServer(http.server.HTTPServer):
         self.first_error = None
         self.secondary_error = None
         self.response_error = None
+        self.allow_reuse_address = True
         super().__init__(address, handler)
 
     def handle_error(self, request, client_address):
@@ -281,16 +316,88 @@ class CaptureHTTPServer(http.server.HTTPServer):
         _safe_print('Request failed; capture will remain unclosed.', file=sys.stderr)
 
 
+class _HeaderDeadlineReader:
+    """Bound header readline calls while retaining the original buffered stream.
+
+    peek() lets socket-backed readers consume available bytes in chunks without
+    waiting for a whole header line. BytesIO fixtures use a one-byte fallback.
+    No bytes beyond the requested line are consumed, including buffered bodies.
+    """
+    def __init__(self, source, connection, seconds):
+        self.source = source
+        self.connection = connection
+        self.previous_timeout = connection.gettimeout()
+        self.deadline = time.monotonic() + seconds
+        self.active = True
+
+    def finish(self):
+        self.active = False
+        self.connection.settimeout(self.previous_timeout)
+
+    def _check(self):
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError('overall request header deadline')
+        idle = self.previous_timeout
+        self.connection.settimeout(remaining if idle is None else min(idle, remaining))
+
+    def readline(self, limit=-1):
+        if not self.active:
+            return self.source.readline(limit)
+        chunks = bytearray()
+        while limit < 0 or len(chunks) < limit:
+            self._check()
+            if hasattr(self.source, 'peek'):
+                available = self.source.peek(1)
+                self._check()
+                if not available:
+                    break
+                newline = available.find(b'\n')
+                size = newline + 1 if newline >= 0 else len(available)
+                if limit >= 0:
+                    size = min(size, limit - len(chunks))
+            else:
+                size = 1
+            chunk = self.source.read(size)
+            self._check()
+            if not chunk:
+                break
+            chunks.extend(chunk)
+            if chunk.endswith(b'\n'):
+                break
+        return bytes(chunks)
+
+    def __getattr__(self, name):
+        return getattr(self.source, name)
+
+
 class ProbeHandler(http.server.BaseHTTPRequestHandler):
     server_version = 'PS5Probe/1.0'
-    timeout = 5.0  # socket/header idle timeout; not an overall header deadline
+    timeout = 5.0  # socket/header idle timeout
+    header_deadline = 10.0  # request line and all headers share one budget
     body_read_timeout = 5.0
     body_deadline = 10.0
     log_file = None  # retained for compatibility with standalone display consumers
     log_lock = threading.Lock()
 
+    def handle_one_request(self):
+        original = self.rfile
+        reader = _HeaderDeadlineReader(original, self.connection, self.header_deadline)
+        self.rfile = reader
+        try:
+            super().handle_one_request()
+        finally:
+            self.rfile = original
+            try:
+                reader.finish()
+            except OSError:
+                pass  # a timed-out or disconnected client must not poison capture
+
     def parse_request(self):
-        parsed = super().parse_request()
+        try:
+            parsed = super().parse_request()
+        finally:
+            self.rfile.finish()  # body reads use their separate deadline
         if parsed:
             if self.request_version == 'HTTP/0.9':
                 self.request_version = 'HTTP/1.0'  # send an explicit error response
