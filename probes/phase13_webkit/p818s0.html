@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>p818 getter ladder</title>
+<style>body{font:13px monospace;white-space:pre} #verdict{padding:6px;margin:4px 0;border:1px solid #999}</style>
+</head><body>
+<div id="verdict">p818</div><div id="s">-</div><pre id="out"></pre>
+<script>
+'use strict';
+/* p818 — staged bisect of p672's `.then` getter, one page load per step.
+   p672 (probes/phase13_webkit/p672-iterateclients-callback-dispatch.html) dies
+   inside document.fonts.load() after the getter returns, and no beacon exists
+   between its line 78 and the promise settlement, so its death point is only
+   known by comparison with the v9 page (docs/WEBKIT_FINDINGS.md:546-549).
+   This page adds exactly one synchronous beacon at the getter exit and nothing
+   else: no DOM write inside the getter (that would hand FontFaceSet::load() a
+   dirty tree, which is where the death happens), no forge, no phase().
+
+   ?stop=N  how far the getter runs before returning:
+     0  return immediately (no free at all)
+     1  fs.remove()
+     2  + document.fonts.delete(this)
+     3  + document.body.offsetHeight
+     4  + K x ArrayBuffer(192) spray          <- full p672 shape
+   ?ctl=1   skip the free; layout and spray still run, matching p672:69-74
+            (p672 gates only fs.remove() and fonts.delete(), not the rest)
+   ?k=N     spray count, clamped 0..4096
+   Staged copies p818s0..s4.html fix ?stop; p818s4ctl.html fixes ?stop=4&ctl=1.
+   ?dl=MS   delay before start() (default 50)
+   Beacon at the getter exit is P818-EXIT-stop<N>; its arrival is the last
+   executed step, its absence means the death is before the exit beacon.
+   Prior art: prior art: p672 (setStyle-driven iterateClients, same trigger),
+   p816 (FontFace API path alone is healthy), docs/WEBKIT_FINDINGS.md:546-549
+   (death at "GETTER returning"), docs/ALL_PROBES.md:149852 (4 deaths of 5 at
+   GETTER returning), p812/p813 (delete/check/load/add never reach the table).
+*/
+var UID=(function(){ var a='ABCDEFGHJKLMNPQRSTUVWXYZ', s=''; for(var i=0;i<6;i++) s+=a.charAt(Math.floor(Math.random()*a.length)); return s; })();
+var Q=document.getElementById('out');
+function qint(n,d){ var m=new RegExp('[?&]'+n+'=([0-9]*)').exec(location.search); return m?parseInt(m[1],10):d; }
+function b(m){ try{ Q.textContent+='\n'+m; }catch(e){}
+  try{ var u=location.protocol+'//'+location.host+'/beacon/P818-'+encodeURIComponent(m)+'?t='+Date.now()+'&u='+UID; if(navigator.sendBeacon&&navigator.sendBeacon(u)) return; }catch(e){}
+  try{ new Image().src=location.protocol+'//'+location.host+'/beacon/P818-'+encodeURIComponent(m)+'?t='+Date.now(); }catch(e){} }
+function bs(m){ try{ var x=new XMLHttpRequest(); x.open('GET',location.protocol+'//'+location.host+'/beacon/P818-'+encodeURIComponent(m)+'?t='+Date.now()+'&u='+UID,false); x.send(null); }
+                catch(e){ try{ navigator.sendBeacon(location.protocol+'//'+location.host+'/beacon/P818-'+encodeURIComponent(m)+'-XLOST?u='+UID); }catch(e2){} } }
+function verd(k,t){ var v=document.getElementById('verdict'); v.style.background=(k==='ok')?'#e3f5e6':'#fde2e1'; v.innerHTML=t; }
+function le(v,o){ var x=0n; for(var k=7;k>=0;k--) x=(x<<8n)|BigInt(v[o+k]); return x; }
+
+var STOP=qint('stop',0), CTL=(function(){ var m=/[?&]ctl=1/.test(location.search); return m?1:0; })(),
+    DL=qint('dl',50), SIZE=192, fired=false, faces=null;
+var K=qint('k',32); if(!(K>=0)) K=0; if(K>4096) K=4096;
+
+b('BOOT-u='+UID+',stop='+STOP+',ctl='+CTL+',k='+K+',dl='+DL+',rs='+document.readyState);
+
+function start(){
+  var vf; try{ vf=new FontFace('vf','local(Helvetica)',{unicodeRange:'U+0041'}); }catch(e){ b('NOVF'); return; }
+  try{ document.fonts.add(vf); }catch(e){}
+  try{ void vf.loaded; }catch(e){}
+  var fs=document.createElement('style');
+  fs.textContent='@font-face{font-family:v1;src:local(Arial);unicode-range:U+0042;}'
+               + '@font-face{font-family:v2;src:local(Arial);unicode-range:U+0043;}';
+  document.head.appendChild(fs);
+  Object.defineProperty(FontFace.prototype,'then',{configurable:true,get:function(){
+    if(fired) return undefined; fired=true;
+    if(!CTL){
+      if(STOP>=1){ try{ fs.remove(); }catch(e){} }
+      if(STOP>=2){ try{ document.fonts.delete(this); }catch(e){} }
+    }
+    {
+      if(STOP>=3){ try{ document.body.offsetHeight; }catch(e){} }
+      if(STOP>=4){
+        window.__sp=[];
+        for(var k=0;k<K;k++){ var w=new Uint8Array(new ArrayBuffer(SIZE)); w[0x82]=3;
+          w[0]=0; w[1]=0; w[2]=0; w[3]=0x80; var mj=0x1000+k; w[4]=mj&0xFF; w[5]=(mj>>8)&0xFF; w[6]=0; w[7]=0;
+          window.__sp.push(w); }
+      }
+    }
+    bs('EXIT-stop'+STOP+',nsp'+((window.__sp&&window.__sp.length)||0));
+    return undefined;
+  },set:function(){}});
+  b('WILLLOAD');
+  document.fonts.load('1em vf, v1, v2','ABC').then(function(f){ faces=f; b('RESOLVED-n'+f.length); readback(); afterResolve(); },
+                                                 function(e){ b('RJ-'+String(e&&e.name)); });
+  setTimeout(function(){ if(!faces) b('NOFACES'); },1500);
+}
+
+function readback(){
+  var sp=window.__sp||[], n=0, first=0n, nz=0;
+  for(var i=0;i<sp.length;i++){
+    try{ var a=le(sp[i],0x58); if(a!==0n) nz++; if(a>0x1000000000n){ n++; if(first===0n) first=a; } }catch(e){}
+  }
+  b('LEAK-n='+n+',nz='+nz+',first=0x'+first.toString(16)+',nsp='+sp.length);
+}
+
+function afterResolve(){
+  setTimeout(function(){ b('T1000'); },1000);
+  setTimeout(function(){
+    b('ALIVE-3000');
+    var n=0; try{ n=+(localStorage.getItem('p818n')||0); }catch(e){}
+    if(n<4){
+      try{ localStorage.setItem('p818n',String(n+1)); location.replace(location.href); return; }catch(e){}
+    }
+    try{ localStorage.removeItem('p818n'); }catch(e){}
+    verd('ok','p818 stop='+STOP+',ctl='+CTL+' survived to 3 s after 5 loads');
+  },3000);
+}
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(start,DL); });
+else setTimeout(start,DL);
+</script>
+</body></html>

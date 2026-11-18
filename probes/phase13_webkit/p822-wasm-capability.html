@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>p821 wasm</title></head>
+<body><div id="verdict">running</div>
+<script>
+'use strict';
+/* p821: is WebAssembly present and executing on this build?
+   Source says ENABLE_WEBASSEMBLY defaults to ${ENABLE_JIT_DEFAULT}, and the
+   PlayStation port only forces ENABLE_JIT/FTL/DFG off, so WASM may be compiled
+   in as an interpreter (no B3/BBQ). That would be a whole new lane: an
+   interpreter with its own bounds and type checks, on a build with no JIT to
+   blame. This page only measures availability and one arithmetic round-trip.
+
+   Bytes are hand-written modules; nothing here is version specific. */
+var UID=(function(){var s='',a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  for(var i=0;i<6;i++) s+=a[(Math.random()*a.length)|0]; return s;})();
+function b(m){ try{ var x=new XMLHttpRequest(); x.open('POST','/beacon/P821-'+m,false); x.send('u='+UID); }catch(e){} }
+function verd(k,t){ var v=document.getElementById('verdict'); v.style.background=(k==='ok')?'#e3f5e6':'#fde2e1'; v.innerHTML=t; }
+
+function hex(u){ var s=''; for(var i=0;i<u.length;i++) s+=('0'+u[i].toString(16)).slice(-2); return s; }
+function mod(bytes){ return new Uint8Array(bytes); }
+
+/* (func (result i32) i32.const 42) */
+function mod42(){ return mod([0,0x61,0x73,0x6d,1,0,0,0,
+  1,5,1,0x60,0,1,0x7f,
+  3,2,1,0,
+  7,5,1,1,0x66,0,0,
+  10,6,1,4,0,0x41,0x2a,0x0b]); }
+/* (func (param i64) (result i64) local.get 0) */
+function modId(){ return mod([0,0x61,0x73,0x6d,1,0,0,0,
+  1,6,1,0x60,1,0x7e,1,0x7e,
+  3,2,1,0,
+  7,5,1,1,0x66,0,0,
+  10,6,1,4,0,0x20,0,0x0b]); }
+
+function go(){
+  b('BOOT-u='+UID+',rs='+document.readyState);
+  b('TYPE='+(typeof WebAssembly));
+  if(typeof WebAssembly==='undefined'){ b('NOWASM'); verd('bad','no WebAssembly'); return; }
+
+  var out=[];
+  try{ out.push('have:'+['Module','Instance','Memory','Table','compile','instantiate'].filter(function(k){return typeof WebAssembly[k]!=='undefined';}).join(',')); }
+  catch(e){ out.push('have:THROW'); }
+  b('API-'+out.join('|'));
+
+  var t0=(new Date()).getTime(), m42=null, err42='';
+  try{ m42=new WebAssembly.Module(mod42()); }catch(e){ err42=String(e&&e.name)+':'+String(e&&e.message).slice(0,80); }
+  b('COMPILE42-ms='+((new Date()).getTime()-t0)+',ok='+(m42?1:0)+',err='+err42);
+  if(m42){
+    try{
+      var i42=new WebAssembly.Instance(m42,{});
+      var r=i42.exports.f();
+      b('CALL42-'+(r===42?'OK-42':'WRONG-'+r));
+    }catch(e){ b('CALL42-THROW-'+String(e&&e.name)); }
+  }
+
+  var mId=null, errId='';
+  try{ mId=new WebAssembly.Module(modId()); }catch(e){ errId=String(e&&e.name)+':'+String(e&&e.message).slice(0,80); }
+  b('COMPILEID-ok='+(mId?1:0)+',err='+errId);
+  if(mId){
+    try{
+      var iId=new WebAssembly.Instance(mId,{});
+      var big=0x123456789abcdefn;
+      var rr=iId.exports.f(big);
+      b('CALLID-'+(rr===big?'OK':('WRONG-'+String(rr))));
+    }catch(e){ b('CALLID-THROW-'+String(e&&e.name)); }
+  }
+
+  try{ var mm=new WebAssembly.Memory({initial:1}); var dv=new Uint8Array(mm.buffer);
+    dv[0]=0xAB; b('MEM-ok-'+(dv[0]===0xAB?'rw':'bad')+',bytes='+mm.buffer.byteLength); }
+  catch(e){ b('MEM-THROW-'+String(e&&e.name)); }
+
+  try{ var uc=new Function('return 1+1'); b('NEWFUNC-'+(uc()===2?'ok':'bad')); }
+  catch(e){ b('NEWFUNC-THROW-'+String(e&&e.name)); }
+  try{ b('EVAL-'+(eval('1+1')===2?'ok':'bad')); }catch(e){ b('EVAL-THROW'); }
+
+  b('DONE');
+  verd('ok','wasm='+(typeof WebAssembly)+' 42='+(m42?'compiled':'no')+' i64='+(mId?'compiled':'no'));
+}
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(go,20); });
+else setTimeout(go,20);
+</script>
+</body></html>

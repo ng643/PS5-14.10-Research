@@ -1,0 +1,9 @@
+p823 OffscreenCanvas availability and fresh-canvas readback
+
+2026-11-12T12:10:07.889+00:00 POST P823-BOOT-u=B43KZC,rs=complete  192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'u=B43KZC'
+2026-11-12T12:10:07.919+00:00 POST P823-HAS-offscreen=undefined,imagebitmap=function  192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'u=B43KZC'
+2026-11-12T12:10:07.954+00:00 POST P823-A-THROW-ReferenceError:Can't find variable: OffscreenCanvas  192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'u=B43KZC'
+2026-11-12T12:10:07.987+00:00 POST P823-C-THROW-ReferenceError  192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'u=B43KZC'
+2026-11-12T12:10:08.028+00:00 POST P823-B-worker-err-ReferenceError: Can't find variable: OffscreenCanvas  192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'u=B43KZC'
+2026-11-12T12:10:08.066+00:00 POST P823-DONE  192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'u=B43KZC'
+2026-11-12T12:10:12.023+00:00 POST P823-B-worker-timeout  192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'u=B43KZC'

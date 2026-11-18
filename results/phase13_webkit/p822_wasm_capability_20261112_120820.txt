@@ -1,0 +1,5 @@
+p822 WebAssembly capability (beacons carry the P821- prefix, the file was renumbered after it was written)
+
+2026-11-12T12:08:20.184+00:00 POST P821-BOOT-u=7VA4X2,rs=complete  192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'u=7VA4X2'
+2026-11-12T12:08:20.219+00:00 POST P821-TYPE=undefined  192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'u=7VA4X2'
+2026-11-12T12:08:20.248+00:00 POST P821-NOWASM  192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'u=7VA4X2'

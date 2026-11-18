@@ -548,3 +548,226 @@ No evidence of a bug; the capacity is unproven rather than violated.
 pointer (539 copyout), destination (432 copyin), length (539), signed compare
 (48), multiplied length (36), string bound (74).
 
+
+## Update 2026-11-11 — write-what-where out of copied user bytes, swept
+
+The destination and source axes above ask whether the *address of a copy buffer*
+is confused. The complementary question is whether a **value loaded out of the
+copied bytes** is later used as an address — the shape probe 622 cmd 0x400
+demonstrates concretely (`0x8ad55240` copies the buffer, then reads
+`[buf+0x10]`, `[buf]`, `[buf+8]` and `[buf+0x18]` as quantities, and
+`[buf+0x18]` becomes the address argument of a second `copyin`). A mechanical
+sweep for that shape across all 432 `copyin` sites found no unchecked instance.
+
+Method — `.local/wwh.py`, 13.60 image (`ktext_ins.pkl`, base
+`0xffffffff8a9c0000`). For each call to `copyin` (`0xffffffff8ac19280`): take the
+kernel destination from the last write to `rsi` (either a stack slot `rbp-X` or a
+callee-saved register), taint every register loaded from that buffer, propagate
+through `mov/lea/add/sub/or/and/xor/shl/shr/imul`, drop volatile registers at
+calls, and flag (a) a store whose base register is tainted and (b) a tainted
+`rdi` at a call — the argument position of `copyout`'s kernel source and of
+`memcpy`/`bzero` destinations.
+
+Results, in the order they matter:
+
+- **Store through a tainted base: 2 sites, both bounded**.
+  `0x8b4d58d2`/`0x8b4d58d7` (`inc byte ptr [rax+0x20]`, `mov [rax+0xc], cl`) sit
+  behind a four-way `cmp` against fixed global ids that selects `r15 = 0..3` and
+  an `lea rcx,[r15+r15*8]` index — a table of 9-dword entries, not an arbitrary
+  address. `0x8b657111` (`mov word ptr [rcx+0x7c], ax`) takes `rcx` from
+  `[r15+0x460]`, a kernel object, not from the buffer; the buffer qword in that
+  function (`mov rcx,[rbp-0x40]`) is bounds-checked first with
+  `cmp rcx,[rdx+0x70] / jae 0x8b657352`.
+- **Tainted `rdi` at a call: ~90 sites, four classes, none unchecked.** The
+  largest classes are the copy family itself (`0x8ac19280` copyin,
+  `0x8ac191d0` copyout, `0x8ac190b0`, `0x8ac19900` copyinstr — by construction
+  validated), the printf-style logger `0x8ac1d410` (17 sites, our value is a
+  vararg), and the copy loop's own cursor: at `0x8b3dd52a` the tainted `rdi` is
+  `[rbp-0x50]`, which the same loop advances with
+  `add qword ptr [rbp-0x50], rdx` at `0x8b3dd43e` and `0x8b3dd459`, so it is the
+  loop's running kernel buffer, not a caller field. The remaining singletons are
+  object setters (`0x8af9f720` reads `[rax+0xc]` from a pointer the caller
+  validated with `copyin` first) and the blockpool walk.
+- One structural caveat, and it is the reason this is a negative rather than a
+  proof: the model has no branch awareness, so a pointer that is bounds-checked
+  by a `cmp`/`ja` four instructions earlier looks exactly like an unchecked one.
+  Every hit above was resolved by reading it, not by the tool. The two-sided
+  result — a bounded tail and a validated head — is the same verdict the 13.60
+  handler family keeps returning: **the copies in this kernel validate what they
+  are handed, and the fields they read out of a copied struct are used as data,
+  not as addresses, except where the value is bounded first.**
+
+Probe 622 cmd 0x400's own contradiction is unchanged and still unmeasured: the
+worker bzeroes a 0x40-byte stack buffer before the copy, so every earlier test
+that passed a 1-byte or 0-byte copy only ever exercised an all-zero field
+pattern, and `docs/DEAD_ENDS.md` line 83's "independent of the copied bytes" was
+never actually tested with a non-zero `+0x10`.
+
+## Update 2026-11-11 (2) — 622 cmd 0x400 has two exits, and only one of them was ever reached
+
+The worker `0xffffffff8ad55240` is not a single tail: the EINVAL arm and the
+success arm leave by different doors, and every measured death is on the first
+one.
+
+```
+0x8ad55318  cmp qword [r15+0x10],0
+0x8ad5531d  je  0x8ad55364              +0x10 == 0  -> EINVAL 0x16 -> 0x8ad55415
+0x8ad5531f  cmp qword [r15],0
+0x8ad5532a  mov rcx,[r15+0x18]
+0x8ad5532e  mov r14,[r15+8]
+0x8ad55332  je  0x8ad5537f              +0x00 == 0  -> skip the range test
+0x8ad55334  lea rax,[r14-0x2001]
+0x8ad5533b  cmp rax,-0x2001
+0x8ad55341  ja  0x8ad553a2              taken iff 1 <= [buf+8] <= 0x2000
+0x8ad55343  mov eax,0x16 / jmp 0x8ad55415   else EINVAL
+0x8ad553a2  r14 = [r15+0x18] ; test rcx,rcx ; je 0x8ad555aa
+0x8ad553e1  copyin(&[rbp-0xE8], [buf+0x18], 4)      a timeout in ticks
+0x8ad553e6  test eax,eax ; je 0x8ad555ba             success
+```
+
+- **EINVAL door** — `0x8ad55415`: `lea ebx,[rax-0x7FFE0000]` turns 0x16 into
+  `0x80020016`, then `0x8ad55469 call 0xffffffff8b5bf970` writes an event-ring
+  entry tagged `0x2705`, `0x8ad55472 call 0xffffffff8b4c78d0`, and a tracepoint
+  hook `call r13` at `0x8ad554f7` guarded by `cmp dword [rip+0x291AB7A],0`.
+- **Lookup door** — `[buf+0x18] == 0` lands at `0x8ad555aa` (timeout 0) and a
+  successful 4-byte copyin lands at `0x8ad555ba`; both converge on
+  `0x8ad55638`, which calls `0xffffffff8afcec10(&out, 0x8004, 0x3FFFFFF,
+  edi = r12d)` — the refcounted object-table lookup (table
+  `[rip+0x1F2EE45]`, `cmp [rax+4],1`, pid vs `[rax+0x10]`, `inc [rax]`) — and
+  stores the result at `[rbp-0xDC]`. **This door never touches the ring writer.**
+
+**Correction (2026-11-11, second read):** `r12d` is *not* the size. The 622 case
+site does `0x8b19cebd mov esi,r15d`, passing `[rsi+8]` (arg1, the sub-selector),
+and the worker does `0x8ad5526f mov r12d,esi`; the lookup then uses
+`0x8ad5563f mov edi,r12d`. **The lookup id is arg1**, and the copy size (arg4,
+clamped at `0x40`) is unrelated. Because a copy of `0x18` bytes already covers
+`[buf+0x10]`, any size in `0x18..0x40` arms the door; only a size below `0x18`
+leaves `+0x10` zero. The id space is therefore *open* and worth sweeping.
+
+Consequences for the record:
+
+1. `docs/DEAD_ENDS.md` line 83's "kills the process whenever that copy succeeds
+   – at any size, including 1" describes the EINVAL door only. Every killing
+   capture had `[buf+0x10] == 0` (244a: size 0, null arg3, a zero-byte copyin
+   succeeds and leaves the buffer zeroed; 245a [B]: 1 byte from a `0x41` page,
+   which arms `+0x00` only). None of them armed `+0x00`, `+0x08` and `+0x10`
+   together.
+2. **`242a` is NOT void** (this bullet previously said it was; that was wrong).
+   `results/phase17_new_vectors/242a_sys622_commands_20261021_211852.txt` lines
+   6-29 record twenty 622 calls - `cmd 0x200`, subs 0-15 and 0-3, each `ret=0`
+   with `buf[0]=0xFFFFFFFF` - before the file ends at its `[C]` header, and
+   `results/INDEX.md:903` grades it `?`, not `V`. It is a real 622 datum. `246a`
+   *is* void: it dropped the `0x3` high half of its arg3, so its `-1` is EFAULT
+   from an unmapped low address, not a short copy.
+3. The shape that had never executed is the lookup door (D3 above). Measured on
+   2026-11-11 by `1578a`
+   (`results/phase36_realargs/1578a_sys622_400_size_ladder_20261111_222844.txt`):
+   the same `0x18`-at-page-end shape that survived all five of 247a's calls died
+   on its first call once the page was filled with `0x41414141`. `+0x00` and
+   `+0x10` armed and `+0x08 = 0x4141414141414141` is out of `[1,0x2000]`, so that
+   run took **D4** (`0x8ad55343`), the out-of-range EINVAL arm - a door 247a
+   never touched. **D4 is lethal on 14.10; D1 is not.**
+4. The tail every door converges on (`0x8ad55415`..`0x8ad555a9`) was then read in
+   full and is benign: `r14` is only *pushed as data* into the event-ring writer
+   and passed as `%llx` to the logger at `0x8ad55539`; there is no call through
+   it. So the D4 kill is not an indirect call of the caller's qword.
+5. What is still unknown: whether D3 returns without faulting, and whether the
+   `+0x18` slot is a real copyin/copyout user pointer. On lookup *success*
+   `[buf+0x10]` and `[buf+0x18]` are 4-byte copyout destinations
+   (`0x8ac191d0`), which is why every armed shape needs them mapped to be
+   observable, and both tails call the ring writer (tag `0x2704` success at
+   `0x8ad556d1`, `0x2705` failure at `0x8ad55469`).
+
+## Update 2026-11-11 (4) — 247a never reached the worker: `size` was 0x40 against a pointer with at most 0x30 bytes of room
+
+**Retraction of the D4 reading in update (2).** `1578b`
+(`results/phase36_realargs/1578b_sys622_400_lookup_door_20261111_224055.txt`, killed
+the loader, ledger `M`) opened with a control phase that reproduces 247a verbatim:
+arg3 = `page + 0x4000 - 0x18`, a zero-filled page, size `0x18`. That buffer is
+all-zero after the copy, so `[buf+0x10] == 0` and the call necessarily takes **D1**
+(`0x8ad55364`). It **killed the process**, on the first call, before any armed phase
+ran.
+
+So, on this bench:
+
+| shape | door | 247a (2026-10-21, pid 279) | 1578a / 1578b (2026-11-11) |
+|---|---|---|---|
+| zeros, `0x18` at page end | D1 | `-1`, alive, five sizes | **killed** |
+| `0x41414141`, `0x18` at page end | D4 | never run | **killed** |
+
+**The table above is not a contradiction, and no state-dependent reading is needed.**
+The 247a column is wrong: re-reading `probes/phase17_new_vectors/247a_sys622_copy_size.lua:115`
+shows its only call is
+
+```lua
+return sc622(uint64(0x400), uint64(0), uint64(buf), addr, uint64(0x40), uint64(0))
+```
+
+`size` is hard-coded `0x40` and the probe varies only `addr = page_end - room` with
+`room` in `{0x18, 0x19, 0x20, 0x28, 0x30}`. Every one of those is a `copyin` of 0x40
+bytes from a pointer with fewer than 0x40 bytes of room, so every one **fails** and the
+handler returns `-1` before the worker runs. 247a measured the failing-copy branch, not
+a surviving worker. `245a` measures the other branch: `size = 1` from a mapped page is a
+*successful* copy and dies (`probes/phase17_new_vectors/245a_sys622_400_size1.lua:97`).
+
+So the rule is the original one, and it is content-independent: **a failing copy returns
+`-1`; a successful copy kills**, whether the copied bytes are `0x41414141` (1578a) or all
+zero (1578b). Even the all-zero buffer that would take D1's EINVAL door kills, so no door
+is observable on 14.10 — every successful copy dies before the door distinction can be
+read. The lane has no demonstrated value above a 4-byte copyout to a caller-supplied user
+pointer, and that copyout is only reachable on a path we cannot enter.
+
+Consequence for the record: the four-door map in update (2) is still the correct
+reading of the 13.60 assembly, but "D4 is lethal and D1 is not" must not be cited, and
+neither must "247a survived a successful copy". The open question for this family is why a
+successful copy kills at all — the EINVAL tail's remaining undecoded call is `0x8b4c78d0`,
+which is a static question. Parked as a probe target; nothing here produced a kernel
+pointer, an overrun or a write primitive.
+
+## Update 2026-11-11 (3) — index taint out of copied bytes, and the event-ring writer read in full
+
+Two negative results, each of which removes a candidate write primitive, plus one
+structural fact about the writer the 622 EINVAL door calls.
+
+**Scaled-index taint (`.local/wwh.py` extended, then read by hand).** The
+write-what-where sweep in the update above only followed a tainted *base*
+register. A store of the form `[base + reg*scale]` whose *index* came out of a
+copied user struct would have been invisible, so the sweep now also taints the
+scaled index and reports it. Result: 2 hits, both in one function, both false —
+`0xffffffff8acffba8 mov qword ptr [rbx + rax*8], rcx` and
+`0xffffffff8acffbac mov dword ptr [rbx + rax*4 + 0x80], 0` at the `copyin` site
+`0xffffffff8acffb16`. The index is `xor eax, eax` at `0x8acffb96` (the taint
+survives an `xor` against itself in a linear model) bounded by
+`cmp rax, rcx` at `0x8acffbc1` against a count field the same function already
+clamped with `cmp ecx, 0x10 / ja` at `0x8acffb29`. A separate structural pass
+over every `[base + reg*scale]` store in the pickle (`.local/idxhunt.py`, 275
+raw candidates) is dominated by stack-array loops (`[rbp + rax*4 - 0x50]`) and
+by loads of counters from `[obj+0x5d0]`-style fields; nothing survived a read.
+So: no index-taint primitive in the 13.60 corpus.
+
+**The event-ring writer `0xffffffff8b5bf9d0` is bounded and gated.** Read in
+full rather than through a caller. Its body sits behind
+`cmp dword ptr [rip + 0x31ae6db], 1 / jne 0xffffffff8b5bfb45`, so with the ring
+not enabled it returns without writing. When it is enabled it takes a mutex
+(`0x8ae86a00` around the body, `0x8ae86fa0` after), reads three cursor globals
+(`[rip+0x31c76a4]`, `[rip+0x31c7638]`, `[rip+0x31c7616]`), scales each by `0x80`
+(`shl rdx, 7`) into a global array at `rip+0x31ae6ce`, and maintains one counter
+with an explicit wrap: `mov eax, [rip+0x31c75f2] / inc eax / xor ecx, ecx /
+cmp eax, 0x320 / cmovl ecx, eax / mov [rip+0x31c75db], ecx`. Two 0x20-byte
+payload copies go to `+0x40` and `+0x60` under the same scale. A canary check
+ends the function (`cmp rax, [rbp-0x30] / jne 0xffffffff8b5bfb76 / ud2`).
+Consequence: the 622 EINVAL door's `call 0xffffffff8b5bf970` with tag `0x2705`
+cannot be the source of the kill — it either returns immediately (ring disabled)
+or writes inside a wrapped, mutex-protected, 0x320-entry array. The three cursor
+globals are maintained elsewhere and that maintenance was not resolved, so this
+closes the *writer*, not every path that feeds it.
+
+What that leaves for 622 cmd 0x400: the kill is inside the worker's EINVAL tail
+between `0x8ad55415` and `0x8ad555a9`, and the only calls there are
+`0x8b5bf970` (closed here), `0x8b4c78d0` (not yet decoded) and the conditional
+tracepoint `call r13` at `0x8ad554f7`, which is gated twice — by the return of
+`0x8b4c78d0` and by `cmp dword ptr [rip + 0x291ab7a], 0` — and whose pointer is
+range-checked with the `ror rax, 3 / cmp rax, 1 / ja` idiom before the call, so
+a null or stale pointer takes the `ja` path rather than a null call. Decoding
+`0x8b4c78d0` is the next step, and it is a static step: no probe is needed to
+answer it.

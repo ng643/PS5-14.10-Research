@@ -1,0 +1,37 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>p816 boot bisect</title></head><body>
+<p id="s" style="font:700 20px monospace">p816</p>
+<script>
+/* p816: where exactly does this page die?
+   Every beacon is a SYNCHRONOUS XHR so a native crash cannot swallow it.
+   Steps mirror p672's start() line for line. */
+function S(tag){
+  try{
+    var x=new XMLHttpRequest();
+    x.open('GET','/beacon/P816-'+encodeURIComponent(tag)+'?t='+Date.now(),false);
+    x.send(null);
+  }catch(e){}
+  var el=document.getElementById('s'); if(el) el.textContent=tag;
+}
+S('0-js-start');
+var vf=null, ok1='no';
+try{ vf=new FontFace('vf','local(Helvetica)',{unicodeRange:'U+0041'}); ok1='yes'; }catch(e){ ok1='err:'+e.name; }
+S('1-newfontface='+ok1);
+if(vf){
+  try{ document.fonts.add(vf); S('2-added'); }catch(e){ S('2-add-err:'+e.name); }
+  try{ void vf.loaded; S('3-loaded-read'); }catch(e){ S('3-loaded-err:'+e.name); }
+  try{
+    var fs=document.createElement('style');
+    fs.textContent='@font-face{font-family:v1;src:local(Arial);unicode-range:U+0042;}'
+                 + '@font-face{font-family:v2;src:local(Arial);unicode-range:U+0043;}';
+    document.head.appendChild(fs);
+    S('4-style-appended');
+  }catch(e){ S('4-style-err:'+e.name); }
+  try{
+    var pr=document.fonts.load('1em vf, v1, v2','ABC');
+    S('5-load-returned');
+    pr.then(function(f){ S('6-resolved-n'+f.length); }, function(e){ S('6-rejected:'+(e&&e.name)); });
+  }catch(e){ S('5-load-err:'+e.name); }
+}
+setTimeout(function(){ S('7-timer-1000'); },1000);
+setTimeout(function(){ S('8-timer-3000'); },3000);
+</script></body></html>

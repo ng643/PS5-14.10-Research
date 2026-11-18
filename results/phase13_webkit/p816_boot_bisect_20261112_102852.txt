@@ -1,0 +1,20 @@
+p816 FontFace API boot bisect - beacons (sync XHR)
+
+2026-11-12T10:28:52.118+00:00 GET P816-0-js-start t=1794479365583 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:28:52.122+00:00 ACCESS GET /beacon/P816-0-js-start?t=1794479365583 204
+2026-11-12T10:28:52.158+00:00 GET P816-1-newfontface=yes t=1794479365617 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:28:52.159+00:00 ACCESS GET /beacon/P816-1-newfontface%3Dyes?t=1794479365617 204
+2026-11-12T10:28:52.187+00:00 GET P816-2-added t=1794479365654 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:28:52.190+00:00 ACCESS GET /beacon/P816-2-added?t=1794479365654 204
+2026-11-12T10:28:52.220+00:00 GET P816-3-loaded-read t=1794479365684 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:28:52.222+00:00 ACCESS GET /beacon/P816-3-loaded-read?t=1794479365684 204
+2026-11-12T10:28:52.260+00:00 GET P816-4-style-appended t=1794479365717 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:28:52.261+00:00 ACCESS GET /beacon/P816-4-style-appended?t=1794479365717 204
+2026-11-12T10:28:52.291+00:00 GET P816-5-load-returned t=1794479365757 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:28:52.293+00:00 ACCESS GET /beacon/P816-5-load-returned?t=1794479365757 204
+2026-11-12T10:28:52.325+00:00 GET P816-6-resolved-n3 t=1794479365788 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:28:52.327+00:00 ACCESS GET /beacon/P816-6-resolved-n3?t=1794479365788 204
+2026-11-12T10:28:53.323+00:00 GET P816-7-timer-1000 t=1794479366788 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:28:53.329+00:00 ACCESS GET /beacon/P816-7-timer-1000?t=1794479366788 204
+2026-11-12T10:28:55.336+00:00 GET P816-8-timer-3000 t=1794479368788 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:28:55.339+00:00 ACCESS GET /beacon/P816-8-timer-3000?t=1794479368788 204

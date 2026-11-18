@@ -1,0 +1,62 @@
+p808 - 80-byte m_clients table reclaim, 14.10 console WebProcess
+capture: results/webkit/server_20261111_232553.log (beacons only, ACCESS lines dropped)
+probe:   probes/phase13_webkit/p808-80b-table-reclaim.html
+page:    https://192.168.1.185/corpus/p808-80b-table-reclaim.html
+UA:      PlayStation 5/14.10, AppleWebKit/605.1.15, Version/17.0
+run id:  KHD7KP
+
+Design: p807's FontFace UAF trigger and leak walk unchanged; inside the then
+getter, immediately after fs.remove() and BEFORE document.fonts.delete(this),
+spray80() allocates 4096 x Uint8Array(ArrayBuffer(80)) carrying tableSizeMask=7,
+tableSize=8 and a per-buffer signature 0xC0DE8000+i little-endian at block
+offset 0x48. After the walk, block 0x00..0x4F at T-0x10 comes from the step-8
+read (80 bytes, the same read p807 already performs), plus 0x40-byte extensions
+at T+0x30 and T+0x70, and every byte boundary is searched for a signature.
+
+Result: NEGATIVE. No signature anywhere in 0x00..0xBF. The bytes at T-0x10 are
+a live, engine-formed 8-slot WTF::HashTable:
+  block+0x00 deletedCount = 2
+  block+0x04 keyCount     = 1
+  block+0x08 tableSizeMask= 7
+  block+0x0C tableSize    = 8
+  block+0x10 bucket[0]    = ffffffffffffffff   (HashTableDeletedValue)
+  block+0x18 bucket[1]    = 0000001000aea830   (= W, the +0x68 WeakPtrImpl*)
+So the pointer stored in the freed CSSFontFace's +0x58 addresses a table that
+is still in use at read time, and an ArrayBuffer(80) spray of 4096 buffers
+issued in the same getter does not displace it. The p613 "IsoHeap blocks the
+80-byte reclaim" explanation is not what is stopping this: IsoMalloc is OFF on
+this port [S]. What the measurement shows is that there is no freed 80-byte
+block at that address to take.
+
+2026-11-11T23:26:57.610+00:00 GET P808-SELFTEST t=1&u=LOCAL 192.168.1.185 curl/8.21.0
+2026-11-11T23:28:56.040+00:00 POST P808-RES-n2 t=1794439767465&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:56.168+00:00 POST P808-L1-0x1000ab50f0 t=1794439767547&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:56.176+00:00 POST P808-FORGED-1 t=1794439767547&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:56.185+00:00 POST P808-FAMILY-OK t=1794439767608&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:56.198+00:00 POST P808-L2-0x1000aea830 t=1794439767547&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:56.214+00:00 POST P808-ADD-OK t=1794439767648&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:56.293+00:00 POST P808-INTABLE-zz1 t=1794439767710&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:56.298+00:00 POST P808-DIAG-bufs=1,fam=zz1,zi=1 t=1794439767710&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:56.308+00:00 POST P808-A-DEAD t=1794439767710&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:56.317+00:00 POST P808-PH3-START-b4=0x10-b2=0xab-tB2=0xab-wB2=0xae t=1794439767712&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:56.577+00:00 POST P808-PH3-16384 t=1794439768006&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:56.867+00:00 POST P808-PH3-32768 t=1794439768303&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.157+00:00 POST P808-PH3-49152 t=1794439768591&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.373+00:00 POST P808-SELF-0x100037d080 t=1794439768801&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.387+00:00 POST P808-VTAB-0x100037c000-j0 t=1794439768804&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.398+00:00 GET P808-DEL-PRE-FORGE t=1794439768805&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.427+00:00 GET P808-DEL-OK t=1794439768864&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.464+00:00 GET P808-IHT-ok-160 t=1794439768901&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.500+00:00 GET P808-W3-MID t=1794439768936&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.534+00:00 GET P808-WALK-IM=0x1000aea830,FO=0x10003e2a98,VP=0x832381b28 t=1794439768969&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.566+00:00 GET P808-WALK-ok=true t=1794439769002&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.600+00:00 GET P808-VT-s0=0x830c70fb0,s1=0x830c70fe0,s2=0x82f135750 t=1794439769035&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.649+00:00 GET P808-VT-s3=0x830c716b0,s4=0x82f135750,s5=0x82f135750 t=1794439769068&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.685+00:00 GET P808-VT-s6=0x8308c7400,s7=0x830c71810,s8=0x0 t=1794439769117&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.718+00:00 GET P808-P808-T=0x1000ab50f0,W=0x1000aea830,VP=0x832381b28,n80=4096 t=1794439769152&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.754+00:00 GET P808-P808-BLK0-at=0x1000ab50e0-02000000010000000700000008000000ffffffffffffffff30a8ae00100000000000000000000000000000000000000000000000000000000000000000000000 t=1794439769186&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.790+00:00 GET P808-P808-BLK1-at=0x1000ab5120-0000000000000000ffffffffffffffff02000000370000004451ab00100000001c15909d7c746869737c2e636f6e7374727563746f725b53796d626f6c2e7370 t=1794439769221&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.827+00:00 GET P808-P808-BLK2-at=0x1000ab5160-65636965735d206973206e6f74206120636f6e7374727563746f7200000000000900000000000000000000000200000000000000000200000000000002000000 t=1794439769258&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.861+00:00 GET P808-P808-META-dc=2,kc=1,mask=7,size=8 t=1794439769295&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.894+00:00 GET P808-P808-SIG-found=-1,list=none t=1794439769329&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-11T23:28:57.926+00:00 GET P808-P808-DONE t=1794439769362&u=KHD7KP 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

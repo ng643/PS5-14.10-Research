@@ -6,14 +6,14 @@ short. Volatile values (kernel base, console liveness) carry the time they
 were measured; they are measurements, not truths.
 
 <!-- STATE:BEGIN -->
-- console: 192.168.1.121:9026 (a probe death kills the game; only the user can relaunch)
-- kernel_base: 0xFFFFFFFF90C00000
-- kernel_base_measured: 2026-11-10 20:36 UTC after console reboot, image 0xFFFFFFFF90C00000-0xFFFFFFFF97000000 (100MB, 4MB grid: 25 present slots), one isolated present sample at 0xFFFFFFFF80400000, probes 1331a capture results/1331a_20261110_203553.txt
-- last_probe: 1569a
-- active_question: browser lane: what replaces the blocked info-leak step now that Canvas UAF gives a write primitive without a heap address
-- next_action: PRs 267-273 open against ZigZagBoi1 master (ledger, phase35 re-runs, phase36 real args, corpus, kernel docs, browser docs, artifacts last). Console is DOWN: 1569a wedged it again -> power cycle, then re-measure with .local/1331a.lua. Driver ioctl space stays parked.
+- console: 192.168.50.10:9026
+- kernel_base: 0xFFFFFFFFD0400000
+- kernel_base_measured: 2026-11-11 22:14 UTC after relaunch, image 0xFFFFFFFFD0400000-0xFFFFFFFFD6400000 (100MB, 4MB grid: 25 present slots), one isolated present sample at 0xFFFFFFFFC0000000, probe 1331a capture results/1331a_20261111_224332.txt; decode is tag-aligned (tools/decode_fault_scan.py fixed 2026-11-11, the earlier reading was one 4MB sample high)
+- last_probe: p824
+- active_question: WebKit chain: the fatal dereference is not the post-flush read (one-shot, p819), not the armed pre-flush buffers (p820b: vtable value is not what it reads), not saved by cycle-1's full ritual (p821); p824 queued via direct.json tests whether the SETTER is the trigger
+- next_action: direct.json cleared: guide opens now serve p166-corpus-runner batches; diff p824 surviving config vs p819/p820b/p821 deaths to isolate the actual cycle-2 fatal-deref trigger
 - open_risks: CONSOLE-FATAL: /dev/dce ioctl 0x80208217 (group 0x82, function 0x17) blocks the calling thread forever and wedges the whole console -- needs a reboot, not a loader relaunch (1566a, 2026-11-10). Same class: /dev/gc 0xC0048125. Any unknown driver ioctl command word must be treated as console-fatal until measured otherwise: never send one from the loader thread, and never send one at all without the operator's explicit go-ahead.
-- notes: probe rule: never dereference a range after a 548 op without a 547 check first - 1534c's read after op 1 faulted and killed the game, which is exactly the pattern Review1534c flagged as D3 elsewhere in the same probe
+- notes: LUA BENCH PARKED 2026-11-18: demo licence gate on cold boot (no PSN path); no Lua probes until licence restored - 1349a stays queued. WebKit guide entry is live (TLS 443, ug_cert2.pem). probe rule: never dereference a range after a 548 op without a 547 check first - 1534c's read after op 1 faulted and killed the game
 - upstream_note: origin/master carries its own STATE block for a different bench (console 10.0.0.96:9026, kernel_text 0xFFFFFFFFD5000000, allproc 0xFFFFFFFFD85B9EA0, rootvnode 0xFFFFFFFFD8E3B510); kept in git history, not merged into this block (689f2fff)
 <!-- STATE:END -->
 

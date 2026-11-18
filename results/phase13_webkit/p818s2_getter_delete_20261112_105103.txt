@@ -1,0 +1,17 @@
+p818s2 stop=2 (fs.remove + document.fonts.delete) - 5 loads
+
+2026-11-12T10:51:03.558+00:00 POST P818-BOOT-u=MHVPTG,stop=2,ctl=0,k=32,dl=50,rs=loading t=1794480696995&u=MHVPTG 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:51:03.623+00:00 GET P818-EXIT-stop2,nsp0 t=1794480697049&u=MHVPTG 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:51:03.625+00:00 ACCESS GET /beacon/P818-EXIT-stop2%2Cnsp0?t=1794480697049&u=MHVPTG 204
+2026-11-12T10:51:06.758+00:00 POST P818-BOOT-u=PRUCLK,stop=2,ctl=0,k=32,dl=50,rs=loading t=1794480700180&u=PRUCLK 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:51:06.803+00:00 GET P818-EXIT-stop2,nsp0 t=1794480700232&u=PRUCLK 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:51:06.805+00:00 ACCESS GET /beacon/P818-EXIT-stop2%2Cnsp0?t=1794480700232&u=PRUCLK 204
+2026-11-12T10:51:09.917+00:00 POST P818-BOOT-u=TDSSXK,stop=2,ctl=0,k=32,dl=50,rs=loading t=1794480703352&u=TDSSXK 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:51:09.986+00:00 GET P818-EXIT-stop2,nsp0 t=1794480703405&u=TDSSXK 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:51:09.988+00:00 ACCESS GET /beacon/P818-EXIT-stop2%2Cnsp0?t=1794480703405&u=TDSSXK 204
+2026-11-12T10:51:13.111+00:00 POST P818-BOOT-u=QJESTG,stop=2,ctl=0,k=32,dl=50,rs=loading t=1794480706538&u=QJESTG 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:51:13.160+00:00 GET P818-EXIT-stop2,nsp0 t=1794480706591&u=QJESTG 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:51:13.161+00:00 ACCESS GET /beacon/P818-EXIT-stop2%2Cnsp0?t=1794480706591&u=QJESTG 204
+2026-11-12T10:51:16.270+00:00 POST P818-BOOT-u=HPKVNZ,stop=2,ctl=0,k=32,dl=50,rs=loading t=1794480709708&u=HPKVNZ 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:51:16.331+00:00 GET P818-EXIT-stop2,nsp0 t=1794480709761&u=HPKVNZ 192.168.1.121 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+2026-11-12T10:51:16.333+00:00 ACCESS GET /beacon/P818-EXIT-stop2%2Cnsp0?t=1794480709761&u=HPKVNZ 204

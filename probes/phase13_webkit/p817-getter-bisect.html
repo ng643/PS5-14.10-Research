@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>p817 getter bisect</title></head><body>
+<p id="s" style="font:700 20px monospace">p817</p>
+<script>
+/* p817: p672's exact trigger, instrumented with SYNCHRONOUS beacons.
+   p816 proved the plain FontFace API path is healthy on this console, so the
+   "not enough free system memory" dialog comes from something p672 does after
+   BOOT. This page stops right after the spray: no oracle walk, no phase, no
+   forging. The last S() that arrives names the statement that kills it. */
+function S(tag){
+  try{
+    var x=new XMLHttpRequest();
+    x.open('GET','/beacon/P817-'+encodeURIComponent(tag)+'?t='+Date.now(),false);
+    x.send(null);
+  }catch(e){}
+  var el=document.getElementById('s'); if(el) el.textContent=tag;
+}
+var fired=false, faces=null, fs=null, K=32;
+
+S('a-start');
+var vf;
+try{ vf=new FontFace('vf','local(Helvetica)',{unicodeRange:'U+0041'}); }
+catch(e){ S('a-vf-err:'+e.name); }
+if(vf){
+  try{ document.fonts.add(vf); S('b-added'); }catch(e){ S('b-err:'+e.name); }
+  try{ void vf.loaded; S('c-loaded-read'); }catch(e){ S('c-err:'+e.name); }
+
+  fs=document.createElement('style');
+  fs.textContent='@font-face{font-family:v1;src:local(Arial);unicode-range:U+0042;}'
+               + '@font-face{font-family:v2;src:local(Arial);unicode-range:U+0043;}';
+  document.head.appendChild(fs);
+  S('d-style-appended');
+
+  Object.defineProperty(FontFace.prototype,'then',{configurable:true,get:function(){
+    if(fired) return undefined;
+    fired=true;
+    S('e-getter-entry');
+    try{ fs.remove(); S('f-fs-removed'); }catch(e){ S('f-err:'+e.name); }
+    try{ document.fonts.delete(this); S('g-deleted'); }catch(e){ S('g-err:'+e.name); }
+    try{ document.body.offsetHeight; S('h-layout'); }catch(e){ S('h-err:'+e.name); }
+    window.__sp=[];
+    for(var k=0;k<K;k++){
+      var w=new Uint8Array(new ArrayBuffer(192));
+      w[0x82]=3; w[0]=0; w[1]=0; w[2]=0; w[3]=0x80;
+      var mj=0x1000+k; w[4]=mj&0xFF; w[5]=(mj>>8)&0xFF; w[6]=0; w[7]=0;
+      window.__sp.push(w);
+    }
+    S('i-sprayed-'+window.__sp.length);
+    return undefined;
+  },set:function(){}});
+
+  try{
+    var pr=document.fonts.load('1em vf, v1, v2','ABC');
+    S('j-load-returned');
+    pr.then(function(f){ faces=f; S('k-resolved-n'+f.length); },
+            function(e){ S('k-rejected:'+(e&&e.name)); });
+  }catch(e){ S('j-err:'+e.name); }
+}
+setTimeout(function(){ S('l-timer-1000'); },1000);
+setTimeout(function(){ S('m-timer-3000'); },3000);
+</script></body></html>
