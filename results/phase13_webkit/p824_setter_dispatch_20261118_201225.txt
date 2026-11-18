@@ -1,4 +1,4 @@
-p824 setter-dispatch: cycle-2 dispatched through the setter survives
+p824 setter-dispatch: does calling the setter (not the getter) trigger the cycle-2 fatal dereference?
 
 2026-11-18T19:54:58.067+00:00 ACCESS GET /corpus/p824-setter-dispatch.html 200
 2026-11-18T20:12:25.867+00:00 ACCESS GET /document/gb/ps5/ 302
