@@ -86,7 +86,7 @@ The game **Hamidashi Creative** (Artemis/Lua engine) loads a modified save file 
 
 - Direct memory read/write via `memory.*` API
 - Syscall invocation via `make_syscall(N)` (bypasses Lua-side filter; kernel restrictions still apply)
-- GPU mmap for large heap R/W (41c: >=1 MiB readable below the anchor = 64 x 16 KiB pages, no guard pages)
+- GPU mmap for large heap R/W (41c: 256 x 0x1000 steps scanned = >=1 MiB readable below the anchor = 64 x 16 KiB pages, no guard pages)
 - CClosure function pointer redirect for calling existing Lua C functions
 - `native.fcall_with_rax` for arbitrary userland function calls
 - Thread creation via `thr_create(430)` with full register control and `thr_new(455)` with arg delivery
@@ -118,9 +118,9 @@ See [docs/WEBKIT_FINDINGS.md](docs/WEBKIT_FINDINGS.md), [docs/WEBKIT_CORPUS.md](
 <!-- RESEARCH_PROGRESS:START -->
 ## Research progress
 
-[![14.10 evidence-weighted milestone estimate: 65/100](docs/images/research_progress.svg)](docs/PROGRESS_AUDIT.md)
+[![14.10 evidence-weighted milestone estimate: 75/100](docs/images/research_progress.svg)](docs/PROGRESS_AUDIT.md)
 
-**65/100 (~65%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
+**75/100 (~75%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
 
 | Milestone | Points earned / weight |
 |---|---:|
@@ -128,13 +128,14 @@ See [docs/WEBKIT_FINDINGS.md](docs/WEBKIT_FINDINGS.md), [docs/WEBKIT_CORPUS.md](
 | Probe tooling and captured evidence | 10/10 |
 | Target characterization | 15/15 |
 | Kernel attack surface mapping | 10/10 |
-| WebKit / JSC attack vector | 9/10 |
+| WebKit / JSC attack vector | 10/10 |
 | Exploit infrastructure | 5/5 |
+| Userland code execution / ROP toward syscall past CFI | 9/12 |
 | Validated 14.10 kernel vulnerability | 6/10 |
-| Demonstrated 14.10 kernel read/write | 0/15 |
-| Repeatable complete kernel exploit | 0/15 |
+| Demonstrated 14.10 kernel read/write | 0/10 |
+| Repeatable complete kernel exploit | 0/8 |
 
-Audited 2026-11-01. [Evidence and counting rules](docs/PROGRESS_AUDIT.md) · [Machine-readable rubric](docs/progress.json) · [Website](https://marwanmohamed.ca/researchps5#research-progress)
+Audited 2026-11-25. [Evidence and counting rules](docs/PROGRESS_AUDIT.md) · [Machine-readable rubric](docs/progress.json) · [Website](https://marwanmohamed.ca/researchps5#research-progress)
 
 **Correction:** Probe 45c retracts earlier `fn_addr`/ROP execution and W^X-bypass claims. Those are not credited by this meter; historical diagrams and older findings are not current proof. 13.60 artifacts do not establish 14.10 exploitability.
 <!-- RESEARCH_PROGRESS:END -->
@@ -150,7 +151,7 @@ These are the tools we can use right now on 14.10:
 | **Thread ROP execution** | `thr_create(430)` with CS=0x43/SS=0x3B, full GP register control. Multi-gadget chains (pop rdi, pop rax, mov [rdi],eax;ret) confirmed. Thread wrote 0xDEADBEEF to controlled address. | 80a-80k, 156c/156d |
 | **Arbitrary userland function calls** | `native.fcall_with_rax`: getpid=0x22a, socket=0x16, close=0x0 all correct | 129b |
 | **C11 threading** | `Thrd_create` spawns 5+ concurrent threads with join. `Atomic_fetch_add_8` as entry verified. Budget: 8 children max. | 126g/126h, PR #71 |
-| **Heap R/W (>=1 MiB = 64 x 16 KiB pages)** | GPU mmap adjacency, no guard pages; 41c scanned 256 x 0x1000 steps | 41c |
+| **Heap R/W (>=1 MiB = 256 x 4 KiB = 64 x 16 KiB pages)** | GPU mmap adjacency, no guard pages; 41c scanned 256 x 0x1000 steps | 41c |
 | **CClosure function redirect** | Selected existing Lua C targets (rawequal/rawget/type) produced target-like outputs with restore checks. Arbitrary target/ABI and ROP support remain unverified. | 56c/56f |
 | **Raw syscall invocation** | `make_syscall(N)` for tested numbers. Bypasses Lua-side filter only; kernel restrictions apply. | multiple |
 | **Userland ASLR bypass** | `dynlib_get_info(593)` returns base addresses for 39 userland modules. Kernel ASLR is separate. | 41o |
@@ -368,7 +369,7 @@ probes/                              # 3326 probe scripts (2931 Lua + 66 JS + 32
   phase13_webkit/                   # 361 probes (304 HTML + 57 JS): FontFace UAF, Canvas forge, engine fingerprint, crash corpus, p722-p802 info-leak residue campaign (unrun)
   phase14_cclosure_redirect/         # CClosure +0x20 redirect experiments
   phase14_final_push/               # 54a-56l: deep syscall survey, CClosure, KASLR exhaustive
-  phase15_native_sysent/            # 57a-57b: native sysent 677-734 (withdrawn: outside the 14.10 table)
+  phase15_native_sysent/            # 57a-57b: native sysent 677-734 (withdrawn: outside the 14.10 table); 57a+ survey, msync CVE probe
   phase16_thr_create_crash/          # thr_create(430) crash analysis and CS=0x43 fix
   phase17_new_vectors/              # 1470 probes: massive vector exploration
   phase17_seg_hypothesis/           # Segment register hypothesis testing

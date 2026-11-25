@@ -89,17 +89,15 @@ def decode_pairs(data: bytes):
     pair sprinkled between consecutive [Tnnn] lines. The pair carries the
     16-bit value at ctx+0x130; its SECOND byte is the discriminator
     ((value >> 8) & 0xF): 0x15 = present, 0x14 = absent, with a constant low
-    byte 0x0E.
+    byte.
 
-    Alignment: each pair belongs to the tag that PRECEDES it. probes/1331a prints
-    its [Tnnn] line and only then spawns the child (.local/1331a.lua, the
-    print(string.format("[T%03d] ...")) immediately above the mk(430) call), and
-    the child's whole chain is a 2-byte write followed by thr_exit(431), so the
-    write lands inside the 60 ms nanosleep after the spawn - before the next tag
-    is printed. The earlier "pair describes the NEXT tag" alignment shifted every
-    address one 4 MB step and orphaned the last pair; it also contradicted the
-    independently measured stub at 0xFFFFFFFFC0000000
-    (docs/FAULT_CODE_ORACLE_14_10.md), which this alignment reproduces exactly.
+    Alignment: each pair belongs to the tag that PRECEDES it in the byte
+    stream. probes/1331a prints its [Tnnn] line and only then spawns the child,
+    and the child's whole chain is a 2-byte write followed by thr_exit(431),
+    so the write lands before the next tag is printed. The alternative
+    "pair describes the NEXT tag" alignment shifted every address one grid
+    step and orphaned the last pair; it also contradicted the independently
+    measured stub at 0xFFFFFFFFC0000000, which this alignment reproduces.
 
     Returns (rows, trailing) where rows are (address, code, raw16) for the tags
     that have a code, and trailing is the number of pairs with no owner.
@@ -114,20 +112,19 @@ def decode_pairs(data: bytes):
     for i, m in enumerate(tags):
         nxt = tags[i + 1].start() if i + 1 < len(tags) else stop
         seg = data[m.end():nxt]
-        # seg must be EXACTLY b"\n" + two code bytes. The 0x100-byte blob format
-        # writes a whole ucontext after each tag, which is 0x100 bytes long, so the
-        # exact-length test is what keeps this decoder from misreading that format.
+        # The 2-byte format puts exactly b"\n" + two code bytes between tags.
+        # The 0x100-byte blob format writes a whole ucontext there instead, so
+        # the exact-length test keeps this decoder off that format.
         if len(seg) != 3 or seg[0:1] != b'\n':
             return [], 0
         pairs.append((int(m.group(1)), int(m.group(2), 16), seg[1:3]))
-    # A second, independent format check: in the 2-byte format the low byte is a
-    # constant 0x0E and the high nibble is only ever 4 (absent) or 5 (present).
+    # A second, independent format check: in the 2-byte format the low byte is
+    # constant and the high nibble is only ever 4 (absent) or 5 (present).
     # Any capture that fails this is not this format, so hand it back to decode().
     lows = {code[0] for _, _, code in pairs}
     his = {code[1] & 0xF for _, _, code in pairs}
     if len(lows) != 1 or not his <= {4, 5}:
         return [], 0
-    # reject anything that looks like the 0x100-byte blob format
     rows = []
     for _, addr, code in pairs:
         raw = int.from_bytes(code, 'little')
@@ -151,8 +148,7 @@ def main():
     if pair_rows:
         results = pair_rows
         print('Format: 2 bytes per child (probe 1331a), discriminator = (raw >> 8) & 0xF.')
-        print('Alignment: each pair is attributed to the tag AFTER it, because the child write is')
-        print('flushed after the parent has printed the next tag. %d pair(s) had no owner.' % pair_trailing)
+        print('Alignment: each pair is attributed to the [T] line it follows; %d pair(s) had no owner.' % pair_trailing)
         print()
     if not results:
         print('No fault oracle entries found in the output.')
@@ -186,8 +182,8 @@ def main():
         print('No mapped kernel pages found in this range.')
         return
 
-    # Find contiguous runs of mapped pages. The grid differs per probe (1199a samples at
-    # 2 MB, 1331a at 4 MB), so infer the step from the data instead of assuming one.
+    # Find contiguous runs of mapped pages. The grid differs per probe (1199a
+    # samples at 2 MB, 1331a at 4 MB), so infer the step from the data.
     mapped.sort()
     step = 0
     for a, b in zip(mapped, mapped[1:]):
@@ -208,11 +204,12 @@ def main():
             run_end = addr
     runs.append((run_start, run_end))
 
-    print('Mapped runs (%d MB steps):' % (step // (1024 * 1024)))
+    step_mb = step // (1024 * 1024)
+    print(f'Mapped runs ({step_mb} MB steps):')
     for rstart, rend in runs:
         n_steps = (rend - rstart) // step + 1
         size_mb = n_steps * step // (1024 * 1024)
-        print(f'  0x{rstart:016X} - 0x{rend:016X}  '
+        print(f'  0x{rstart:016X} - 0x{rend + step - 1:016X}  '
               f'{n_steps} steps ({size_mb} MB)')
 
     print()
@@ -234,14 +231,14 @@ def main():
         img_steps = (image[1] - image[0]) // step + 1
         img_size = img_steps * step
         print(f'Stub page(s): 0x{stub[0]:016X} ({stub_steps} steps)')
-        print(f'Kernel image: 0x{image[0]:016X} - 0x{image[1]:016X} '
+        print(f'Kernel image: 0x{image[0]:016X} - 0x{image[1] + step - 1:016X} '
               f'({img_steps} steps, {img_size // (1024*1024)} MB)')
         print(f'KASLR slide: +0x{image[0] - 0xFFFFFFFF80000000:X} from canonical base')
     else:
         print(f'{len(runs)} separate mapped regions found')
         for i, (rstart, rend) in enumerate(runs):
             n = (rend - rstart) // step + 1
-            print(f'  Run {i}: 0x{rstart:016X} - 0x{rend:016X} ({n} steps)')
+            print(f'  Run {i}: 0x{rstart:016X} - 0x{rend + step - 1:016X} ({n} steps)')
 
     # Dump all results for verification
     print()

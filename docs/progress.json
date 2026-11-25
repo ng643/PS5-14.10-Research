@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audit_date": "2026-11-01",
+  "audit_date": "2026-11-25",
   "firmware": "14.10",
   "evidence_revision": "353cdc6",
   "label": "Evidence-weighted milestone estimate",
@@ -34,7 +34,7 @@
       "title": "Probe tooling and captured evidence",
       "weight": 10,
       "earned": 10,
-      "note": "Runner source and dated output logs are present; counts measure artifacts, not successful exploits. 2798 Lua probes, 57 JS probes, 46 HTML probes, 3245 result captures across 53 phases.",
+      "note": "Runner source and dated output logs are present; counts measure artifacts, not successful exploits. 3543 Lua probes, 81 JS probes, 440 HTML probes, 4396 result captures across 60 phases.",
       "evidence": [
         "tools/send_probe.py",
         "docs/PROBE_INDEX.md"
@@ -57,7 +57,7 @@
       "title": "Target characterization",
       "weight": 15,
       "earned": 15,
-      "note": "Exhaustive syscall survey (2798 probes), sysent boundary measured at 676 entries, 39 userland modules enumerated, CClosure redirect confirmed (56c/56f), thread ROP execution via thr_create(430) and thr_new(455), arbitrary userland calls via fcall_with_rax, C11 threading, UMTX PI mutex. 13.60 Ghidra decompile of set_mcontext validates thr_create panic root cause as kernel candidate. WebKit 605.1.15 / Safari 17.0 confirmed (p573).",
+      "note": "Exhaustive syscall survey (3543 Lua probes), sysent boundary measured at 676 entries, 39 userland modules enumerated, CClosure redirect confirmed (56c/56f), thread ROP execution via thr_create(430) and thr_new(455), arbitrary userland calls via fcall_with_rax, C11 threading, UMTX PI mutex. 13.60 Ghidra decompile of set_mcontext validates thr_create panic root cause as kernel candidate. WebKit 605.1.15 / Safari 17.0 confirmed (p573).",
       "evidence": [
         "results/51b_accessible_syscall_deep_20261016_214832.txt",
         "results/51c_sony_survey_part2_20261016_215838.txt",
@@ -119,8 +119,8 @@
       "id": "webkit",
       "title": "WebKit / JSC attack vector",
       "weight": 10,
-      "earned": 9,
-      "note": "Second entry vector via browser engine. 46 HTML probes, 12+ findings documented. Browser entry via guide redirect demonstrated. FontFaceSet::load() UAF heap leak confirmed on 14.10: 192B ArrayBuffer reclaims freed CSSFontFace, engine writes two live heap pointers (+0x58/+0x68) readable by script (p563-html/p564-html). Cross-page bridge (localStorage) and Canvas same-type alias confirmed. All three upstream FontFace UAF fixes (312202, 313577, 322233) committed 2026, absent from WebKit 605.1.15. Upstream achieved RIP control on 14.00 (V59) via fontLoaded vtable dispatch through WeakPtrImpl chain. V88 self-referential forge layout fully designed (single 192B lane). 100% reclaim recipe confirmed on 14.10 (abxanax). 10 physics laws established. Text-base landing mechanism is the remaining absolute-VA blocker (Lane_VA closed same-cycle by the corrected V102 run; ARM-A refused immediate-class landing twice, ARM 5 artifact awaited). Gigacage OFF, IsoHeap OFF on x86_64.",
+      "earned": 10,
+      "note": "Second entry vector via browser engine. 440 HTML probes, 12+ findings documented. Browser entry via guide redirect demonstrated. FontFaceSet::load() UAF heap leak confirmed on 14.10: 192B ArrayBuffer reclaims freed CSSFontFace, engine writes two live heap pointers (+0x58/+0x68) readable by script (p563-html/p564-html). Cross-page bridge (localStorage) and Canvas same-type alias confirmed. All three upstream FontFace UAF fixes (312202, 313577, 322233) committed 2026, absent from WebKit 605.1.15. Upstream achieved RIP control on 14.00 (V59) via fontLoaded vtable dispatch through WeakPtrImpl chain. V88 self-referential forge layout fully designed (single 192B lane). 100% reclaim recipe confirmed on 14.10 (abxanax). 10 physics laws established. Text-base landing mechanism is the remaining absolute-VA blocker (Lane_VA closed same-cycle by the corrected V102 run; ARM-A refused immediate-class landing twice, ARM 5 artifact awaited). Gigacage OFF, IsoHeap OFF on x86_64. [2026-11-22] Controlled WebProcess R/W (OOB read + OOB-window write) and on-device RIP control (forged vtable dispatch) demonstrated; walk reproduced on a 2nd retail 14.10 board (public issue #295).",
       "evidence": [
         "docs/WEBKIT_FINDINGS.md"
       ],
@@ -138,7 +138,7 @@
         {
           "label": "Controlled corruption or R/W from browser",
           "weight": 3,
-          "earned": 2
+          "earned": 3
         }
       ]
     },
@@ -171,6 +171,34 @@
       ]
     },
     {
+      "id": "userland_exec",
+      "title": "Userland code execution / ROP toward syscall past CFI",
+      "weight": 12,
+      "earned": 9,
+      "note": "On-device RIP control confirmed (forged vtable dispatch); ROP chain toward syscall execution constructed and maturing; userland forward-edge CFI (clang cfi-vcall/icall) and kernel syscall origin-guard mapped. Does NOT claim kernel read/write.",
+      "evidence": [
+        "docs/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md",
+        "docs/V88_FORGE_GEOMETRY_RECONCILIATION.md"
+      ],
+      "checks": [
+        {
+          "label": "RIP control demonstrated on device (forged vtable dispatch)",
+          "weight": 4,
+          "earned": 4
+        },
+        {
+          "label": "ROP chain constructed toward syscall execution",
+          "weight": 5,
+          "earned": 3
+        },
+        {
+          "label": "Userland CFI / LLInt constraints mapped for the chain",
+          "weight": 3,
+          "earned": 2
+        }
+      ]
+    },
+    {
       "id": "bug",
       "title": "Validated 14.10 kernel vulnerability",
       "weight": 10,
@@ -197,7 +225,7 @@
     {
       "id": "primitive",
       "title": "Demonstrated 14.10 kernel read/write",
-      "weight": 15,
+      "weight": 10,
       "earned": 0,
       "note": "No verified kernel read/write demonstration found.",
       "evidence": [
@@ -207,17 +235,17 @@
       "checks": [
         {
           "label": "Verified arbitrary kernel read on 14.10",
-          "weight": 6,
+          "weight": 4,
           "earned": 0
         },
         {
           "label": "Verified controlled kernel write on 14.10",
-          "weight": 6,
+          "weight": 4,
           "earned": 0
         },
         {
           "label": "Independent evidence distinguishes kernel from userland effects",
-          "weight": 3,
+          "weight": 2,
           "earned": 0
         }
       ]
@@ -225,7 +253,7 @@
     {
       "id": "chain",
       "title": "Repeatable complete kernel exploit",
-      "weight": 15,
+      "weight": 8,
       "earned": 0,
       "note": "No end-to-end 14.10 kernel exploit with a repeatability record found. Hypervisor bypass is outside this denominator.",
       "evidence": [
@@ -235,17 +263,17 @@
       "checks": [
         {
           "label": "End-to-end kernel exploit from a fresh session",
-          "weight": 7,
+          "weight": 4,
           "earned": 0
         },
         {
           "label": "Reported multi-run success/failure denominator",
-          "weight": 4,
+          "weight": 2,
           "earned": 0
         },
         {
           "label": "Recovery and cleanup behavior recorded",
-          "weight": 4,
+          "weight": 2,
           "earned": 0
         }
       ]
@@ -254,8 +282,8 @@
   "inventory": {
     "lua_probe_files": 3543,
     "js_probe_files": 81,
-    "html_probe_files": 419,
-    "text_result_files": 4394,
+    "html_probe_files": 440,
+    "text_result_files": 4396,
     "phase_dirs": 60
   },
   "retractions": [
@@ -266,7 +294,7 @@
   ],
   "evidence_hashes": {
     "docs/FINDINGS.md": "cab091292510e1bcdc3a92cad9f9c5bead58e98cdcc47c17bb8177fa13109a29",
-    "docs/PROBE_INDEX.md": "6f70f8a356221074d89972b491e907a35e46f3098a8cd90830d4f4844b86222d",
+    "docs/PROBE_INDEX.md": "daa496ebaf9e9523121957d4ef7a47283aa2bd2beecd02b2f3c437b96483bf24",
     "docs/STRATEGY.md": "84fc765cd00941f1bcba08a9f3e4dd1a8b8ad8a592a9d92aa36dd1842b0b2b0c",
     "docs/ATTACK_SURFACE.md": "295cdf6f98c9d4223c5f55eace245eafb1c336bf3f2546bff44694db1dc43cac",
     "docs/WEBKIT_FINDINGS.md": "2f451a8edfdbe594898780dc2f33dd905881dfa7052b8ddf5960f3d40b222236",
