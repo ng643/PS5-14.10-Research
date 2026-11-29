@@ -114,6 +114,7 @@ class OfflineVerificationCliTests(unittest.TestCase):
             "tools.test_validate_p693_free",
             "tools.test_vps_setup",
             "tools.test_webkit_false_positive",
+            "tools.test_webkit_server_state",
         ))
 
 
