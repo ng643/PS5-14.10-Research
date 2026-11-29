@@ -16,7 +16,7 @@
 
 <!-- Header -->
 <text x="170" y="40" font-family="'Segoe UI',system-ui,sans-serif" font-size="18" font-weight="600" fill="#f1f5f9">PS5 14.10 Research Progress</text>
-<text x="170" y="62" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#94a3b8">Evidence-weighted milestones · Kernel R/W not demonstrated · Audited 2026-11-25</text>
+<text x="170" y="62" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="#94a3b8">Evidence-weighted milestones · Kernel R/W not demonstrated · Audited 2026-11-29</text>
 
 <!-- Divider -->
 <line x1="24" y1="88" x2="776" y2="88" stroke="#334155" stroke-width="1"/>
