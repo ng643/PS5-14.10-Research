@@ -274,7 +274,9 @@ class StateFileTests(_ServerGuard):
             webkit_server.parse_resume_beacon("P817C-OK-F-7-12"),
             {"probe": "p817c", "died": False, "phase": "F", "n": 7, "m": 12},
         )
-        self.assertIsNone(webkit_server.parse_resume_beacon("P817D-ARM-C-5"))
+        self.assertEqual(
+            {"probe": "p817d", "died": True, "phase": "C", "n": 5, "m": 0},
+            webkit_server.parse_resume_beacon("P817D-ARM-C-5"))
         self.assertIsNone(webkit_server.parse_resume_beacon("P817C-ARM-C-x"))
         cursor = webkit_server.parse_resume_beacon("P817C-ARM-C-9")
         self.handler._save_state({"resume": cursor})
