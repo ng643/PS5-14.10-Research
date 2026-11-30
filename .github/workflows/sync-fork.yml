@@ -1,0 +1,32 @@
+name: Sync fork
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [master, main]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+          fetch-depth: 0
+
+      - name: Merge upstream
+        run: |
+          set -eu
+          git config user.name "ng643 sync"
+          git config user.email "janarthananrithik@gmail.com"
+          git remote add upstream https://github.com/ZigZagBoi1/PS5-14.10-Research.git
+          if ! git fetch upstream "${{ matrix.branch }}"; then
+            echo "no upstream branch '${{ matrix.branch }}' - skipping"
+            exit 0
+          fi
+          git merge --ff-only "upstream/${{ matrix.branch }}"
+          git push origin "${{ matrix.branch }}"
